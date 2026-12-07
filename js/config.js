@@ -24,7 +24,7 @@ window.RIME_SITE = {
   tips: [],
 
   // Shown at the foot of every page.
-  contactEmail: "",
+  contactEmail: "hello@rimeclient.com",
   discord: "",
   madeBy: "",
 
