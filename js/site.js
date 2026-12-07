@@ -32,6 +32,18 @@
     $$('[data-madeby]').forEach((s) => { s.textContent = 'Made by ' + madeBy + '.'; s.hidden = false; });
   }
 
+  /* ---- Numbered pins: point at a pin or at its line in the key, and both light up ---- */
+
+  $$('[data-pins]').forEach((fig) => {
+    const parts = $$('.pin[data-pin]', fig).concat($$('[data-key="' + fig.getAttribute('data-pins') + '"] [data-pin]'));
+    const light = (n, on) => parts.forEach((el) => { if (el.getAttribute('data-pin') === n) el.classList.toggle('lit', on); });
+    parts.forEach((el) => {
+      const n = el.getAttribute('data-pin');
+      el.addEventListener('mouseenter', () => light(n, true));
+      el.addEventListener('mouseleave', () => light(n, false));
+    });
+  });
+
   /* ---- Tip jar ---- */
 
   const jar = $('#tip-jar');

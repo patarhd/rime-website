@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rime · your game, but comfier</title>
-<meta name="description" content="Rime is a free client for Minecraft Bedrock on Windows. A HUD you drag around, a shader with soft light, replays with a flying camera. No cheats, just nice things.">
+<meta name="description" content="Rime is a free client for Minecraft Bedrock on Windows. A HUD you drag around, a built-in shader, replays with a flying camera, a minimap and waypoints. No cheats, just nice things.">
 <meta name="theme-color" content="#090f14">
 <link rel="canonical" href="https://rimeclient.com/">
 <meta property="og:type" content="website">
@@ -28,182 +28,250 @@
     <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="8" y="8" width="1008" height="1008" rx="228" fill="#102131" stroke="rgba(145,221,255,.22)" stroke-width="16"/><path d="M303 381L453 741" stroke="#91DDFF" stroke-width="118" stroke-linecap="round"/><path d="M547 256L697 616" stroke="#C4EEFF" stroke-width="118" stroke-linecap="round"/></svg>
     Rime
   </a>
-  <div class="tabs">
-    <a class="tab-home" href="./" aria-current="page">Home</a>
-    <a href="#whats-in-it">What's in it</a>
-    <a href="#tip-jar">Tip jar</a>
+  <div class="links">
+    <a href="#parts">Features</a>
+    <a href="#start">Start</a>
+    <a href="#answers">Answers</a>
     <a href="changelog.html">Changelog</a>
   </div>
+  <a class="nav-get" data-download href="https://github.com/patarhd/rime-releases/releases/latest">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+    Get Rime
+  </a>
 </nav>
 
 <main>
 
 <header class="hero">
-  <div class="hero-head">
-    <h1>Your game, but comfier.</h1>
-    <p class="sub">A free client for Minecraft Bedrock. No cheats, just nice things.</p>
+  <span class="label">Free · Minecraft Bedrock · Windows</span>
+  <h1>Your game, but comfier.</h1>
+  <p class="sub">A free client for Minecraft Bedrock. No cheats, just nice things. Below, every part of it is pointed out and explained.</p>
+  <div class="hero-go">
+    <a class="btn btn-get glow" data-download href="https://github.com/patarhd/rime-releases/releases/latest">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      Get Rime
+    </a>
+    <a class="btn btn-soft" href="#parts">See every part</a>
   </div>
-
-  <div class="stage">
-    <section class="card news sway" aria-labelledby="news-title">
-      <div class="news-top">
-        <h2 id="news-title">what's new</h2>
-        <span class="pill" data-version>0.2.38</span>
-      </div>
-      <ul class="dots" id="news-list">
-        <li>Frame Generation is a plain switch: on and off at once.</li>
-        <li>No F11 or restart needed when Minecraft starts from Rime.</li>
-      </ul>
-    </section>
-
-    <div class="stand">
-      <img class="drift" src="img/stand.webp" width="460" height="530" alt="">
-    </div>
-
-    <figure class="card menu-shot sway-b">
-      <img src="img/menu.webp" width="825" height="589" alt="Rime's in-game menu: a grid of cards, each with a switch">
-      <figcaption>the menu</figcaption>
-    </figure>
-  </div>
-
-  <div class="get">
-    <div class="launch">
-      <div class="for">For<b>Windows · 64-bit</b></div>
-      <a class="btn btn-get glow" data-download href="https://github.com/patarhd/rime-releases/releases/latest">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-        Get Rime
-      </a>
-      <div class="ver">
-        <span>Rime <span data-version>0.2.38</span></span>
-        <span class="dot"><svg width="14" height="14" viewBox="250 220 500 560" aria-hidden="true"><path d="M303 381L453 741" stroke="#91DDFF" stroke-width="118" stroke-linecap="round"/><path d="M547 256L697 616" stroke="#C4EEFF" stroke-width="118" stroke-linecap="round"/></svg></span>
-      </div>
-    </div>
-    <p class="hint">It comes as a zip. Unpack it anywhere and run Rime.exe.</p>
-  </div>
+  <p class="for">Rime <span data-version>0.2.38</span> · a zip under 3 MB · Windows 64-bit</p>
 </header>
 
-<section class="section" id="whats-in-it">
-  <h2 class="section-title">What's in it?</h2>
+<figure class="frame hero-shot" data-pins="hero">
+  <div class="pinned">
+    <img src="img/lake.webp" width="1400" height="733" alt="A lake in Minecraft with Rime's shader on, the minimap in the top left corner and the FPS counter in the top right">
+    <div class="callout" style="--x: 15.5%; --y: 27%"><span class="pin" data-pin="1" aria-hidden="true">1</span><span class="tip"><b>Minimap</b>The land around you, with your waypoints.</span></div>
+    <div class="callout left" style="--x: 89.5%; --y: 15%"><span class="pin" data-pin="2" aria-hidden="true">2</span><span class="tip"><b>FPS counter</b>Frames per second, updated every second.</span></div>
+    <div class="callout" style="--x: 47%; --y: 33%"><span class="pin" data-pin="3" aria-hidden="true">3</span><span class="tip"><b>Rime's shader</b>Warm light, fog, sun rays and soft clouds.</span></div>
+  </div>
+  <figcaption>A real screenshot with three switches on: Minimap, FPS and Shader.</figcaption>
+  <ol class="key key-mini" data-key="hero">
+    <li data-pin="1"><span class="n">1</span><div><b>Minimap</b> The land around you, with your waypoints.</div></li>
+    <li data-pin="2"><span class="n">2</span><div><b>FPS counter</b> Frames per second, updated every second.</div></li>
+    <li data-pin="3"><span class="n">3</span><div><b>Rime's shader</b> Warm light, fog, sun rays and soft clouds.</div></li>
+  </ol>
+</figure>
 
-  <div class="posts">
-    <article class="card post">
-      <div class="pic pic-hud" aria-hidden="true">
-        <div class="keys"><span>W</span><span>A</span><span>S</span><span>D</span></div>
-        <span class="tag fps">144 FPS</span>
-        <span class="tag clock">22:57</span>
+<ul class="glance">
+  <li><b>Free</b>all of it, for good</li>
+  <li><b>Under 3 MB</b>one zip to download</li>
+  <li><b>26</b>switches, all off to start</li>
+  <li><b>Windows</b>64-bit, with your own Minecraft Bedrock</li>
+  <li><b>By itself</b>it updates when you open it</li>
+  <li><b>None</b>cheats. Not one.</li>
+</ul>
+
+<section class="section" id="parts">
+  <div class="head">
+    <span class="label">The menu</span>
+    <h2>Every part of the menu, explained.</h2>
+    <p>One key opens it in the game. This is all of it.</p>
+  </div>
+  <div class="explain">
+    <figure class="frame tilt-l" data-pins="menu">
+      <div class="pinned">
+        <img src="img/menu.webp" width="825" height="589" loading="lazy" decoding="async" alt="Rime's in-game menu: the page buttons, presets and search along the top, the groups below them, and a grid of cards, each with a switch">
+        <span class="pin" data-pin="1" style="--x: 49.6%; --y: 4.6%" aria-hidden="true">1</span>
+        <span class="pin" data-pin="2" style="--x: 66.5%; --y: 4.6%" aria-hidden="true">2</span>
+        <span class="pin" data-pin="3" style="--x: 91.5%; --y: 4.6%" aria-hidden="true">3</span>
+        <span class="pin" data-pin="4" style="--x: 0.4%; --y: 13.8%" aria-hidden="true">4</span>
+        <span class="pin" data-pin="5" style="--x: 97.5%; --y: 17.6%" aria-hidden="true">5</span>
+        <span class="pin" data-pin="6" style="--x: 20.5%; --y: 37.2%" aria-hidden="true">6</span>
+        <span class="pin" data-pin="7" style="--x: 25%; --y: 19.5%" aria-hidden="true">7</span>
       </div>
-      <h3>a HUD you drag around</h3>
-      <span class="switch" aria-hidden="true"><i></i></span>
+    </figure>
+    <ol class="key" data-key="menu">
+      <li data-pin="1"><span class="n">1</span><div><b>Pages</b>Modules, HUD, Style, Presets, Replays and Settings.</div></li>
+      <li data-pin="2"><span class="n">2</span><div><b>Presets</b>Each keeps its own switches, layout, colours and keys.</div></li>
+      <li data-pin="3"><span class="n">3</span><div><b>Search</b>Type a few letters to find any switch.</div></li>
+      <li data-pin="4"><span class="n">4</span><div><b>Groups</b>All 26, or just HUD (16), Visual (7) or Utility (3).</div></li>
+      <li data-pin="5"><span class="n">5</span><div><b>Edit HUD</b>Drag your HUD pieces anywhere, snapped to a grid.</div></li>
+      <li data-pin="6"><span class="n">6</span><div><b>Switches</b>Everything starts off. Flip only what you want.</div></li>
+      <li data-pin="7"><span class="n">7</span><div><b>Settings</b>Every switch has its own, and a key of its own if you like.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="head center">
+    <span class="label">Settings</span>
+    <h2>Open any switch.</h2>
+    <p>Each one has its own settings. Four of them, as they really look:</p>
+  </div>
+  <div class="panels">
+    <figure>
+      <div class="panel-pic"><img src="img/panel-keystrokes.webp" width="288" height="516" loading="lazy" decoding="async" alt="The Keystrokes settings: HUD size, opacity, and switches for mouse buttons, space bar and shift"></div>
+      <figcaption><b>Keystrokes</b>Size, see-through, and whether to show mouse buttons, space bar and shift.</figcaption>
+    </figure>
+    <figure>
+      <div class="panel-pic"><img src="img/panel-shader.webp" width="297" height="523" loading="lazy" decoding="async" alt="The Shader settings: tabs for Look, Fog and light, Sky and Quality, and sliders for strength, contrast, colour, clarity and night brightness"></div>
+      <figcaption><b>Shader</b>Strength, contrast, colour, clarity and night brightness. Works in Simple, Fancy and Vibrant.</figcaption>
+    </figure>
+    <figure>
+      <div class="panel-pic"><img src="img/panel-minimap.webp" width="297" height="523" loading="lazy" decoding="async" alt="The Minimap settings: how far it reaches, its size, and switches for turning with you, coordinates and biome"></div>
+      <figcaption><b>Minimap</b>How far it reaches, its size, whether it turns with you, coordinates and biome.</figcaption>
+    </figure>
+    <figure>
+      <div class="panel-pic"><img src="img/panel-kill.webp" width="297" height="523" loading="lazy" decoding="async" alt="The Kill Effects settings: nine effects to pick from, a preview button, and who they show for"></div>
+      <figcaption><b>Kill Effects</b>Nine effects, for your kills or any death, mobs too, with or without sounds.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="explain explain-side">
+    <div class="head">
+      <span class="label">The launcher</span>
+      <h2>Press Launch. Every part of it, explained.</h2>
+      <p>Open Rime.exe and this is what you get.</p>
+    </div>
+    <figure class="frame tilt-r" data-pins="launcher">
+      <div class="pinned">
+        <img src="img/launcher.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Rime's launcher: quick join on the left, your skin on a stand in the middle, what's new on the right and one big Launch button">
+        <span class="pin" data-pin="1" style="--x: 67.6%; --y: 4.4%" aria-hidden="true">1</span>
+        <span class="pin" data-pin="2" style="--x: 81%; --y: 11.4%" aria-hidden="true">2</span>
+        <span class="pin" data-pin="3" style="--x: 30.4%; --y: 14.5%" aria-hidden="true">3</span>
+        <span class="pin" data-pin="4" style="--x: 96.2%; --y: 14.5%" aria-hidden="true">4</span>
+        <span class="pin" data-pin="5" style="--x: 35.5%; --y: 86.4%" aria-hidden="true">5</span>
+        <span class="pin" data-pin="6" style="--x: 62.8%; --y: 80.5%" aria-hidden="true">6</span>
+      </div>
+    </figure>
+    <ol class="key" data-key="launcher">
+      <li data-pin="1"><span class="n">1</span><div><b>Pages</b>Home, Versions, Servers and Settings.</div></li>
+      <li data-pin="2"><span class="n">2</span><div><b>Microsoft sign-in</b>Shows your own skin on the stand.</div></li>
+      <li data-pin="3"><span class="n">3</span><div><b>Quick join</b>Six featured servers, one click each.</div></li>
+      <li data-pin="4"><span class="n">4</span><div><b>What's new</b>The newest notes, right on the home page.</div></li>
+      <li data-pin="5"><span class="n">5</span><div><b>Minecraft version</b>Switch to another version of the game.</div></li>
+      <li data-pin="6"><span class="n">6</span><div><b>Launch</b>Starts Minecraft with Rime ready inside.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="head center">
+    <span class="label">Replays</span>
+    <h2>Rime Studio, part by part.</h2>
+    <p>Rime records your sessions and rebuilds them in the game, so you can fly through them.</p>
+  </div>
+  <figure class="frame studio-shot" data-pins="studio">
+    <div class="pinned">
+      <img src="img/studio.webp" width="1280" height="646" loading="lazy" decoding="async" alt="Rime Studio: a camera path with four points drawn over a replay, the camera settings on the right and a timeline below">
+      <span class="pin" data-pin="1" style="--x: 11%; --y: 45%" aria-hidden="true">1</span>
+      <span class="pin" data-pin="2" style="--x: 68.6%; --y: 10.2%" aria-hidden="true">2</span>
+      <span class="pin" data-pin="3" style="--x: 68.6%; --y: 19.8%" aria-hidden="true">3</span>
+      <span class="pin" data-pin="4" style="--x: 21.7%; --y: 85.3%" aria-hidden="true">4</span>
+      <span class="pin" data-pin="5" style="--x: 7.6%; --y: 96%" aria-hidden="true">5</span>
+    </div>
+  </figure>
+  <ol class="key key-row" data-key="studio">
+    <li data-pin="1"><span class="n">1</span><div><b>Camera path</b>Drop points. The camera flies smoothly through them.</div></li>
+    <li data-pin="2"><span class="n">2</span><div><b>Tabs</b>Camera, Look, Speed, Players and Export.</div></li>
+    <li data-pin="3"><span class="n">3</span><div><b>Cameras</b>Free, along your path, or chasing a player.</div></li>
+    <li data-pin="4"><span class="n">4</span><div><b>Speed</b>Slow motion and speed-ups, from 0.5x to 4x.</div></li>
+    <li data-pin="5"><span class="n">5</span><div><b>Timeline</b>Scrub the session, then save it as an .mp4 video.</div></li>
+  </ol>
+  <ul class="tags">
+    <li>Weather</li>
+    <li>Time of day: recorded, dawn, noon, dusk, night</li>
+    <li>Mark in and out</li>
+    <li>Follow any player</li>
+  </ul>
+</section>
+
+<section class="section">
+  <div class="head center">
+    <span class="label">In the world</span>
+    <h2>Marks, maps and build guides.</h2>
+    <p>Small helpers that sit in the world itself.</p>
+  </div>
+  <div class="world">
+    <article>
+      <figure class="frame tilt-l"><img class="keep-right" src="img/waypoints.webp" width="1200" height="553" loading="lazy" decoding="async" alt="Two waypoints in the world, each with its name and distance, and the minimap in the corner"></figure>
+      <h3>Waypoints</h3>
+      <p>Your own marks in each world and server, with a beam and how far away they are. The minimap shows them too, and so does the spot where you last died.</p>
     </article>
-
-    <article class="card post">
-      <!-- A drawing for now. Swap it for a real screenshot or clip of the shader: see README. -->
-      <div class="pic pic-shader" aria-hidden="true">
-        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0b1933"/>
-              <stop offset=".4" stop-color="#1d3766"/>
-              <stop offset=".58" stop-color="#6b5f86"/>
-              <stop offset=".7" stop-color="#d79670"/>
-              <stop offset="1" stop-color="#f6cf97"/>
-            </linearGradient>
-            <radialGradient id="sunglow">
-              <stop offset="0" stop-color="#ffe3ad" stop-opacity=".85"/>
-              <stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="300" height="200" fill="url(#sky)"/>
-          <g fill="#eaf4ff">
-            <circle class="twinkle" cx="34" cy="26" r="1.3"/>
-            <circle class="twinkle" cx="78" cy="52" r="1"/>
-            <circle class="twinkle" cx="118" cy="20" r="1.2"/>
-            <circle class="twinkle" cx="156" cy="44" r=".9"/>
-            <circle class="twinkle" cx="214" cy="24" r="1.3"/>
-            <circle class="twinkle" cx="262" cy="50" r="1"/>
-            <circle class="twinkle" cx="284" cy="16" r="1.1"/>
-          </g>
-          <circle cx="196" cy="130" r="46" fill="url(#sunglow)"/>
-          <circle cx="196" cy="130" r="12" fill="#fff0cf"/>
-          <path d="M0 200V138H24V130H52V122H84V130H108V138H140V146H176V138H200V128H232V120H262V128H284V136H300V200Z" fill="#1b2f4d"/>
-          <path d="M0 200V166H30V158H66V166H96V174H138V182H190V174H226V166H256V158H300V200Z" fill="#0e1a29"/>
-          <path d="M36 124H62V144H52V158H46V144H36Z" fill="#0e1a29"/>
-          <path d="M228 140H250V158H242V166H236V158H228Z" fill="#0e1a29"/>
-        </svg>
-      </div>
-      <h3>a shader with soft light</h3>
-      <span class="switch" aria-hidden="true"><i></i></span>
-    </article>
-
-    <article class="card post">
-      <div class="pic" aria-hidden="true">
-        <svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M30 150C90 150 100 60 160 72S230 130 272 56" fill="none" stroke="#91ddff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="150" r="7" fill="#eff7fd"/><circle cx="160" cy="72" r="7" fill="#eff7fd"/><circle cx="272" cy="56" r="7" fill="#eff7fd"/></svg>
-      </div>
-      <h3>replays with a flying camera</h3>
-      <span class="switch" aria-hidden="true"><i></i></span>
+    <article>
+      <figure class="frame tilt-r"><img src="img/builderz.webp" width="1200" height="628" loading="lazy" decoding="async" alt="builderZ: a see-through build floating over the land, with its panel on the right"></figure>
+      <h3>builderZ</h3>
+      <p>A saved build shown as see-through blocks. Move it, turn it, show one layer at a time, and tick off the block list as you go.</p>
     </article>
   </div>
+</section>
 
-  <details class="all">
-    <summary>26 switches in all. <span class="when-closed">See the whole list</span><span class="when-open">Hide the list</span></summary>
-    <div class="card list">
-      <h3>On your screen</h3>
-      <ul>
-        <li><b>FPS</b> Frames per second.</li>
-        <li><b>Keystrokes</b> Your keys and mouse buttons, lit as you press them.</li>
-        <li><b>CPS</b> Left and right clicks per second.</li>
-        <li><b>Clock</b> Local time, with the date if you like.</li>
-        <li><b>Stopwatch</b> Start, pause and reset.</li>
-        <li><b>Armor HUD</b> Your armor and held items, and how much is left of them.</li>
-        <li><b>Potion Effects</b> Active effects and their time left.</li>
-        <li><b>Coordinates</b> Where you are in the world.</li>
-        <li><b>Minimap</b> The land around you from above.</li>
-        <li><b>Combo</b> Your hits in a row, and how far the last one reached.</li>
-        <li><b>Tab List</b> Hold a key to see who's online, with their faces.</li>
-        <li><b>Session Stats</b> Kills, deaths, hits and time played.</li>
-        <li><b>Death Recap</b> Where you died, and the blows that did it.</li>
-        <li><b>Performance Graph</b> Frame times as a graph.</li>
-        <li><b>Memory</b> How much memory the game is using.</li>
-        <li><b>Chat Position</b> Put the chat where you want it.</li>
-      </ul>
-      <h3>Looks</h3>
-      <ul>
-        <li><b>Shader</b> Warm light, sun rays, soft clouds and a starry sky.</li>
-        <li><b>Frame Generation</b> A generated frame between every two real ones.</li>
-        <li><b>Crosshair</b> Pick a shape, or draw your own.</li>
-        <li><b>Zoom</b> Hold a key to look closer.</li>
-        <li><b>Kill Effects</b> Lightning, fireworks and more. Only you see them.</li>
-        <li><b>Hit Effects</b> Particles where your hits land, trails behind what you throw.</li>
-        <li><b>Hurt Cam</b> Keeps your view level when you take damage.</li>
-      </ul>
-      <h3>Handy</h3>
-      <ul>
-        <li><b>Toggle Sprint</b> Sprint without holding the key.</li>
-        <li><b>Waypoints</b> Your own marks in each world and server.</li>
-        <li><b>builderZ</b> A saved build shown see-through, to build it block by block.</li>
-      </ul>
-    </div>
-  </details>
+<section class="section" id="start">
+  <div class="head center">
+    <span class="label">Start</span>
+    <h2>Playing in a minute.</h2>
+    <p>You need Windows (64-bit) and your own Minecraft Bedrock.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h3>Download</h3><p>One zip, under 3 MB.</p></li>
+    <li><span class="step-n">2</span><h3>Unpack and run</h3><p>Put the folder anywhere and open Rime.exe.</p></li>
+    <li><span class="step-n">3</span><h3>Press Launch</h3><p>Rime starts Minecraft and is ready inside.</p></li>
+  </ol>
+  <div class="start-go">
+    <a class="btn btn-get glow" data-download href="https://github.com/patarhd/rime-releases/releases/latest">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      <span>Get Rime <span data-version>0.2.38</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="answers">
+  <h2 class="section-title">Quick answers</h2>
+  <div class="answers">
+    <div class="qa"><h3>Is it free?</h3><p>Yes, all of it. There's a tip jar if you feel like it.</p></div>
+    <div class="qa"><h3>Does it have cheats?</h3><p>No. It's a HUD, looks and replays. Nothing more.</p></div>
+    <div class="qa"><h3>What do I need?</h3><p>Windows, 64-bit, and your own copy of Minecraft Bedrock.</p></div>
+    <div class="qa"><h3>How do I install it?</h3><p>It comes as a zip. Unpack it anywhere, run Rime.exe, press Launch.</p></div>
+    <div class="qa"><h3>How do I update it?</h3><p>You don't. Rime updates itself when you open it.</p></div>
+    <div class="qa"><h3>Is it official?</h3><p>No. Rime isn't made or approved by Mojang or Microsoft.</p></div>
+  </div>
 </section>
 
 <section class="section tips" id="tip-jar">
-  <div class="card jar">
-    <h2>Rime's free. Tip jar's here.</h2>
-    <p>Only if you want to. Nothing in the game changes.</p>
-    <div class="amounts" role="radiogroup" aria-label="How much" hidden></div>
-    <a class="btn btn-chip" id="chip-in" aria-disabled="true">Opens soon</a>
-    <div class="fine">Opens Stripe's own checkout page. Card details never touch this site.</div>
+  <div class="card jar jar-wide">
+    <div class="jar-text">
+      <h2>Rime's free. Tip jar's here.</h2>
+      <p>Only if you want to. Nothing in the game changes.</p>
+    </div>
+    <div class="jar-go">
+      <div class="amounts" role="radiogroup" aria-label="How much" hidden></div>
+      <a class="btn btn-chip" id="chip-in" aria-disabled="true">Opens soon</a>
+      <div class="fine">Opens Stripe's own checkout page.</div>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
+  <div><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
   <div class="foot-links">
+    <a href="#parts">Features</a>
+    <a href="changelog.html">Changelog</a>
     <a data-discord hidden>Discord</a>
     <a data-contact hidden></a>
   </div>
-  <div><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
 </footer>
 
 </div>
