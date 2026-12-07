@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rime · your game, but comfier</title>
+<meta name="description" content="Rime is a free client for Minecraft Bedrock on Windows. A HUD you drag around, a shader with soft light, replays with a flying camera. No cheats, just nice things.">
+<meta name="theme-color" content="#090f14">
+<link rel="canonical" href="https://rimeclient.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rime · your game, but comfier">
+<meta property="og:description" content="A free client for Minecraft Bedrock. No cheats, just nice things.">
+<meta property="og:url" content="https://rimeclient.com/">
+<meta property="og:image" content="https://rimeclient.com/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="8" y="8" width="1008" height="1008" rx="228" fill="#102131" stroke="rgba(145,221,255,.22)" stroke-width="16"/><path d="M303 381L453 741" stroke="#91DDFF" stroke-width="118" stroke-linecap="round"/><path d="M547 256L697 616" stroke="#C4EEFF" stroke-width="118" stroke-linecap="round"/></svg>
+    Rime
+  </a>
+  <div class="tabs">
+    <a class="tab-home" href="./" aria-current="page">Home</a>
+    <a href="#whats-in-it">What's in it</a>
+    <a href="#tip-jar">Tip jar</a>
+    <a href="changelog.html">Changelog</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="hero-head">
+    <h1>Your game, but comfier.</h1>
+    <p class="sub">A free client for Minecraft Bedrock. No cheats, just nice things.</p>
+  </div>
+
+  <div class="stage">
+    <section class="card news sway" aria-labelledby="news-title">
+      <div class="news-top">
+        <h2 id="news-title">what's new</h2>
+        <span class="pill" data-version>0.2.38</span>
+      </div>
+      <ul class="dots" id="news-list">
+        <li>Frame Generation is a plain switch: on and off at once.</li>
+        <li>No F11 or restart needed when Minecraft starts from Rime.</li>
+      </ul>
+    </section>
+
+    <div class="stand">
+      <img class="drift" src="img/stand.webp" width="460" height="530" alt="">
+    </div>
+
+    <figure class="card menu-shot sway-b">
+      <img src="img/menu.webp" width="825" height="589" alt="Rime's in-game menu: a grid of cards, each with a switch">
+      <figcaption>the menu</figcaption>
+    </figure>
+  </div>
+
+  <div class="get">
+    <div class="launch">
+      <div class="for">For<b>Windows · 64-bit</b></div>
+      <a class="btn btn-get glow" data-download href="https://github.com/patarhd/rime-releases/releases/latest">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        Get Rime
+      </a>
+      <div class="ver">
+        <span>Rime <span data-version>0.2.38</span></span>
+        <span class="dot"><svg width="14" height="14" viewBox="250 220 500 560" aria-hidden="true"><path d="M303 381L453 741" stroke="#91DDFF" stroke-width="118" stroke-linecap="round"/><path d="M547 256L697 616" stroke="#C4EEFF" stroke-width="118" stroke-linecap="round"/></svg></span>
+      </div>
+    </div>
+    <p class="hint">It comes as a zip. Unpack it anywhere and run Rime.exe.</p>
+  </div>
+</header>
+
+<section class="section" id="whats-in-it">
+  <h2 class="section-title">What's in it?</h2>
+
+  <div class="posts">
+    <article class="card post">
+      <div class="pic pic-hud" aria-hidden="true">
+        <div class="keys"><span>W</span><span>A</span><span>S</span><span>D</span></div>
+        <span class="tag fps">144 FPS</span>
+        <span class="tag clock">22:57</span>
+      </div>
+      <h3>a HUD you drag around</h3>
+      <span class="switch" aria-hidden="true"><i></i></span>
+    </article>
+
+    <article class="card post">
+      <!-- A drawing for now. Swap it for a real screenshot or clip of the shader: see README. -->
+      <div class="pic pic-shader" aria-hidden="true">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b1933"/>
+              <stop offset=".4" stop-color="#1d3766"/>
+              <stop offset=".58" stop-color="#6b5f86"/>
+              <stop offset=".7" stop-color="#d79670"/>
+              <stop offset="1" stop-color="#f6cf97"/>
+            </linearGradient>
+            <radialGradient id="sunglow">
+              <stop offset="0" stop-color="#ffe3ad" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="200" fill="url(#sky)"/>
+          <g fill="#eaf4ff">
+            <circle class="twinkle" cx="34" cy="26" r="1.3"/>
+            <circle class="twinkle" cx="78" cy="52" r="1"/>
+            <circle class="twinkle" cx="118" cy="20" r="1.2"/>
+            <circle class="twinkle" cx="156" cy="44" r=".9"/>
+            <circle class="twinkle" cx="214" cy="24" r="1.3"/>
+            <circle class="twinkle" cx="262" cy="50" r="1"/>
+            <circle class="twinkle" cx="284" cy="16" r="1.1"/>
+          </g>
+          <circle cx="196" cy="130" r="46" fill="url(#sunglow)"/>
+          <circle cx="196" cy="130" r="12" fill="#fff0cf"/>
+          <path d="M0 200V138H24V130H52V122H84V130H108V138H140V146H176V138H200V128H232V120H262V128H284V136H300V200Z" fill="#1b2f4d"/>
+          <path d="M0 200V166H30V158H66V166H96V174H138V182H190V174H226V166H256V158H300V200Z" fill="#0e1a29"/>
+          <path d="M36 124H62V144H52V158H46V144H36Z" fill="#0e1a29"/>
+          <path d="M228 140H250V158H242V166H236V158H228Z" fill="#0e1a29"/>
+        </svg>
+      </div>
+      <h3>a shader with soft light</h3>
+      <span class="switch" aria-hidden="true"><i></i></span>
+    </article>
+
+    <article class="card post">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M30 150C90 150 100 60 160 72S230 130 272 56" fill="none" stroke="#91ddff" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="150" r="7" fill="#eff7fd"/><circle cx="160" cy="72" r="7" fill="#eff7fd"/><circle cx="272" cy="56" r="7" fill="#eff7fd"/></svg>
+      </div>
+      <h3>replays with a flying camera</h3>
+      <span class="switch" aria-hidden="true"><i></i></span>
+    </article>
+  </div>
+
+  <details class="all">
+    <summary>26 switches in all. <span class="when-closed">See the whole list</span><span class="when-open">Hide the list</span></summary>
+    <div class="card list">
+      <h3>On your screen</h3>
+      <ul>
+        <li><b>FPS</b> Frames per second.</li>
+        <li><b>Keystrokes</b> Your keys and mouse buttons, lit as you press them.</li>
+        <li><b>CPS</b> Left and right clicks per second.</li>
+        <li><b>Clock</b> Local time, with the date if you like.</li>
+        <li><b>Stopwatch</b> Start, pause and reset.</li>
+        <li><b>Armor HUD</b> Your armor and held items, and how much is left of them.</li>
+        <li><b>Potion Effects</b> Active effects and their time left.</li>
+        <li><b>Coordinates</b> Where you are in the world.</li>
+        <li><b>Minimap</b> The land around you from above.</li>
+        <li><b>Combo</b> Your hits in a row, and how far the last one reached.</li>
+        <li><b>Tab List</b> Hold a key to see who's online, with their faces.</li>
+        <li><b>Session Stats</b> Kills, deaths, hits and time played.</li>
+        <li><b>Death Recap</b> Where you died, and the blows that did it.</li>
+        <li><b>Performance Graph</b> Frame times as a graph.</li>
+        <li><b>Memory</b> How much memory the game is using.</li>
+        <li><b>Chat Position</b> Put the chat where you want it.</li>
+      </ul>
+      <h3>Looks</h3>
+      <ul>
+        <li><b>Shader</b> Warm light, sun rays, soft clouds and a starry sky.</li>
+        <li><b>Frame Generation</b> A generated frame between every two real ones.</li>
+        <li><b>Crosshair</b> Pick a shape, or draw your own.</li>
+        <li><b>Zoom</b> Hold a key to look closer.</li>
+        <li><b>Kill Effects</b> Lightning, fireworks and more. Only you see them.</li>
+        <li><b>Hit Effects</b> Particles where your hits land, trails behind what you throw.</li>
+        <li><b>Hurt Cam</b> Keeps your view level when you take damage.</li>
+      </ul>
+      <h3>Handy</h3>
+      <ul>
+        <li><b>Toggle Sprint</b> Sprint without holding the key.</li>
+        <li><b>Waypoints</b> Your own marks in each world and server.</li>
+        <li><b>builderZ</b> A saved build shown see-through, to build it block by block.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="section tips" id="tip-jar">
+  <div class="card jar">
+    <h2>Rime's free. Tip jar's here.</h2>
+    <p>Only if you want to. Nothing in the game changes.</p>
+    <div class="amounts" role="radiogroup" aria-label="How much" hidden></div>
+    <a class="btn btn-chip" id="chip-in" aria-disabled="true">Opens soon</a>
+    <div class="fine">Opens Stripe's own checkout page. Card details never touch this site.</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-links">
+    <a data-discord hidden>Discord</a>
+    <a data-contact hidden></a>
+  </div>
+  <div><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div>
+</footer>
+
+</div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
