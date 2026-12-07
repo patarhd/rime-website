@@ -16,8 +16,11 @@ The website for Rime Client. Plain HTML and CSS with one small script, no build 
 ## How it gets to rimeclient.com
 
 The site lives on Enzonix hosting. The host keeps a copy of this repository and copies its files into the
-website's folder each time it pulls. So an update is: commit, push, then pull on the host (Enzonix panel,
-the hosting service, Git).
+website's folder each time it pulls. GitHub tells the host about every push to `main`, so an update is just:
+commit and push. It is live a few seconds later.
+
+If a push ever doesn't show up, press "Pull & deploy" by hand: Enzonix panel, the hosting service, Git.
+Files deleted from this repository stay on the host until they are removed there.
 
 The website's folder on the host has its own `.htaccess`, managed there and never overwritten from here.
 These lines sit at the top of it:
