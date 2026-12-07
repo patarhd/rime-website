@@ -11,7 +11,31 @@ The website for Rime Client. Plain HTML and CSS with one small script, no build 
 | `css/site.css` | All the looks |
 | `js/config.js` | **The few things to fill in** (tip links, contact email, Discord, who makes Rime) |
 | `js/site.js` | Fills in the config and the newest release from GitHub |
-| `.htaccess` | Settings for the web host (Apache / cPanel) |
+| `robots.txt`, `sitemap.xml` | For search engines |
+
+## How it gets to rimeclient.com
+
+The site lives on Enzonix hosting. The host keeps a copy of this repository and copies its files into the
+website's folder each time it pulls. So an update is: commit, push, then pull on the host (Enzonix panel,
+the hosting service, Git).
+
+The website's folder on the host has its own `.htaccess`, managed there and never overwritten from here.
+These lines sit at the top of it:
+
+```
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+```
 
 ## Look at it on this computer
 
