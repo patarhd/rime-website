@@ -55,6 +55,10 @@ The version number, the download button and the changelog page all read the newe
 release from `github.com/patarhd/rime-releases` in the visitor's browser. Publishing a release is enough; the
 site needs no change.
 
+The download button gives the newest release's `RimeSetup.exe`, or its zip if that release has no setup. The
+"Start" steps and the "How do I install it?" answer each have a setup and a zip wording (`data-when="setup"` /
+`data-when="zip"` in `index.html`); the page shows the one that matches the file.
+
 ## Still to fill in
 
 All in `js/config.js`:

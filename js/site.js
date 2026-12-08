@@ -89,7 +89,7 @@
   const wantsReleases = $('[data-version]') || $('[data-download]') || $('#log');
   if (!wantsReleases || !window.fetch) return;
 
-  const KEY = 'rime-releases-1';
+  const KEY = 'rime-releases-2';
   const TEN_MINUTES = 10 * 60 * 1000;
 
   // A release's notes are short lines that start with "- ". Anything after them
@@ -118,12 +118,18 @@
       .then((res) => { if (!res.ok) throw new Error('GitHub said ' + res.status); return res.json(); })
       .then((all) => {
         const list = all.filter((r) => !r.draft && !r.prerelease).map((r) => {
-          const zip = (r.assets || []).find((a) => /win64\.zip$/i.test(a.name));
+          // New players get RimeSetup.exe, which sets Rime up for them. Releases
+          // from before it only have the zip.
+          const assets = r.assets || [];
+          const setup = assets.find((a) => /^RimeSetup\.exe$/i.test(a.name));
+          const zip = assets.find((a) => /win64\.zip$/i.test(a.name));
+          const file = setup || zip;
           return {
             version: clean(r.tag_name).replace(/^v/i, ''),
             date: r.published_at,
             notes: notesOf(r.body),
-            download: webLink(zip && zip.browser_download_url) || webLink(r.html_url),
+            download: webLink(file && file.browser_download_url) || webLink(r.html_url),
+            setup: !!setup,
           };
         }).filter((r) => r.version);
         try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list })); } catch (e) { /* private mode */ }
@@ -142,6 +148,9 @@
 
     $$('[data-version]').forEach((n) => { n.textContent = newest.version; });
     if (newest.download) $$('[data-download]').forEach((a) => { a.href = newest.download; });
+    // The steps say "run the setup" or "unpack the zip", to match the file.
+    const kind = newest.setup ? 'setup' : 'zip';
+    $$('[data-when]').forEach((n) => { n.hidden = n.getAttribute('data-when') !== kind; });
 
     const news = $('#news-list');
     if (news && newest.notes.length) {
