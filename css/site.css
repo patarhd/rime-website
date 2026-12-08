@@ -427,9 +427,25 @@ a:hover { color: var(--accent-light); }
   font-size: 14px;
   color: var(--faint);
 }
-.foot-links { display: flex; flex-wrap: wrap; gap: 28px; font-weight: 700; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 700; }
 .foot-links a { color: #c9d6df; }
 .foot-links a:hover { color: var(--text); }
+.foot-fine { flex-basis: 100%; }
+/* The same Discord blue as the button in the top bar */
+.foot-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 0 14px;
+  background: #5865f2;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  transition: background .3s, transform .4s;
+}
+.foot-discord:hover { background: #7782f6; color: #fff; transform: translateY(-2px); }
 
 /* ---- Changelog, thank-you and not-found pages ---- */
 
@@ -464,7 +480,7 @@ a:hover { color: var(--accent-light); }
   html { scroll-behavior: auto; }
   .glow { animation: none; }
   .pin { animation: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
-  .btn, .pin, .key .n, .links a, .nav-get, .nav-discord, .amounts label { transition: none; }
+  .btn, .pin, .key .n, .links a, .nav-get, .nav-discord, .foot-discord, .amounts label { transition: none; }
 }
 
 /* ---- Smaller screens ---- */
