@@ -19,6 +19,7 @@
   --edge: 1px solid rgba(255, 255, 255, .08);
   --head: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -168,8 +169,8 @@ a:hover { color: var(--accent-light); }
 .frame { margin: 0; padding: 12px; background: var(--card); border-radius: 26px; }
 .frame img { width: 100%; border-radius: 16px; }
 .frame figcaption { margin-top: 10px; font-family: var(--head); font-size: 17px; font-weight: 500; color: var(--soft); text-align: center; }
-.tilt-l { transform: rotate(-1deg); }
-.tilt-r { transform: rotate(1deg); }
+.tilt-l { rotate: -1deg; }
+.tilt-r { rotate: 1deg; }
 
 .hero-shot { margin-top: 50px; padding: 14px 14px 16px; }
 
@@ -350,9 +351,8 @@ a:hover { color: var(--accent-light); }
 .qa h3 { font-size: 22px; }
 .qa p { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 
-/* ---- Tip jar ---- */
+/* ---- The card on the thank-you page ---- */
 
-.tips { display: flex; justify-content: center; }
 .jar {
   width: 100%;
   max-width: 620px;
@@ -363,58 +363,7 @@ a:hover { color: var(--accent-light); }
 }
 .jar h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }
 .jar p { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
-.amounts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-.amounts input { position: absolute; opacity: 0; pointer-events: none; }
-.amounts label {
-  display: inline-flex;
-  align-items: center;
-  height: 64px;
-  padding: 0 28px;
-  background: var(--well);
-  border: 2px solid transparent;
-  border-radius: 22px;
-  font-size: 19px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color .3s;
-}
-.amounts label:hover { border-color: rgba(145, 221, 255, .4); }
-.amounts input:checked + label { border-color: var(--accent); }
-.amounts input:focus-visible + label { outline: 3px solid var(--accent-light); outline-offset: 3px; }
 .btn-chip { display: flex; height: 72px; margin-top: 28px; font-size: 23px; }
-.amounts:not([hidden]) + .btn-chip { margin-top: 16px; }
-.fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
-
-/* The home page's tip jar: one calm bar, text on the left, the button on the right */
-.jar-wide {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 28px;
-  max-width: 900px;
-  padding: 34px 40px;
-  transform: none;
-  text-align: left;
-}
-.jar-wide h2 { font-size: clamp(27px, 3vw, 34px); }
-.jar-wide p { margin-top: 8px; font-size: 17px; }
-.jar-go { text-align: center; }
-.jar-wide .amounts { margin: 0 0 14px; }
-.jar-wide .btn-chip {
-  display: inline-flex;
-  min-width: 210px;
-  height: 64px;
-  margin-top: 0;
-  padding: 0 30px;
-  background: var(--well);
-  border: 2px solid var(--accent);
-  color: var(--text);
-  font-size: 22px;
-}
-.jar-wide .btn-chip:hover { background: var(--accent); color: var(--on-accent); }
-.jar-wide .btn-chip[aria-disabled="true"] { background: var(--key); border-color: transparent; color: #9fb2c0; }
-.jar-wide .fine { margin-top: 9px; font-size: 13px; color: var(--faint); }
 
 /* ---- Foot ---- */
 
@@ -473,6 +422,68 @@ a:hover { color: var(--accent-light); }
 
 .glow { animation: glow 5s ease-in-out infinite alternate; }
 
+/* A soft light behind the top of the home page, drifting slowly */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -60px;
+  width: min(1240px, 100%);
+  height: 520px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(145, 221, 255, .075), rgba(145, 221, 255, .03) 45%, rgba(145, 221, 255, .01) 75%, transparent);
+  pointer-events: none;
+}
+
+/* The script puts .motion on the page unless the visitor's system asks for less
+   motion. Without it, or without the script, everything simply stands still. */
+
+/* Parts drift up into place as they come into view, one after another (--d). */
+.motion [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 1s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s);
+}
+.motion [data-reveal].in { opacity: 1; translate: none; }
+
+/* Pictures lean a little toward the mouse (--rx, --ry), and a soft light follows it (--mx, --my). */
+@property --glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+.motion .frame, .motion .panel-pic, .motion .qa, .motion .glance {
+  transition: opacity 1s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s),
+    transform .8s var(--ease), --glow .6s ease;
+}
+.motion .frame, .motion .panel-pic {
+  transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(145, 221, 255, calc(.45 * var(--glow))), transparent 72%) var(--card);
+}
+.motion .qa {
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(145, 221, 255, calc(.09 * var(--glow))), transparent 70%) var(--panel);
+}
+.motion .glance {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(145, 221, 255, calc(.08 * var(--glow))), transparent 70%) var(--panel);
+}
+@media (hover: hover) {
+  .motion .frame:hover, .motion .panel-pic:hover, .motion .qa:hover, .motion .glance:hover { --glow: 1; }
+}
+
+/* The numbered pins pop onto a picture one after another (--pd), and their words follow. */
+.motion [data-pins] .pin {
+  scale: 0;
+  transition: background .3s, transform .3s, scale .7s cubic-bezier(.34, 1.56, .64, 1) var(--pd, 0s);
+}
+.motion [data-pins].in .pin { scale: 1; }
+.motion .callout .tip {
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity .7s var(--ease) calc(var(--pd, 0s) + .15s), translate .7s var(--ease) calc(var(--pd, 0s) + .15s);
+}
+.motion [data-pins].in .callout .tip { opacity: 1; translate: none; }
+
+.motion .hero::before { animation: drift 18s ease-in-out infinite alternate; }
+
+@keyframes drift { from { translate: -56% -4%; scale: 1; } to { translate: -44% 8%; scale: 1.15; } }
 @keyframes glow { from { box-shadow: 0 0 30px rgba(145, 221, 255, .10); } to { box-shadow: 0 0 56px rgba(145, 221, 255, .24); } }
 @keyframes ping {
   0% { box-shadow: 0 0 0 0 rgba(145, 221, 255, .5), 0 4px 14px rgba(0, 0, 0, .4); }
@@ -483,7 +494,7 @@ a:hover { color: var(--accent-light); }
   html { scroll-behavior: auto; }
   .glow { animation: none; }
   .pin { animation: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
-  .btn, .pin, .key .n, .links a, .nav-get, .nav-discord, .foot-discord, .amounts label { transition: none; }
+  .btn, .pin, .key .n, .links a, .nav-get, .nav-discord, .foot-discord { transition: none; }
 }
 
 /* ---- Smaller screens ---- */
@@ -549,9 +560,6 @@ a:hover { color: var(--accent-light); }
   .world { grid-template-columns: 1fr; gap: 44px; margin-top: 32px; }
   .answers { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
   .jar { padding: 36px 22px 30px; }
-  .jar-wide { justify-content: center; padding: 30px 22px; text-align: center; }
-  .jar-go { width: 100%; }
-  .jar-wide .btn-chip { width: 100%; max-width: 320px; }
   .foot { margin-top: 96px; justify-content: center; text-align: center; }
   .foot-links { justify-content: center; width: 100%; }
   .page-head { padding-top: 40px; }

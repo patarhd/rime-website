@@ -1,6 +1,6 @@
 /* Rime website: the small moving parts.
    The pages read fine without this file. It fills in what js/config.js holds
-   (tip jar, contact, whether downloads are open) and the newest release from GitHub
+   (contact, Discord, whether downloads are open) and the newest release from GitHub
    (version, notes, download). */
 
 (() => {
@@ -57,44 +57,97 @@
     });
   });
 
-  /* ---- Tip jar ---- */
+  /* ---- Motion: parts drift in as they come into view, pictures lean toward the mouse ---- */
 
-  const jar = $('#tip-jar');
-  if (jar) {
-    const box = $('.amounts', jar);
-    const go = $('#chip-in');
-    const tips = (Array.isArray(cfg.tips) ? cfg.tips : []).filter((t) => t && clean(t.label));
-    const middle = Math.floor((tips.length - 1) / 2);
-
-    box.textContent = '';
-    tips.forEach((tip, i) => {
-      const input = make('input');
-      input.type = 'radio';
-      input.name = 'tip';
-      input.id = 'tip-' + i;
-      input.checked = i === middle;
-      const label = make('label', null, clean(tip.label));
-      label.htmlFor = input.id;
-      box.append(input, label);
+  const still = !('IntersectionObserver' in window)
+    || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const watcher = still ? null : new IntersectionObserver((seen) => {
+    seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      watcher.unobserve(e.target);
+      if (e.target.onSeen) e.target.onSeen();
     });
-    box.hidden = tips.length < 2;
+  }, { rootMargin: '0px 0px -6% 0px' });
 
-    const sync = () => {
-      const chosen = tips[Math.max(0, $$('input', box).findIndex((n) => n.checked))];
-      const link = webLink(chosen && chosen.link) || webLink(cfg.tipLink);
-      if (link) {
-        go.href = link;
-        go.rel = 'noopener';
-        go.removeAttribute('aria-disabled');
-        go.textContent = 'Chip in';
-      } else {
-        go.removeAttribute('href');
-        go.setAttribute('aria-disabled', 'true');
-        go.textContent = 'Opens soon';
-      }
-    };
-    box.addEventListener('change', sync);
-    sync();
+  // Shows `nodes` one after another, `step` seconds apart, once they come into view.
+  const reveal = (nodes, step = 0.08, start = 0) => {
+    if (!watcher) return;
+    nodes.forEach((n, i) => {
+      n.setAttribute('data-reveal', '');
+      n.style.setProperty('--d', Math.min(start + i * step, 0.9).toFixed(2) + 's');
+      watcher.observe(n);
+    });
+  };
+
+  if (watcher) {
+    document.documentElement.classList.add('motion');
+
+    reveal($$('.hero > *'), 0.1);
+    reveal($$('.hero-shot'), 0, 0.4);
+    reveal($$('.glance li'), 0.06);
+    $$('.head, .page-head').forEach((head) => reveal(Array.from(head.children), 0.08));
+    reveal($$('.section-title'));
+    reveal($$('.explain > .frame, .studio-shot'));
+    $$('.key').forEach((key) => reveal($$('li', key), 0.05, 0.1));
+    reveal($$('.panels figure'), 0.1);
+    reveal($$('.tags li'), 0.03);
+    reveal($$('.world article'), 0.12);
+    reveal($$('.answers .qa'), 0.06);
+    reveal($$('.log .rel'), 0.08);
+    reveal($$('.more, .note .card'));
+
+    // The pins pop onto each picture one after another, once the picture itself is in.
+    $$('[data-pins]').forEach((fig) => {
+      const after = (parseFloat(fig.style.getPropertyValue('--d')) || 0) + 0.6;
+      $$('.pin', fig).forEach((pin, i) => {
+        (pin.closest('.callout') || pin).style.setProperty('--pd', (after + i * 0.14).toFixed(2) + 's');
+      });
+    });
+
+    // A plain number at a glance counts up the first time it is seen.
+    $$('.glance li').forEach((li) => {
+      const b = $('b', li);
+      if (!b || !/^\d+$/.test(b.textContent.trim())) return;
+      const to = parseInt(b.textContent, 10);
+      li.onSeen = () => {
+        const begin = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - begin) / 1400);
+          b.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(() => { b.textContent = String(to); }, 1600); // lands on the number even if frames stall
+      };
+    });
+
+    // With a mouse, pictures lean a little toward it and a soft light follows it.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('.frame, .panel-pic, .qa, .glance').forEach((el) => {
+        const leans = el.matches('.frame, .panel-pic');
+        let queued = 0;
+        el.addEventListener('pointermove', (ev) => {
+          cancelAnimationFrame(queued);
+          queued = requestAnimationFrame(() => {
+            const box = el.getBoundingClientRect();
+            const x = (ev.clientX - box.left) / box.width;
+            const y = (ev.clientY - box.top) / box.height;
+            el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            if (leans) {
+              el.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
+              el.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
+            }
+          });
+        });
+        el.addEventListener('pointerleave', () => {
+          cancelAnimationFrame(queued);
+          el.style.removeProperty('--rx');
+          el.style.removeProperty('--ry');
+        });
+      });
+    }
   }
 
   /* ---- The newest release, straight from GitHub ---- */
@@ -186,6 +239,7 @@
         card.append(top, notes);
         log.append(card);
       });
+      reveal($$('.rel', log), 0.08);
     }
   };
 
