@@ -92,6 +92,19 @@ a:hover { color: var(--accent-light); }
   transition: background .3s;
 }
 .nav-get:hover { background: var(--accent-light); color: var(--on-accent); }
+.nav-end { display: flex; align-items: center; gap: 10px; }
+/* Discord's own blue, so the logo reads at a glance */
+.nav-discord {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #5865f2;
+  border-radius: 50%;
+  color: #fff;
+  transition: background .3s, transform .4s;
+}
+.nav-discord:hover { background: #7782f6; color: #fff; transform: translateY(-2px); }
 
 /* ---- Buttons and small labels ---- */
 
@@ -451,7 +464,7 @@ a:hover { color: var(--accent-light); }
   html { scroll-behavior: auto; }
   .glow { animation: none; }
   .pin { animation: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
-  .btn, .pin, .key .n, .links a, .nav-get, .amounts label { transition: none; }
+  .btn, .pin, .key .n, .links a, .nav-get, .nav-discord, .amounts label { transition: none; }
 }
 
 /* ---- Smaller screens ---- */
@@ -489,6 +502,9 @@ a:hover { color: var(--accent-light); }
   .links { font-size: 15px; }
   .links a { height: 40px; padding: 0 13px; }
   .nav-get { height: 42px; padding: 0 18px; font-size: 15px; }
+  .nav-end { gap: 8px; }
+  .nav-discord { width: 42px; height: 42px; }
+  .nav-discord svg { width: 22px; height: 22px; }
   .hero { padding-top: 26px; }
   .btn-get, .btn-soft { flex: 1 1 100%; }
   .btn-soft { height: 58px; font-size: 20px; }
