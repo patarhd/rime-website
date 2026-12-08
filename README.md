@@ -59,6 +59,13 @@ The download button gives the newest release's `RimeSetup.exe`, or its zip if th
 "Start" steps and the "How do I install it?" answer each have a setup and a zip wording (`data-when="setup"` /
 `data-when="zip"` in `index.html`); the page shows the one that matches the file.
 
+## After changing css/ or js/
+
+Browsers keep `css/site.css`, `js/config.js` and `js/site.js` for a day (the host's `.htaccess` above), but never
+keep the pages. So every page asks for them with a number, `?v=2`. When you change any of the three, raise that
+number by one on all four pages (`index.html`, `changelog.html`, `thanks.html`, `404.html`), and visitors get the
+new files straight away. Pictures are kept for 30 days: a changed picture gets a new file name.
+
 ## Still to fill in
 
 All in `js/config.js`:
