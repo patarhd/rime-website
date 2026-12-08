@@ -4,7 +4,7 @@ The website for Rime Client. Plain HTML and CSS with one small script, no build 
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: real screenshots with numbered pins that explain every part (the game, the menu, four settings panels, the launcher, Rime Studio, waypoints and builderZ), how to start, quick answers, the tip jar |
+| `index.html` | Home: real screenshots with numbered pins that explain every part (the game, the menu, four settings panels, the launcher, Rime Studio, waypoints and builderZ), quick answers, the tip jar |
 | `changelog.html` | Every release, newest first |
 | `thanks.html` | Where Stripe sends people after a tip |
 | `404.html` | Shown for addresses that don't exist |
@@ -56,8 +56,8 @@ release from `github.com/patarhd/rime-releases` in the visitor's browser. Publis
 site needs no change.
 
 The download button gives the newest release's `RimeSetup.exe`, or its zip if that release has no setup. The
-"Start" steps and the "How do I install it?" answer each have a setup and a zip wording (`data-when="setup"` /
-`data-when="zip"` in `index.html`); the page shows the one that matches the file.
+"How do I install it?" answer has a setup and a zip wording (`data-when="setup"` / `data-when="zip"` in
+`index.html`); the page shows the one that matches the file.
 
 ## After changing css/ or js/
 
