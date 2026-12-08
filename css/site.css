@@ -123,8 +123,6 @@ a:hover { color: var(--accent-light); }
 .btn:hover { background: var(--accent-light); color: var(--on-accent); transform: translateY(-2px); }
 .btn[aria-disabled="true"] { background: var(--key); color: #9fb2c0; cursor: default; pointer-events: none; }
 .btn-get { height: 68px; min-width: 230px; padding: 0 30px; font-size: 23px; }
-.btn-soft { height: 68px; padding: 0 30px; background: var(--card); color: var(--text); font-size: 22px; }
-.btn-soft:hover { background: #24313b; color: var(--text); }
 
 /* A download button holds two faces: "Soon" until Rime is out, "Get Rime" after
    (downloadsOpen in js/config.js). Their icon and words sit in the button itself. */
@@ -534,8 +532,7 @@ a:hover { color: var(--accent-light); }
   .nav-discord { width: 42px; height: 42px; }
   .nav-discord svg { width: 22px; height: 22px; }
   .hero { padding-top: 26px; }
-  .btn-get, .btn-soft { flex: 1 1 100%; }
-  .btn-soft { height: 58px; font-size: 20px; }
+  .btn-get { flex: 1 1 100%; }
   .hero-shot { margin-top: 36px; padding: 9px 9px 12px; }
   .frame { padding: 9px; border-radius: 22px; }
   .frame img { border-radius: 14px; }
