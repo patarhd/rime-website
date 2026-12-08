@@ -126,6 +126,18 @@ a:hover { color: var(--accent-light); }
 .btn-soft { height: 68px; padding: 0 30px; background: var(--card); color: var(--text); font-size: 22px; }
 .btn-soft:hover { background: #24313b; color: var(--text); }
 
+/* A download button holds two faces: "Soon" until Rime is out, "Get Rime" after
+   (downloadsOpen in js/config.js). Their icon and words sit in the button itself. */
+.btn [data-soon], .btn [data-open], .nav-get [data-soon], .nav-get [data-open] { display: inline-flex; align-items: center; gap: inherit; }
+.btn-get[aria-disabled="true"], .nav-get[aria-disabled="true"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+  cursor: default;
+  pointer-events: none;
+  animation: none;
+}
+
 .label {
   display: inline-flex;
   align-items: center;

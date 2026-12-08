@@ -7,6 +7,11 @@ window.RIME_SITE = {
   // its notes and the download from here.
   releasesRepo: "patarhd/rime-releases",
 
+  // Rime isn't out yet: every Get Rime button says "Soon" and goes nowhere,
+  // and the changelog hides its link to GitHub. Set this to true on release
+  // day and the buttons give the newest RimeSetup.exe.
+  downloadsOpen: false,
+
   // Tip jar, one of two ways:
   //
   // 1) One link where people type their own amount:

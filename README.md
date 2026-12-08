@@ -62,7 +62,7 @@ The download button gives the newest release's `RimeSetup.exe`, or its zip if th
 ## After changing css/ or js/
 
 Browsers keep `css/site.css`, `js/config.js` and `js/site.js` for a day (the host's `.htaccess` above), but never
-keep the pages. So every page asks for them with a number, `?v=2`. When you change any of the three, raise that
+keep the pages. So every page asks for them with a number, like `?v=3`. When you change any of the three, raise that
 number by one on all four pages (`index.html`, `changelog.html`, `thanks.html`, `404.html`), and visitors get the
 new files straight away. Pictures are kept for 30 days: a changed picture gets a new file name.
 
@@ -70,6 +70,9 @@ new files straight away. Pictures are kept for 30 days: a changed picture gets a
 
 All in `js/config.js`:
 
+- **Downloads.** Until Rime is out to everyone, `downloadsOpen` is `false`: every Get Rime button says "Soon"
+  and goes nowhere, and the changelog hides its link to GitHub. On release day set it to `true` (and raise the
+  `?v=` number, see above); the buttons then give the newest release's file.
 - **Tip jar.** Make a Payment Link in your Stripe account and paste it in. For one link where people type their
   own amount, use `tipLink`. For a few fixed amounts, make one link per amount and list them under `tips`.
   In each link's "After payment" settings, send people to `https://<your domain>/thanks.html`.

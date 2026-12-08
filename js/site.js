@@ -1,6 +1,7 @@
 /* Rime website: the small moving parts.
    The pages read fine without this file. It fills in what js/config.js holds
-   (tip jar, contact) and the newest release from GitHub (version, notes, download). */
+   (tip jar, contact, whether downloads are open) and the newest release from GitHub
+   (version, notes, download). */
 
 (() => {
   const cfg = window.RIME_SITE || {};
@@ -30,6 +31,18 @@
   const madeBy = clean(cfg.madeBy);
   if (madeBy) {
     $$('[data-madeby]').forEach((s) => { s.textContent = 'Made by ' + madeBy + '.'; s.hidden = false; });
+  }
+
+  /* ---- Download buttons: "Soon" until Rime is out ---- */
+
+  const open = cfg.downloadsOpen === true;
+  $$('[data-soon]').forEach((n) => { n.hidden = open; });
+  $$('[data-open]').forEach((n) => { n.hidden = !open; });
+  if (open) {
+    $$('[data-download]').forEach((a) => {
+      a.href = 'https://github.com/' + repo + '/releases/latest';
+      a.removeAttribute('aria-disabled');
+    });
   }
 
   /* ---- Numbered pins: point at a pin or at its line in the key, and both light up ---- */
@@ -147,7 +160,7 @@
     const newest = list[0];
 
     $$('[data-version]').forEach((n) => { n.textContent = newest.version; });
-    if (newest.download) $$('[data-download]').forEach((a) => { a.href = newest.download; });
+    if (open && newest.download) $$('[data-download]').forEach((a) => { a.href = newest.download; });
     // The steps say "run the setup" or "unpack the zip", to match the file.
     const kind = newest.setup ? 'setup' : 'zip';
     $$('[data-when]').forEach((n) => { n.hidden = n.getAttribute('data-when') !== kind; });
