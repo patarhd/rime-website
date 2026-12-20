@@ -1,7 +1,6 @@
-/* Rime website: the small moving parts.
+/* Rime website: the small moving parts every page shares.
    The pages read fine without this file. It fills in what js/config.js holds
-   (contact, Discord, whether downloads are open) and the newest release from GitHub
-   (version, notes, download). */
+   (early access, contact, Discord) and the newest release from GitHub. */
 
 (() => {
   const cfg = window.RIME_SITE || {};
@@ -26,38 +25,28 @@
   }
   const discord = webLink(cfg.discord);
   if (discord) {
-    $$('[data-discord]').forEach((a) => { a.href = discord; a.rel = 'noopener'; a.hidden = false; });
+    $$('[data-discord]').forEach((a) => { a.href = discord; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
   }
   const madeBy = clean(cfg.madeBy);
   if (madeBy) {
     $$('[data-madeby]').forEach((s) => { s.textContent = 'Made by ' + madeBy + '.'; s.hidden = false; });
   }
 
-  /* ---- Download buttons: "Soon" until Rime is out ---- */
+  /* ---- Early access: "Coming soon" until there is a payment link ---- */
+
+  const early = cfg.earlyAccess || {};
+  const price = clean(early.price);
+  const pay = /^https:\/\/buy\.stripe\.com\//i.test(clean(early.link)) ? webLink(early.link) : '';
+  const selling = early.open === true && !!pay;
+  if (price) $$('[data-price]').forEach((n) => { n.textContent = price; });
+  $$('[data-buy-soon]').forEach((n) => { n.hidden = selling; });
+  $$('[data-buy-open]').forEach((n) => { n.hidden = !selling; });
+  if (selling) $$('[data-buy]').forEach((a) => { a.href = pay; });
 
   const open = cfg.downloadsOpen === true;
-  $$('[data-soon]').forEach((n) => { n.hidden = open; });
   $$('[data-open]').forEach((n) => { n.hidden = !open; });
-  if (open) {
-    $$('[data-download]').forEach((a) => {
-      a.href = 'https://github.com/' + repo + '/releases/latest';
-      a.removeAttribute('aria-disabled');
-    });
-  }
 
-  /* ---- Numbered pins: point at a pin or at its line in the key, and both light up ---- */
-
-  $$('[data-pins]').forEach((fig) => {
-    const parts = $$('.pin[data-pin]', fig).concat($$('[data-key="' + fig.getAttribute('data-pins') + '"] [data-pin]'));
-    const light = (n, on) => parts.forEach((el) => { if (el.getAttribute('data-pin') === n) el.classList.toggle('lit', on); });
-    parts.forEach((el) => {
-      const n = el.getAttribute('data-pin');
-      el.addEventListener('mouseenter', () => light(n, true));
-      el.addEventListener('mouseleave', () => light(n, false));
-    });
-  });
-
-  /* ---- Motion: parts drift in as they come into view, pictures lean toward the mouse ---- */
+  /* ---- Motion: parts rise as they come into view; the panel's light follows the section ---- */
 
   const still = !('IntersectionObserver' in window)
     || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -66,96 +55,73 @@
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
       watcher.unobserve(e.target);
-      if (e.target.onSeen) e.target.onSeen();
+      e.target.dispatchEvent(new Event('seen'));
     });
-  }, { rootMargin: '0px 0px -6% 0px' });
-
-  // Shows `nodes` one after another, `step` seconds apart, once they come into view.
-  const reveal = (nodes, step = 0.08, start = 0) => {
-    if (!watcher) return;
-    nodes.forEach((n, i) => {
-      n.setAttribute('data-reveal', '');
-      n.style.setProperty('--d', Math.min(start + i * step, 0.9).toFixed(2) + 's');
-      watcher.observe(n);
-    });
-  };
-
+  }, { threshold: 0.12 });
   if (watcher) {
     document.documentElement.classList.add('motion');
-
-    reveal($$('.hero > *'), 0.1);
-    reveal($$('.hero-shot'), 0, 0.4);
-    reveal($$('.glance li'), 0.06);
-    $$('.head, .page-head').forEach((head) => reveal(Array.from(head.children), 0.08));
-    reveal($$('.section-title'));
-    reveal($$('.explain > .frame, .studio-shot'));
-    $$('.key').forEach((key) => reveal($$('li', key), 0.05, 0.1));
-    reveal($$('.panels figure'), 0.1);
-    reveal($$('.tags li'), 0.03);
-    reveal($$('.world article'), 0.12);
-    reveal($$('.answers .qa'), 0.06);
-    reveal($$('.log .rel'), 0.08);
-    reveal($$('.more, .note .card'));
-
-    // The pins pop onto each picture one after another, once the picture itself is in.
-    $$('[data-pins]').forEach((fig) => {
-      const after = (parseFloat(fig.style.getPropertyValue('--d')) || 0) + 0.6;
-      $$('.pin', fig).forEach((pin, i) => {
-        (pin.closest('.callout') || pin).style.setProperty('--pd', (after + i * 0.14).toFixed(2) + 's');
-      });
-    });
-
-    // A plain number at a glance counts up the first time it is seen.
-    $$('.glance li').forEach((li) => {
-      const b = $('b', li);
-      if (!b || !/^\d+$/.test(b.textContent.trim())) return;
-      const to = parseInt(b.textContent, 10);
-      li.onSeen = () => {
-        const begin = performance.now();
-        const tick = (now) => {
-          const p = Math.min(1, (now - begin) / 1400);
-          b.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        setTimeout(() => { b.textContent = String(to); }, 1600); // lands on the number even if frames stall
-      };
-    });
-
-    // With a mouse, pictures lean a little toward it and a soft light follows it.
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      $$('.frame, .panel-pic, .qa, .glance').forEach((el) => {
-        const leans = el.matches('.frame, .panel-pic');
-        let queued = 0;
-        el.addEventListener('pointermove', (ev) => {
-          cancelAnimationFrame(queued);
-          queued = requestAnimationFrame(() => {
-            const box = el.getBoundingClientRect();
-            const x = (ev.clientX - box.left) / box.width;
-            const y = (ev.clientY - box.top) / box.height;
-            el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-            el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-            if (leans) {
-              el.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
-              el.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
-            }
-          });
-        });
-        el.addEventListener('pointerleave', () => {
-          cancelAnimationFrame(queued);
-          el.style.removeProperty('--rx');
-          el.style.removeProperty('--ry');
-        });
-      });
+    $$('.rise').forEach((n) => watcher.observe(n));
+    // Coming from another page of the site, what is on screen is simply there: only the rest rises.
+    const inside = !!window.rimeInside;
+    if (inside || location.hash) {
+      if (inside) document.documentElement.classList.add('calm');
+      const goal = /^#\w+$/.test(location.hash) && $(location.hash);      // the browser has not scrolled to it yet
+      const there = goal ? $$('.rise', goal) : $$('.rise').filter((n) => n.getBoundingClientRect().top < innerHeight);
+      there.forEach((n) => { n.style.transition = 'none'; n.classList.add('in'); });
+      requestAnimationFrame(() => requestAnimationFrame(() => there.forEach((n) => { n.style.transition = ''; })));
     }
   }
 
+  const links = $$('.rail a.go');
+  const dot = $('.rail .dot');
+  const samePage = (a) => a.pathname === location.pathname;
+  const mark = (link) => {
+    if (!link || link.classList.contains('on')) return;
+    links.forEach((a) => a.classList.toggle('on', a === link));
+    if (dot) dot.style.top = link.offsetTop + 'px';
+  };
+  const parts = $$('section[id]').map((s) => [s, links.find((a) => samePage(a) && a.hash === '#' + s.id)]).filter(([, a]) => a);
+  const current = () => {
+    const here = parts.find(([s]) => { const r = s.getBoundingClientRect(); return r.top <= innerHeight * .47 && r.bottom > innerHeight * .47; });
+    return here && here[1];
+  };
+
+  // The light starts where the last page left it, then glides to this page's button.
+  const first = links.find((a) => a.hash && a.hash === location.hash && samePage(a)) || $('.rail [data-here]');
+  let held = true;                       // while held, passing other parts doesn't move the light
+  let letGo = 0;
+  let pressed = false;
+  const hold = (ms) => { held = true; clearTimeout(letGo); letGo = setTimeout(() => { held = false; mark(current()); }, ms); };
+  hold(700);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (dot) dot.style.transition = ''; if (!pressed) mark(first); }));
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 80));
+
+  let asked = false;
+  addEventListener('scroll', () => {
+    if (asked || !parts.length) return;
+    asked = true;
+    requestAnimationFrame(() => { asked = false; if (!held) mark(current()); });
+  }, { passive: true });
+  addEventListener('scrollend', () => { if (held) hold(60); });
+  ['wheel', 'touchmove'].forEach((n) => addEventListener(n, () => { held = false; }, { passive: true }));
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !samePage(a)) return;
+    if (a.hash) { pressed = true; if (dot) dot.style.transition = ''; mark(a); hold('onscrollend' in window ? 5000 : 1600); return; }   // the light goes there at once
+    e.preventDefault();                  // the page you are on: stay, and go back to its top
+    scrollTo({ top: 0 });
+  }));
+  addEventListener('resize', () => { const a = links.find((x) => x.classList.contains('on')); if (dot && a) dot.style.top = a.offsetTop + 'px'; });
+  addEventListener('pagehide', () => {
+    const at = links.findIndex((a) => a.classList.contains('on'));
+    window.rimeBag.set('rime-left', Date.now());
+    window.rimeBag.set('rime-rail', at < 0 ? '' : at);
+  });
+
   /* ---- The newest release, straight from GitHub ---- */
 
-  const wantsReleases = $('[data-version]') || $('[data-download]') || $('#log');
-  if (!wantsReleases || !window.fetch) return;
+  if (!($('[data-version]') || $('#log')) || !window.fetch) return;
 
-  const KEY = 'rime-releases-2';
+  const KEY = 'rime-releases-3';
   const TEN_MINUTES = 10 * 60 * 1000;
 
   // A release's notes are short lines that start with "- ". Anything after them
@@ -183,21 +149,11 @@
     })
       .then((res) => { if (!res.ok) throw new Error('GitHub said ' + res.status); return res.json(); })
       .then((all) => {
-        const list = all.filter((r) => !r.draft && !r.prerelease).map((r) => {
-          // New players get RimeSetup.exe, which sets Rime up for them. Releases
-          // from before it only have the zip.
-          const assets = r.assets || [];
-          const setup = assets.find((a) => /^RimeSetup\.exe$/i.test(a.name));
-          const zip = assets.find((a) => /win64\.zip$/i.test(a.name));
-          const file = setup || zip;
-          return {
-            version: clean(r.tag_name).replace(/^v/i, ''),
-            date: r.published_at,
-            notes: notesOf(r.body),
-            download: webLink(file && file.browser_download_url) || webLink(r.html_url),
-            setup: !!setup,
-          };
-        }).filter((r) => r.version);
+        const list = all.filter((r) => !r.draft && !r.prerelease).map((r) => ({
+          version: clean(r.tag_name).replace(/^v/i, ''),
+          date: r.published_at,
+          notes: notesOf(r.body),
+        })).filter((r) => r.version);
         try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list })); } catch (e) { /* private mode */ }
         return list;
       });
@@ -210,26 +166,20 @@
 
   const show = (list) => {
     if (!list.length) return;
-    const newest = list[0];
-
-    $$('[data-version]').forEach((n) => { n.textContent = newest.version; });
-    if (open && newest.download) $$('[data-download]').forEach((a) => { a.href = newest.download; });
-    // The steps say "run the setup" or "unpack the zip", to match the file.
-    const kind = newest.setup ? 'setup' : 'zip';
-    $$('[data-when]').forEach((n) => { n.hidden = n.getAttribute('data-when') !== kind; });
+    $$('[data-version]').forEach((n) => { n.textContent = list[0].version; });
 
     const news = $('#news-list');
-    if (news && newest.notes.length) {
+    if (news && list[0].notes.length) {
       news.textContent = '';
-      newest.notes.slice(0, 3).forEach((line) => news.append(make('li', null, line)));
+      list[0].notes.slice(0, 3).forEach((line) => news.append(make('li', null, line)));
     }
 
     const log = $('#log');
     if (log) {
       log.textContent = '';
       list.forEach((r) => {
-        const card = make('article', 'card rel');
-        const top = make('div', 'rel-top');
+        const card = make('article', 'card rel rise');
+        const top = make('div');
         top.append(make('h2', null, 'Rime ' + r.version));
         const when = make('time', null, niceDate(r.date));
         when.dateTime = clean(r.date).slice(0, 10);
@@ -238,8 +188,8 @@
         r.notes.forEach((line) => notes.append(make('li', null, line)));
         card.append(top, notes);
         log.append(card);
+        if (watcher) watcher.observe(card);
       });
-      reveal($$('.rel', log), 0.08);
     }
   };
 

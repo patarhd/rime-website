@@ -1,17 +1,21 @@
 # Rime website
 
-The website for Rime Client. Plain HTML and CSS with one small script, no build step.
+The website for Rime Client. Plain HTML and CSS with a few small scripts, no build step.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: real screenshots with numbered pins that explain every part (the game, the menu, four settings panels, the launcher, Rime Studio, waypoints and builderZ) and quick answers |
+| `index.html` | Home, in the look of Rime's launcher: the switches with their real settings, the shader from day to night, replays, the launcher, early access and quick answers |
+| `menu.html` | Try the menu: a copy of Rime's menu and HUD that works on the page. `menu.html#minimap` opens with that module on and its settings out |
 | `changelog.html` | Every release, newest first |
-| `thanks.html` | A thank-you page from the old tip jar; nothing links to it now |
+| `thanks.html` | Where a buyer lands after paying |
 | `404.html` | Shown for addresses that don't exist |
-| `css/site.css` | All the looks |
-| `js/config.js` | **The few things to fill in** (downloads switch, contact email, Discord, who makes Rime) |
-| `js/site.js` | Fills in the config and the newest release from GitHub |
-| `img/` | The logo, the link-preview picture and the screenshots the home page shows |
+| `css/site.css`, `css/menu.css` | All the looks; the second is only for `menu.html` |
+| `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, who makes Rime) |
+| `js/modules.js` | Every module: name, group, sentence, and its settings with their names and starting values |
+| `js/site.js` | Fills in the config and the newest release from GitHub, and moves the side panel's light |
+| `js/home.js` | Home's list of switches and the sun you can drag |
+| `js/menu.js` | What each module does on `menu.html` |
+| `img/` | The logo, the link-preview picture and the screenshots |
 | `robots.txt`, `sitemap.xml` | For search engines |
 
 ## How it gets to rimeclient.com
@@ -51,41 +55,39 @@ Then open http://localhost:8000.
 
 ## What updates by itself
 
-The version number, the download button and the changelog page all read the newest
-release from `github.com/patarhd/rime-releases` in the visitor's browser. Publishing a release is enough; the
-site needs no change.
-
-The download button gives the newest release's `RimeSetup.exe`, or its zip if that release has no setup. The
-"How do I install it?" answer has a setup and a zip wording (`data-when="setup"` / `data-when="zip"` in
-`index.html`); the page shows the one that matches the file.
+The version number and the changelog read the newest release from `github.com/patarhd/rime-releases` in the
+visitor's browser. Publishing a release is enough for those. The three lines under "What's new" on the home page
+are written by hand.
 
 ## After changing css/ or js/
 
-Browsers keep `css/site.css`, `js/config.js` and `js/site.js` for a day (the host's `.htaccess` above), but never
-keep the pages. So every page asks for them with a number, like `?v=3`. When you change any of the three, raise that
-number by one on all four pages (`index.html`, `changelog.html`, `thanks.html`, `404.html`), and visitors get the
-new files straight away. Pictures are kept for 30 days: a changed picture gets a new file name.
+Browsers keep the files in `css/` and `js/` for a day (the host's `.htaccess` above), but never keep the pages. So
+every page asks for them with a number, like `?v=7`. When you change any of them, raise that number by one on all
+five pages, and visitors get the new files straight away. Pictures are kept for 30 days: a changed picture gets a
+new file name.
 
-## Still to fill in
+## Early access
 
-All in `js/config.js`:
+In `js/config.js`, `earlyAccess` holds the price, the Stripe payment link and the switch:
 
-- **Downloads.** Until Rime is out to everyone, `downloadsOpen` is `false`: every Get Rime button says "Soon"
-  and goes nowhere, and the changelog hides its link to GitHub. On release day set it to `true` (and raise the
-  `?v=` number, see above); the buttons then give the newest release's file.
-- **Contact email.** Minecraft's rules for sites like this ask for a real way to reach whoever runs it.
-- **Discord** invite link and **who makes Rime**, if you want them at the foot of the page.
+- While `open` is `false` or `link` is empty, every button says "Coming soon" and leads to the price on Home.
+- With `open: true` and a link that starts with `https://buy.stripe.com/`, they say "Get early access" and open
+  Stripe's own payment page. Nobody types card details on this site.
+- In Stripe, set the payment link to send buyers to `https://rimeclient.com/thanks.html` afterwards.
+
+A payment link is meant to be public. A Stripe **key** is not: never put one in this repository, it is public.
+
+`downloadsOpen` is a separate switch: `true` shows the changelog's link to every release on GitHub.
+
+## When a module is added, renamed or removed
+
+1. Change `js/modules.js`.
+2. Add its settings sheet as `img/s-<id>.webp` (524 x 934) and its round icon as `img/i-<id>.webp` (74 x 74).
+3. In `js/menu.js`, say what it does on the picture.
+4. Check the numbers in the text ("32 switches") and the list in words at the foot of `menu.html`.
 
 ## The pictures
 
-Every picture on the home page is a real screenshot of Rime, saved as `.webp` in `img/`. To swap one, save the
-new picture under the same name; if its size differs, update the `width` and `height` on its `<img>` in
-`index.html`. Keep the desktop, the taskbar and gamertags out of them.
-
-The numbered pins sit on top of the pictures of the game, the menu, the launcher and Rime Studio. Each pin has
-its place written on it in `index.html` as a share of the picture's width and height, like
-`style="--x: 49.6%; --y: 4.6%"`. If a new screenshot moves things around, move its pins to match. The key
-beside each picture says what each number is; keep the two in step.
-
-When a module is added, renamed or removed, check the numbers on the page: "26", and the group counts
-(HUD 16, Visual 7, Utility 3) in the menu's key.
+Every picture is from Rime or from Minecraft with Rime, saved as `.webp` in `img/`. The `try-*` ones are the scene
+behind `menu.html`: the same spot by day and night, with and without the shader, with the crosshair painted out so
+that the page can draw its own. Keep the desktop, the taskbar, gamertags and other players' names out of them.
