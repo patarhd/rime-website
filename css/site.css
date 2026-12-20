@@ -148,7 +148,7 @@ footer a:hover { color: var(--ink); }
 
 /* ---- The small pages ---- */
 
-.page { max-width: 1180px; padding: 130px 40px 70px 20px; }
+.page { max-width: 1616px; padding: 130px 40px 70px 136px; }      /* these two are <main> itself: 116px of it is the side panel's room */
 .log { display: grid; gap: 14px; margin-top: 44px; }
 .rel { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px 36px; }
 .rel h2 { font-size: 26px; letter-spacing: -.02em; line-height: 1.25; }
@@ -156,7 +156,7 @@ footer a:hover { color: var(--ink); }
 .rel .dots { margin-top: 4px; }
 .more { margin-top: 30px; color: var(--mute); }
 .more a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.alone { min-height: 100svh; display: grid; align-content: center; max-width: 1180px; padding: 110px 40px 70px 20px; }
+.alone { min-height: 100svh; display: grid; align-content: center; max-width: 1296px; padding: 110px 40px 70px 136px; }
 
 /* ---- Parts rise as they come into view (only when the script runs) ---- */
 

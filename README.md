@@ -62,7 +62,7 @@ are written by hand.
 ## After changing css/ or js/
 
 Browsers keep the files in `css/` and `js/` for a day (the host's `.htaccess` above), but never keep the pages. So
-every page asks for them with a number, like `?v=7`. When you change any of them, raise that number by one on all
+every page asks for them with a number, like `?v=8`. When you change any of them, raise that number by one on all
 five pages, and visitors get the new files straight away. Pictures are kept for 30 days: a changed picture gets a
 new file name.
 

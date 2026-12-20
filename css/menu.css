@@ -115,7 +115,7 @@
 
 /* ---- Before the menu is open ---- */
 
-.hello { position: absolute; left: 116px; right: 0; bottom: 0; padding: 120px 40px 120px 20px; background: linear-gradient(transparent, rgba(5, 10, 14, .78)); transition: opacity .5s, visibility 0s .5s; cursor: default; }
+.hello { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 40px 120px 136px; background: linear-gradient(transparent, rgba(5, 10, 14, .78)); transition: opacity .5s, visibility 0s .5s; cursor: default; }
 .hello .sub { margin-top: 18px; } .hello .row { align-items: center; }
 .hello .or { color: var(--soft); } kbd { display: inline-grid; place-items: center; min-width: 1.9em; padding: .05em .5em; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .24); background: rgba(24, 32, 38, .7); font: 700 1em "Segoe UI", "Open Sans", sans-serif; }
 .begun .hello { opacity: 0; visibility: hidden; }
@@ -218,7 +218,7 @@
   .insheet .rail { transform: translateY(150%); }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
-  .screen, .menu { margin-left: 0; } .play .menu header, .play .groups, .play .grid { padding-left: 116px; } .view, .docked .view, .bar, .docked .bar, .hello { left: 110px; } .words { padding-left: 116px; }
+  .screen, .menu { margin-left: 0; } .play .menu header, .play .groups, .play .grid { padding-left: 116px; } .view, .docked .view, .bar, .docked .bar { left: 110px; } .hello { padding-left: 130px; } .words { padding-left: 116px; }
 }
 @media (max-width: 700px) {
   .tile, .count { display: none; } .menu header { padding: 14px 14px 8px; } .groups { padding: 2px 14px 12px; justify-content: space-between; } .tabs button { padding: 0 9px; font-size: 14px; } .edit { padding: 0 14px; }
