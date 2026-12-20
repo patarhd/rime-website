@@ -4,7 +4,7 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home, in the look of Rime's launcher: the switches with their real settings, the shader from day to night, replays, the launcher, early access and quick answers |
+| `index.html` | Home, in the look of Rime's launcher: the switches with their real settings, the shader from day to night, replays, the launcher and quick answers |
 | `menu.html` | Try the menu: a copy of Rime's menu and HUD that works on the page. `menu.html#minimap` opens with that module on and its settings out |
 | `changelog.html` | Every release, newest first |
 | `thanks.html` | Where a buyer lands after paying |
@@ -62,7 +62,7 @@ are written by hand.
 ## After changing css/ or js/
 
 Browsers keep the files in `css/` and `js/` for a day (the host's `.htaccess` above), but never keep the pages. So
-every page asks for them with a number, like `?v=8`. When you change any of them, raise that number by one on all
+every page asks for them with a number, like `?v=9`. When you change any of them, raise that number by one on all
 five pages, and visitors get the new files straight away. Pictures are kept for 30 days: a changed picture gets a
 new file name.
 

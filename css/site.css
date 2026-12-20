@@ -131,14 +131,6 @@ section { min-height: 100svh; display: grid; align-content: end; padding: 110px 
 .facts b { display: block; font-size: 19px; color: var(--ink); }
 .facts p { color: var(--mute); font-size: 16px; }
 
-/* Early access: the price on one side, what it buys on the other */
-.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 30px 56px; align-items: center; margin-top: 40px; padding: 40px; }
-.offer .price { font-size: clamp(72px, 9vw, 132px); line-height: .95; font-weight: 800; letter-spacing: -.045em; }
-.offer .price + p { color: var(--soft); margin-top: 10px; }
-.offer .go-btn { min-height: 84px; margin-top: 26px; }
-.offer .go-btn b { font-size: 25px; }
-.offer .facts { margin-top: 0; }
-
 .qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
 .qa h3 { font-size: 19px; margin: 0 0 6px; }
 .qa p { color: #c0ced7; font-size: 16.5px; }
@@ -166,7 +158,6 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 1020px) {
   section, .home, .two { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
   .sheetbox { justify-self: start; }
-  .offer { grid-template-columns: minmax(0, 1fr); padding: 30px; }
 }
 
 @media (max-height: 760px) and (min-width: 701px) {
@@ -191,8 +182,6 @@ footer a:hover { color: var(--ink); }
   .go-btn b { font-size: 25px; gap: 12px; }
   .go-btn b svg { width: 24px; }
   .go-btn > span { padding: 0 20px; font-size: 15px; }
-  .offer { padding: 26px 22px; }
-  .offer .go-btn b { font-size: 22px; }
   h2 em, .big em { -webkit-text-stroke-width: 1.1px; }
   .page, .alone { padding: 100px 20px 40px; }
   .rel { grid-template-columns: minmax(0, 1fr); }
