@@ -9,11 +9,12 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `changelog.html` | Every release, newest first |
 | `thanks.html` | Where a buyer lands after paying |
 | `404.html` | Shown for addresses that don't exist |
-| `css/site.css`, `css/menu.css` | All the looks; the second is only for `menu.html` |
+| `css/site.css`, `css/menu.css`, `css/launcher.css` | All the looks; the second is only for `menu.html`, the third only for the launcher on the home page |
 | `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, who makes Rime) |
 | `js/modules.js` | Every module: name, group, sentence, and its settings with their names and starting values |
 | `js/site.js` | Fills in the config and the newest release from GitHub, and moves the side panel's light |
 | `js/home.js` | Home's list of switches and the sun you can drag |
+| `js/launcher.js` | The launcher you can try on the home page. Nothing in it starts anything; its player counts, worlds and replays are examples |
 | `js/menu.js` | What each module does on `menu.html` |
 | `img/` | The logo, the link-preview picture and the screenshots |
 | `robots.txt`, `sitemap.xml` | For search engines |
@@ -57,7 +58,7 @@ Then open http://localhost:8000.
 
 The version number and the changelog read the newest release from `github.com/patarhd/rime-releases` in the
 visitor's browser. Publishing a release is enough for those. The three lines under "What's new" on the home page
-are written by hand.
+are written by hand, and so are the version, the news lines and the list of Minecraft versions at the top of `js/launcher.js`.
 
 ## After changing css/ or js/
 

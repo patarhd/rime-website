@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/launcher.css?v=10">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -124,19 +125,22 @@
   <img class="pic rise" style="--d:1" src="img/studio.webp" width="1280" height="646" loading="lazy" alt="Rime Studio with a camera path through four points and a timeline below">
 </section>
 
-<section class="two" id="launcher">
+<section class="two roomy" id="launcher">
   <div>
     <h2 class="rise">Launcher, <em>one press</em></h2>
-    <p class="sub rise" style="--d:1">Launch starts Minecraft with Rime already in it.</p>
-    <div class="facts rise" style="--d:2">
-      <p><b>Servers</b>Hover one for its player count, click to join.</p>
-      <p><b>Continue</b>Straight back into your last world.</p>
-      <p><b>Versions</b>Switch to another Minecraft release.</p>
-      <p><b>Library</b>Every world and replay you have.</p>
-      <p><b>Updates</b>Rime keeps itself up to date.</p>
+    <p class="sub rise" style="--d:1">Launch starts Minecraft with Rime already in it. Try it: every button works.</p>
+    <div class="facts asks rise" style="--d:2">
+      <button type="button" data-ask="servers"><b>Servers</b>See how many are playing, join in one click.</button>
+      <button type="button" data-ask="continue"><b>Continue</b>Straight back into your last world.</button>
+      <button type="button" data-ask="versions"><b>Versions</b>Switch to another Minecraft release.</button>
+      <button type="button" data-ask="library"><b>Library</b>Every world and replay you have.</button>
+      <button type="button" data-ask="updates"><b>Updates</b>Rime tells you when there's a new version.</button>
     </div>
   </div>
-  <img class="pic rise" style="--d:1" src="img/launcher-home.webp" width="1800" height="1125" loading="lazy" alt="Rime's launcher with six servers down the left, a Launch button, and the last world">
+  <div class="rise" style="--d:1">
+    <div class="launcher" id="try-launcher"><img src="img/launcher-home.webp" width="1800" height="1125" loading="lazy" alt="Rime's launcher with six servers down the left, a Launch button, and the last world"></div>
+    <p class="hint">A copy to try. Nothing starts on your PC, and the player counts are examples.</p>
+  </div>
 </section>
 
 <section id="answers">
@@ -147,7 +151,7 @@
     <div class="card rise" style="--d:0"><h3>Do I need any packs?</h3><p>No. Everything is built into Rime, so there's nothing to add in Minecraft.</p></div>
     <div class="card rise" style="--d:1"><h3>What do I need?</h3><p>Windows, 64-bit, and your own copy of Minecraft Bedrock.</p></div>
     <div class="card rise" style="--d:0"><h3>How do I install it?</h3><p>Run RimeSetup.exe. It sets Rime up in seconds, with no administrator needed. Remove it any time from Windows' installed apps.</p></div>
-    <div class="card rise" style="--d:1"><h3>How do I update it?</h3><p>You don't. Rime updates itself when you open it.</p></div>
+    <div class="card rise" style="--d:1"><h3>How do I update it?</h3><p>Rime tells you when there's a new version. Press Update and it does the rest.</p></div>
     <div class="card rise" style="--d:0"><h3>Which Minecraft versions?</h3><p>Rime lists every Bedrock release and can switch between them. The newest, 1.26.71, is ready.</p></div>
     <div class="card rise" style="--d:1"><h3>Is it official?</h3><p>No. Rime isn't made or approved by Mojang or Microsoft.</p></div>
   </div>
@@ -160,10 +164,11 @@
   <a data-discord hidden>Discord</a>
 </footer>
 
-<script src="js/config.js?v=9"></script>
-<script src="js/site.js?v=9"></script>
-<script src="js/modules.js?v=9"></script>
-<script src="js/home.js?v=9"></script>
+<script src="js/config.js?v=10"></script>
+<script src="js/site.js?v=10"></script>
+<script src="js/modules.js?v=10"></script>
+<script src="js/home.js?v=10"></script>
+<script src="js/launcher.js?v=10"></script>
 <i id="end" hidden></i>
 </body>
 </html>
