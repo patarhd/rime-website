@@ -7,7 +7,8 @@
 //   php public_html/api/tool.php gift "for Sam" a key for someone who does not buy one
 //   php public_html/api/tool.php list           the latest orders (no names or addresses: none are kept)
 //   php public_html/api/tool.php show  KEY      one order
-//   php public_html/api/tool.php reset KEY      lets a key be used on a new PC; the old one stops
+//   php public_html/api/tool.php reset KEY      lets a key be used on a new PC, with the same Microsoft account; the old PC stops
+//   php public_html/api/tool.php clear KEY      forgets the account too: the key can be registered anew by whoever has it
 //   php public_html/api/tool.php stop  KEY      a key stops working      (allow KEY: it works again)
 declare(strict_types=1);
 namespace Rime;
@@ -69,6 +70,7 @@ if ($do === 'check') {
     $look('the Stripe key is a restricted one', str_starts_with((string)config('stripe_key'), config('live') ? 'rk_live_' : 'rk_test_'), 'paste it into config.php');
     $look('the webhook secret', str_starts_with((string)config('webhook_secret'), 'whsec_'), 'paste it into config.php');
     $look('the payment link', str_starts_with((string)config('payment_link'), 'plink_'), 'write it into config.php');
+    $look("Microsoft's keys, for sign-ins", (function () { try { microsoftKey('check'); return is_file(home() . '/microsoft-keys.json'); } catch (\Throwable $e) { return false; } })(), 'they cannot be fetched from here');
     if (config('stripe_key')) $look('Stripe answers', (function () { try { return stripe('/v1/checkout/sessions?limit=1') !== null; } catch (\Throwable $e) { return false; } })(), 'the key may not be allowed to read Checkout Sessions');
     $look("the mailbox's password", config('mail_password') !== '', 'paste it into config.php');
     if (config('mail_password') !== '') $look('the mailbox lets us in', mailServer([CURLOPT_NOBODY => true, CURLOPT_CUSTOMREQUEST => 'NOOP']), 'is its password right?');
@@ -91,10 +93,11 @@ if ($do === 'list') {
         $say(sprintf('%5d  %s  %-6s  %s  %-3s %-9s %s', $o['id'], keyOf((int)$o['id']), $o['kind'], $day($o['made']), $o['country'] ?: '-', ended($o) ?: ($o['pc'] ? 'in use' : 'not used'), $o['note']));
     exit(0);
 }
-if (in_array($do, ['show', 'reset', 'stop', 'allow'], true)) {
+if (in_array($do, ['show', 'reset', 'clear', 'stop', 'allow'], true)) {
     $o = orderOf(plainKey($what));
     if (!$o) { $say('No order has that key.'); exit(1); }
     if ($do === 'reset') run('UPDATE orders SET pc=NULL, pc_since=NULL WHERE id=?', [$o['id']]);
+    if ($do === 'clear') run('UPDATE orders SET pc=NULL, pc_since=NULL, account=NULL WHERE id=?', [$o['id']]);
     if ($do === 'stop') run('UPDATE orders SET blocked=? WHERE id=?', [time(), $o['id']]);
     if ($do === 'allow') {      // (an open dispute is set aside too; a refunded order stays ended)
         run('UPDATE orders SET blocked=NULL, disputed=NULL WHERE id=?', [$o['id']]);
@@ -103,8 +106,8 @@ if (in_array($do, ['show', 'reset', 'stop', 'allow'], true)) {
     $o = row('SELECT * FROM orders WHERE id=?', [$o['id']]);
     $say('order ' . $o['id'] . ' (' . $o['kind'] . ($o['note'] ? ', ' . $o['note'] : '') . '), made ' . $day($o['made']));
     if ($o['payment']) $say('Stripe payment ' . $o['payment']);
-    $say('state: ' . (ended($o) ?: 'good') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
+    $say('state: ' . (ended($o) ?: 'good') . '; Microsoft account: ' . ($o['account'] ? 'registered' : 'none yet') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
     exit(0);
 }
-$say('start, check, mail, gift, list, show, reset, stop, allow, public: see the top of this file.');
+$say('start, check, mail, gift, list, show, reset, clear, stop, allow, public: see the top of this file.');
 exit(1);

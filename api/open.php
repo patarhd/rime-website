@@ -1,6 +1,7 @@
 <?php
 // Rime asks this each time it opens: its key, and the number of the PC it is on. A good key gets a pass.
-// A key belongs to the first PC it is used on.
+// A key is registered the first time Rime is opened with it: to that PC, and to the Microsoft account that signs in
+// there (ms: Microsoft's note about who that is). After that the key and the PC are enough.
 declare(strict_types=1);
 namespace Rime;
 if (PHP_VERSION_ID < 80100) { http_response_code(503); exit; }
@@ -16,14 +17,28 @@ if ($why = ended($o)) refuse($why);
 if (mustAgree($o)) refuse('agree');
 if (!allowed('open', $key, 300, DAY)) refuse('slow', 429);
 $mine = mark('pc', $pc);
-if ($o['pc'] === null) {
-    run('UPDATE orders SET pc=?, pc_since=? WHERE id=? AND pc IS NULL', [$mine, time(), $o['id']]);
+// Who has signed in. Nothing goes on without someone, or with someone else than the key is registered to.
+$whose = function () use (&$o): string {
+    $note = posted('ms', 8000);
+    if ($note === '') refuse('sign_in');
+    try { $who = accountIn($note); } catch (MicrosoftTrouble $e) { note($e); refuse('later', 503); }
+    if ($who === '') refuse('sign_in_again');
+    $who = mark('account', $who);
+    if ($o['account'] !== null && !hash_equals((string)$o['account'], $who)) refuse('other_account');
+    return $who;
+};
+if ($o['pc'] === null || ($o['account'] === null && hash_equals((string)$o['pc'], $mine))) {
+    $who = $whose();
+    // (Two PCs at the same moment: only the first one is written down, and the other hears so below.)
+    run('UPDATE orders SET account=?, pc=?, pc_since=? WHERE id=? AND (account IS NULL OR account=?) AND (pc IS NULL OR pc=?)', [$who, $mine, time(), $o['id'], $who, $mine]);
     $o = row('SELECT * FROM orders WHERE id=?', [$o['id']]);
+    if (!hash_equals((string)$o['account'], $who)) refuse('other_account');
 }
 if (!hash_equals((string)$o['pc'], $mine)) {
     $left = (int)config('moves') - (int)run('SELECT COUNT(*) FROM moves WHERE order_id=? AND at>?', [$o['id'], time() - 30 * DAY])->fetchColumn();
     if ($left <= 0) refuse('other_pc');
     if (posted('move') !== 'yes') answer(['error' => 'other_pc', 'may_move' => true], 403);
+    $who = $whose(); if ($o['account'] === null) run('UPDATE orders SET account=? WHERE id=? AND account IS NULL', [$who, $o['id']]);
     run('INSERT INTO moves VALUES(?,?)', [$o['id'], time()]);
     run('UPDATE orders SET pc=?, pc_since=? WHERE id=?', [$mine, time(), $o['id']]);
 }

@@ -6,9 +6,10 @@
 // tool.php makes that folder.
 //
 // What is kept about a buyer: which Stripe payment it was and what was paid, the country (for the EU and UK's right to
-// cancel), when the key was made, and a mark for the one PC the key is used on, made from a number that Rime works
-// out there. The email address is kept only as a mark that can be compared, never as an address. Keys are not kept
-// either: they are worked out again when needed.
+// cancel), when the key was made, a mark for the one PC the key is used on, made from a number that Rime works out
+// there, and a mark for the Microsoft account the key is registered to, made from a number Microsoft gives Rime alone.
+// The email address is kept only as a mark that can be compared, never as an address. Keys are not kept either: they
+// are worked out again when needed.
 declare(strict_types=1);
 namespace Rime;
 
@@ -54,6 +55,7 @@ function config(string $name): mixed {
             'mail_reply' => 'hello@rimeclient.com',            // where a buyer's answer goes
             'mail_to_file' => false,            // tests
             'stripe_api' => 'https://api.stripe.com',
+            'microsoft_keys' => 'https://login.microsoftonline.com/consumers/discovery/v2.0/keys',
             'moves' => 0,                       // how often in 30 days a buyer may move their key to another PC themselves
         ];
     }
@@ -125,6 +127,9 @@ function db(): \PDO {
     $db->exec('CREATE TABLE IF NOT EXISTS moves(order_id INTEGER, at INTEGER)');
     $db->exec('CREATE TABLE IF NOT EXISTS hits(what TEXT, who TEXT, at INTEGER)');
     $db->exec('CREATE INDEX IF NOT EXISTS hits_who ON hits(what, who, at)');
+    // (A list from before keys were registered to an account. Two visitors at once may both find it so.)
+    $has = fn() => in_array('account', array_column($db->query('PRAGMA table_info(orders)')->fetchAll(), 'name'), true);
+    if (!$has()) try { $db->exec('ALTER TABLE orders ADD COLUMN account TEXT'); } catch (\PDOException $e) { if (!$has()) throw $e; }
     return $db;
 }
 function run(string $sql, array $with = []): \PDOStatement { $s = db()->prepare($sql); $s->execute($with); return $s; }
@@ -193,6 +198,50 @@ function make(string $kind, array $with): array {
     return row('SELECT * FROM orders WHERE id=?', [$o['id']]);
 }
 
+// ---- the Microsoft account a key is registered to. Rime's launcher signs the buyer in on Microsoft's own page and gets
+// a note from Microsoft (an OpenID Connect id token): who signed in, and that it was to Rime. It opens nothing at
+// Microsoft. `sub` in it is a number that Microsoft makes for this person and Rime alone; no name or address is asked for.
+const RIME_AT_MICROSOFT = 'c0a9697b-ac5a-4e20-9353-e42c8a5e9afc';      // (Rime's number there: builtInClientId in src/account.hpp. Not a secret.)
+const MICROSOFT = 'https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0';     // (how it signs for personal accounts)
+
+// Whom a note is about; empty if it is not a good one.
+function accountIn(string $note): string {
+    $parts = explode('.', $note); if (count($parts) !== 3) return '';
+    $plain = fn(string $t): string => (string)base64_decode(strtr($t, '-_', '+/'));
+    $head = json_decode($plain($parts[0]), true); $says = json_decode($plain($parts[1]), true);
+    if (!is_array($head) || !is_array($says) || ($head['alg'] ?? '') !== 'RS256' || !is_string($head['kid'] ?? null)) return '';
+    $key = microsoftKey($head['kid']);
+    if (!$key || openssl_verify($parts[0] . '.' . $parts[1], $plain($parts[2]), $key, OPENSSL_ALGO_SHA256) !== 1) return '';
+    $now = time(); $late = 300;      // (clocks differ a little)
+    if (($says['iss'] ?? '') !== MICROSOFT || ($says['aud'] ?? '') !== RIME_AT_MICROSOFT) return '';
+    if (!is_int($says['exp'] ?? null) || $says['exp'] < $now - $late || !is_int($says['iat'] ?? null) || $says['iat'] > $now + $late || $says['iat'] < $now - DAY) return '';
+    $sub = $says['sub'] ?? null;
+    return is_string($sub) && strlen($sub) <= 255 ? $sub : '';
+}
+// The public key Microsoft signed with. Its list is kept for a day, and fetched again before that when a key is not in
+// it, but not more than every five minutes. While Microsoft does not answer, the list of the last week will do.
+function microsoftKey(string $kid): ?\OpenSSLAsymmetricKey {
+    $file = home() . '/microsoft-keys.json';
+    $in = function (?string $list) use ($kid): ?string {
+        foreach ((json_decode((string)$list, true)['keys'] ?? []) as $k)
+            if (is_array($k) && ($k['kid'] ?? '') === $kid && ($k['kty'] ?? '') === 'RSA' && is_string($k['x5c'][0] ?? null)) return $k['x5c'][0];
+        return null;
+    };
+    $list = is_file($file) ? (string)file_get_contents($file) : null; $age = $list === null ? PHP_INT_MAX : time() - (int)filemtime($file);
+    $cert = $in($list);
+    if ($age > DAY || ($cert === null && $age > 300)) {
+        $c = curl_init(config('microsoft_keys'));
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_CONNECTTIMEOUT => 6]);
+        $new = curl_exec($c);
+        if ((int)curl_getinfo($c, CURLINFO_RESPONSE_CODE) === 200 && is_string($new) && !empty(json_decode($new, true)['keys'])) {
+            $beside = $file . '.' . bin2hex(random_bytes(4)); file_put_contents($beside, $new); chmod($beside, 0600); rename($beside, $file);
+            clearstatcache(); $cert = $in($new);
+        } elseif ($cert === null || $age > 7 * DAY) throw new MicrosoftTrouble('Microsoft\'s list of keys cannot be fetched');
+    }
+    return $cert === null ? null : (openssl_pkey_get_public("-----BEGIN CERTIFICATE-----\n" . chunk_split($cert, 64, "\n") . "-----END CERTIFICATE-----\n") ?: null);
+}
+class MicrosoftTrouble extends Trouble {}
+
 // ---- Stripe
 class StripeTrouble extends Trouble {}
 function stripe(string $path): ?array {      // null: Stripe knows no such thing
@@ -249,7 +298,8 @@ function writeTo(string $email, array $o): bool {
             . "Questions? Answer this email.\nRime Client\n");
     }
     $text = "Thank you for buying Rime Client early access. This is your Rime key:\n\n    " . keyOf((int)$o['id']) . "\n\n"
-        . "Keep this email: the key is how you get Rime again. It works on one PC and is yours alone.\n\n"
+        . "The first time you open Rime, sign in with your Microsoft account. That registers the key to your account and that PC, so nobody else can use it.\n\n"
+        . "Keep this email: the key is how you get Rime again.\n\n"
         . "Download Rime, now or later:\n" . $find . "\n\n";
     if ($o['agreed']) $text .= 'On ' . gmdate('j F Y, H:i', (int)$o['agreed']) . " UTC you asked for your download to start at once, and agreed that your right to cancel within 14 days ended when it did.\n\n";
     return mailTo($email, 'Your Rime key', $text . "Questions? Answer this email.\nRime Client\nNot an official Minecraft product.\n");

@@ -12,7 +12,8 @@ $o = orderOf($key);
 if (!$o) refuse(allowed('wrong key', visitor(), 30, 3600) ? 'unknown' : 'slow');
 if ($why = ended($o)) refuse($why);
 if (mustAgree($o)) refuse('agree');
-if (!isPc($pc) || $o['pc'] === null || !hash_equals((string)$o['pc'], mark('pc', $pc))) refuse('other_pc');
+// (A key that is not registered yet may fetch Rime too: that is how it is set up. It opens nothing before it is.)
+if (!isPc($pc) || ($o['pc'] !== null && !hash_equals((string)$o['pc'], mark('pc', $pc)))) refuse('other_pc');
 if (!allowed('file', $key, 400, DAY)) refuse('slow', 429);
 $name = posted('name'); $file = null;
 if ($name === 'latest/download/rime-update.txt') $file = releaseFile(releases()[0] ?? '', 'rime-update.txt');

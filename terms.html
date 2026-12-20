@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -48,7 +48,7 @@
     </article>
     <article class="card rel rise">
       <h2>What you need</h2>
-      <div><p>A 64-bit Windows PC and your own copy of Minecraft Bedrock. Minecraft doesn't come with Rime.</p></div>
+      <div><p>A 64-bit Windows PC, your own copy of Minecraft Bedrock, and the Microsoft account you play it with. Minecraft doesn't come with Rime.</p></div>
     </article>
     <article class="card rel rise">
       <h2>It's still being made</h2>
@@ -60,7 +60,7 @@
     </article>
     <article class="card rel rise">
       <h2>Your key</h2>
-      <div><p>Rime checks your key with our website each time it opens, so your PC has to be online then. If the website doesn't answer, Rime waits until it does.</p><p>New PC, or Windows installed again? Write to us and we'll move your key.</p></div>
+      <div><p>The first time you open Rime, you sign in with your Microsoft account. That registers your key to your account and that PC, and from then on it's yours alone.</p><p>Rime checks your key with our website each time it opens, so your PC has to be online then. If the website doesn't answer, Rime waits until it does.</p><p>New PC, or Windows installed again? Write to us and we'll move your key. You sign in with the same account there.</p></div>
     </article>
     <article class="card rel rise">
       <h2>What we ask</h2>
@@ -94,7 +94,7 @@
     </article>
   </div>
 
-  <p class="more">Last changed 19 December 2026. Questions? <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a></p>
+  <p class="more">Last changed 20 December 2026. Questions? <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a></p>
 </main>
 <footer>
   <span><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
@@ -103,8 +103,8 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=12"></script>
-<script src="js/site.js?v=12"></script>
+<script src="js/config.js?v=13"></script>
+<script src="js/site.js?v=13"></script>
 <i id="end" hidden></i>
 </body>
 </html>
