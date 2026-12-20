@@ -87,7 +87,9 @@ if ($do === 'check') {
 }
 if (!ready()) { $say('Run this first: php public_html/api/tool.php start'); exit(1); }
 if ($do === 'mail') {
-    $sent = mailTo($what, 'Rime can write to you', "This is a test from Rime's website. If it is in your inbox and not in junk, keys will arrive too.\n\nRime Client\n");
+    $sent = mailTo($what, 'Rime can write to you', "This is a test from Rime's website. If it is in your inbox and not in junk, keys will arrive too.\n\nRime Client\n",
+        letter("A test from Rime's website.", 'Rime can <span style="color:#91ddff;">write to you</span>',
+            letterText("This is a test from Rime's website. If it is in your inbox and not in junk, keys will arrive too.")));
     $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: see the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
 }
 if ($do === 'send') {

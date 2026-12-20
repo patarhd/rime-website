@@ -298,28 +298,109 @@ function unmailed(array $o): void {      // it did not go out: the next time the
     error_log('Rime: the email of order ' . $o['id'] . ' could not be sent.');
 }
 function pageOf(array $o): string { return config('site') . '/thanks.html?session_id=' . $o['session']; }
-function writeTo(string $email, array $o): bool {
+function writeTo(string $email, array $o): bool { return mailTo($email, ...letterOf($o)); }
+// The buyer's email: its subject, its plain words, and the same as a page.
+function letterOf(array $o): array {
     $find = config('site') . '/mine.html';
     if (mustAgree($o)) {
-        return mailTo($email, 'Your Rime is ready', "Thank you for buying Rime Client early access.\n\n"
+        return ['Your Rime is ready', "Thank you for buying Rime Client early access.\n\n"
             . "One step is left: open your page, say that your download may start, and your Rime key is there.\n" . pageOf($o) . "\n\n"
-            . "Questions? Answer this email.\nRime Client\n");
+            . "Questions? Answer this email.\nRime Client\n",
+            letter('One step is left, and then your key is there.', 'Your Rime is <span style="color:#91ddff;">ready</span>',
+                letterText('Thank you for buying Rime Client early access. One step is left: open your page, say that your download may start, and your Rime key is there.')
+                . letterButton('Open your page', pageOf($o)))];
     }
-    $text = "Thank you for buying Rime Client early access. This is your Rime key:\n\n    " . keyOf((int)$o['id']) . "\n\n"
+    $key = keyOf((int)$o['id']);
+    $agreed = $o['agreed'] ? 'On ' . gmdate('j F Y, H:i', (int)$o['agreed']) . ' UTC you asked for your download to start at once, and agreed that your right to cancel within 14 days ended when it did.' : '';
+    $text = "Thank you for buying Rime Client early access. This is your Rime key:\n\n    " . $key . "\n\n"
         . "When you open Rime, sign in with your Microsoft account. The first time, that registers the key to your account and that PC, so nobody else can use it. After that Rime keeps you signed in.\n\n"
         . "Keep this email: the key is how you get Rime again.\n\n"
         . "Download Rime, now or later:\n" . $find . "\n\n";
-    if ($o['agreed']) $text .= 'On ' . gmdate('j F Y, H:i', (int)$o['agreed']) . " UTC you asked for your download to start at once, and agreed that your right to cancel within 14 days ended when it did.\n\n";
-    return mailTo($email, 'Your Rime key', $text . "Questions? Answer this email.\nRime Client\nNot an official Minecraft product.\n");
+    if ($agreed !== '') $text .= $agreed . "\n\n";
+    return ['Your Rime key', $text . "Questions? Answer this email.\nRime Client\nNot an official Minecraft product.\n",
+        letter('Your key and your download are inside.', 'You\'re in. <span style="color:#91ddff;">Thank you</span>',
+            letterText('Thank you for buying Rime Client early access. This is your key. It\'s yours alone, so keep it to yourself.')
+            . letterKey($key) . letterButton('Download Rime', $find)
+            . letterSteps([['Download Rime', 'Press the button and put in your key. RimeSetup knows it after that, so there\'s nothing else to type.'],
+                           ['Sign in with Microsoft', 'The first time, that registers the key to your account and that PC, so nobody else can use it.'],
+                           ['Play', 'Rime keeps you signed in after that. Your key works on one PC, the one you register it on.']])
+            . letterSmall('Keep this email: the key is how you get Rime again.' . ($agreed !== '' ? ' ' . $agreed : '')))];
 }
-function mailTo(string $email, string $subject, string $text): bool {
+
+// ---- how an email looks: Rime's night colours, the launcher's picture and the website's font, written the old way
+// (tables, and styles on each tag) because that is what every mail program draws the same. The plain words go with it,
+// for mail programs that show only those.
+const DISCORD = 'https://discord.gg/zHg2jt8NC6';    // as in js/config.js
+const LETTER_FONT = "'Segoe UI','Open Sans',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif";
+function esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
+// $preview is the line a mail program shows beside the subject, in place of the first words (which would be the key);
+// $title is written here, never from what a buyer sent.
+function letter(string $preview, string $title, string $body): string {
+    $site = esc((string)config('site')); $f = LETTER_FONT;
+    $link = fn(string $to, string $name) => '<a href="' . esc($to) . '" style="color:#a7b6c0;text-decoration:underline;">' . $name . '</a>';
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Rime Client</title>'
+        . '<style>@media (max-width:620px){.pad{padding-left:24px!important;padding-right:24px!important}.title{font-size:30px!important}.key{font-size:16px!important;letter-spacing:0.5px!important;white-space:nowrap}}</style></head>'
+        . '<body style="margin:0;padding:0;background:#070b0e;">'
+        . '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#070b0e;">' . esc($preview) . str_repeat('&#8199;&#847;', 60) . '</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#070b0e" style="background:#070b0e;"><tr><td align="center" style="padding:32px 12px 40px;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">'
+        . '<tr><td style="padding:0 6px 20px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+        . '<td style="vertical-align:middle;"><img src="' . $site . '/img/mail-logo.png" width="40" height="40" alt="" style="display:block;border:0;"></td>'
+        . '<td style="vertical-align:middle;padding-left:12px;font:700 18px/1 ' . $f . ';color:#f3f9fd;">Rime Client</td></tr></table></td></tr>'
+        . '<tr><td bgcolor="#0c1318" style="background:#0c1318;border:1px solid #1a262e;border-radius:28px;">'
+        . '<img src="' . $site . '/img/mail-launcher.jpg" width="598" alt="Rime\'s launcher" style="display:block;width:100%;max-width:598px;height:auto;border:0;border-radius:27px 27px 0 0;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pad" style="padding:34px 44px 40px;">'
+        . '<h1 class="title" style="margin:0;font:800 36px/1.12 ' . $f . ';letter-spacing:-0.02em;color:#f3f9fd;">' . $title . '</h1>'
+        . $body . '</td></tr></table></td></tr>'
+        . '<tr><td style="padding:26px 10px 0;text-align:center;font:400 13px/1.7 ' . $f . ';color:#7d8e99;">'
+        . 'Questions? Answer this email.<br>' . $link(DISCORD, 'Discord') . ' &nbsp;&middot;&nbsp; ' . $link(config('site') . '/terms.html', 'Terms')
+        . ' &nbsp;&middot;&nbsp; ' . $link(config('site') . '/refunds.html', 'Refunds') . ' &nbsp;&middot;&nbsp; ' . $link(config('site') . '/privacy.html', 'Privacy')
+        . '<br>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
+function letterText(string $words): string {
+    return '<p style="margin:14px 0 0;font:400 16px/1.6 ' . LETTER_FONT . ';color:#c9d6de;">' . esc($words) . '</p>';
+}
+function letterSmall(string $words): string {
+    return '<p style="margin:26px 0 0;padding-top:22px;border-top:1px solid #1a262e;font:400 14px/1.6 ' . LETTER_FONT . ';color:#a7b6c0;">' . esc($words) . '</p>';
+}
+function letterKey(string $key): string {
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;"><tr>'
+        . '<td bgcolor="#101c24" style="background:#101c24;border:1px solid #22343f;border-radius:18px;padding:18px 16px 20px;text-align:center;">'
+        . '<div style="font:700 11px/1 ' . LETTER_FONT . ';letter-spacing:0.14em;text-transform:uppercase;color:#a7b6c0;">Your Rime key</div>'
+        . '<div class="key" style="margin-top:12px;font:700 23px/1.3 Consolas,\'SF Mono\',Menlo,\'Courier New\',monospace;letter-spacing:2px;color:#f3f9fd;">' . esc($key) . '</div>'
+        . '</td></tr></table>';
+}
+function letterButton(string $name, string $to): string {
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;"><tr>'
+        . '<td bgcolor="#91ddff" style="background:#91ddff;border-radius:18px;text-align:center;">'
+        . '<a href="' . esc($to) . '" style="display:block;padding:17px 20px;font:700 17px/1.2 ' . LETTER_FONT . ';color:#06202c;text-decoration:none;border-radius:18px;">' . esc($name) . '</a>'
+        . '</td></tr></table>';
+}
+function letterSteps(array $steps): string {
+    $out = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:30px;">';
+    foreach ($steps as $i => [$head, $words])
+        $out .= '<tr><td width="40" valign="top" style="padding:0 0 18px;"><div style="width:28px;height:28px;border-radius:14px;background:#16242d;'
+            . 'font:700 13px/28px ' . LETTER_FONT . ';color:#91ddff;text-align:center;">' . ($i + 1) . '</div></td>'
+            . '<td valign="top" style="padding:3px 0 18px;font:400 15px/1.55 ' . LETTER_FONT . ';color:#c9d6de;">'
+            . '<b style="color:#f3f9fd;">' . esc($head) . '</b><br>' . esc($words) . '</td></tr>';
+    return $out . '</table>';
+}
+function mailTo(string $email, string $subject, string $text, string $html = ''): bool {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email . $subject)) return false;
     if (config('mail_to_file')) return file_put_contents(home() . '/mail.log', "To: $email\nSubject: $subject\n\n$text\n----\n", FILE_APPEND) !== false;
     $from = config('mail_user'); $at = substr(strrchr($from, '@') ?: '@localhost', 1);
+    $words = 'Content-Type: text/plain; charset=utf-8' . "\r\n" . 'Content-Transfer-Encoding: 8bit' . "\r\n\r\n" . str_replace("\n", "\r\n", $text);
+    if ($html !== '') {      // the plain words first, so a mail program that can draw the page shows that instead
+        $b = 'rime-' . bin2hex(random_bytes(12));
+        $words = "Content-Type: multipart/alternative; boundary=\"$b\"\r\n\r\n--$b\r\n" . $words
+            . "\r\n--$b\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode($html), 76, "\r\n") . "--$b--\r\n";
+    }
     $letter = implode("\r\n", ['Date: ' . gmdate('D, d M Y H:i:s') . ' +0000', "From: Rime Client <$from>", "To: <$email>",
         'Reply-To: Rime Client <' . config('mail_reply') . '>', 'Subject: ' . $subject, 'Message-ID: <' . bin2hex(random_bytes(16)) . "@$at>",
-        'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: 8bit', 'Auto-Submitted: auto-generated'])
-        . "\r\n\r\n" . str_replace("\n", "\r\n", $text);
+        'MIME-Version: 1.0', 'Auto-Submitted: auto-generated']) . "\r\n" . $words;
     $sent = 0;
     return mailServer([CURLOPT_MAIL_FROM => "<$from>", CURLOPT_MAIL_RCPT => ["<$email>"], CURLOPT_UPLOAD => true,
         CURLOPT_INFILESIZE => strlen($letter), CURLOPT_READFUNCTION => function ($c, $file, int $most) use ($letter, &$sent): string {
