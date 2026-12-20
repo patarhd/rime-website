@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Rime Client</title>
+<meta name="description" content="What Rime keeps on your PC, what it connects to, and what we see when you buy it.">
+<meta name="theme-color" content="#070b0e">
+<link rel="canonical" href="https://rimeclient.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy · Rime Client">
+<meta property="og:description" content="What Rime keeps on your PC, what it connects to, and what we see when you buy it.">
+<meta property="og:url" content="https://rimeclient.com/privacy.html">
+<meta property="og:image" content="https://rimeclient.com/img/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="expect" href="#end" blocking="render">
+<script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
+<script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="rail" aria-label="Main">
+  <a class="logo" href="./" aria-label="Rime, home"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="8" y="8" width="1008" height="1008" rx="228" fill="#102131" stroke="rgba(145,221,255,.22)" stroke-width="16"/><path d="M303 381L453 741" stroke="#91DDFF" stroke-width="118" stroke-linecap="round"/><path d="M547 256L697 616" stroke="#C4EEFF" stroke-width="118" stroke-linecap="round"/></svg></a>
+  <a class="go" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a class="go" href="menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 16V9l4 4 4-4v7"/></svg><span>Try the menu</span></a>
+  <a class="go wide" href="./#switches"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="6" rx="3"/><rect x="3" y="14" width="18" height="6" rx="3"/><path d="M18 8h0M6 17h0"/></svg><span>Switches</span></a>
+  <a class="go wide" href="./#shader"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span>Shader</span></a>
+  <a class="go wide" href="./#replays"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><span>Replays</span></a>
+  <a class="go wide" href="./#launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16"/></svg><span>Launcher</span></a>
+  <a class="go" href="changelog.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Changelog</span></a>
+  <a class="go foot" data-discord hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Join the Discord</span></a>
+</nav>
+
+<main id="main" class="page policy">
+  <h1 class="big">Privacy, <em>in plain words</em></h1>
+  <p class="sub">Rime has no ads, no tracking and no usage reports. What you do in the game stays on your PC, except what your Discord status shows.</p>
+
+  <div class="log">
+    <article class="card rel rise">
+      <h2>On your PC</h2>
+      <div><p>Your settings, waypoints and replays are in Rime's own folder. So are the copies of your worlds it makes before switching Minecraft versions, and a log of what Rime did, for finding faults.</p><p>We can't see any of it. When you remove Rime, it asks whether to delete it all.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>What Rime connects to</h2>
+      <div><ul class="dots">
+        <li><b>Our website</b>, each time Rime opens and every few hours while it stays open. Rime sends your key and a number that stands for your PC, and gets new versions there. The number is worked out from Windows' own number for the PC. It can't be turned back into that, and it tells us nothing else about your PC.</li>
+        <li><b>GitHub</b>, for the list of Minecraft versions.</li>
+        <li><b>Microsoft</b>, when you pick another Minecraft version to download.</li>
+        <li><b>Six servers</b>, to show how many people are playing: The Hive, CubeCraft, Lifeboat, Galaxite, Mineville and WitherBE. WitherBE is ours.</li></ul><p>Like any website you open, they see your internet address. Rime tells them nothing about you.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>Signing in</h2>
+      <div><p>Signing in with Microsoft is up to you. It puts your gamertag and your skin's face in the launcher. You do it on Microsoft's own page, so Rime never sees your password.</p><p>Rime keeps your gamertag, your Xbox user number and a sign-in key on your PC. The key is encrypted. To find your skin, Rime sends your Xbox user number to GeyserMC, a public skin service, and gets the picture from Minecraft's own server.</p><p>Signing out deletes all of this from your PC.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>Your Discord status</h2>
+      <div><p>If Discord is open, Rime shows on your profile what you're playing and for how long. <b>That includes your world's name or the server's address.</b></p><p>It's on from the start. Turn it off in Rime's settings, under Discord Rich Presence.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>Replays</h2>
+      <div><p>When you turn recording on, Rime saves what your game was sent: the world, the other players, their names and the chat, with the game's sound unless you switch that off. It never uses your microphone.</p><p>Replays stay on your PC. If you share one, or a video of one, other people's names and chat may be in it.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>This website</h2>
+      <div><p>No cookies, no ads and no visitor tracking. It remembers a few small things, like the latest release notes, until you close the tab.</p><p>The site's font comes from Google and the release notes from GitHub, so both see your internet address. Our web host may keep ordinary visit records: your internet address, the page and the time.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>When you pay</h2>
+      <div><p>Rime is sold through Link, which is part of Stripe. They take the payment, work out the tax and send your receipt, under <a class="in" href="https://link.com/privacy">their own privacy policy</a>. Your card number never reaches us.</p><p>We see your name, email, country and what you paid. We use them to give you Rime, answer you and pay you back. We keep payment records for as long as tax law says, then delete them.</p><p>With your Rime key, our website keeps the number of your payment, what you paid, your country, the day, and when you agreed to the download. It keeps your email address and your PC's number only as scrambled marks that can't be read back. To stop people guessing keys, it also keeps a scrambled mark of internet addresses, for a day.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>When you write to us</h2>
+      <div><p>We keep your message for as long as we need it to help you. Our Discord is run by Discord, under its own rules.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>What you can ask for</h2>
+      <div><p>Write to <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a> to see, correct or delete what we hold about you, or to have a copy. We answer within a month. Some payment records have to stay, because of tax law.</p><p>We never sell your details or pass them on for ads. Stripe, GitHub, Google and Discord are American companies, so what they hold may be kept in the United States.</p><p>In the EU and the UK, we may use your details because you bought something from us, because tax law says so, or because we need them to answer you and keep the site running. You can also complain to your country's data protection authority.</p></div>
+    </article>
+    <article class="card rel rise">
+      <h2>Under 13</h2>
+      <div><p>If you're under 13, ask a parent to write to us or pay for you. If you think we hold something about a child, tell us and we'll delete it.</p></div>
+    </article>
+  </div>
+
+  <p class="more">Last changed 19 December 2026. Questions? <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a></p>
+</main>
+<footer>
+  <span><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+  <a data-contact hidden></a>
+  <a data-discord hidden>Discord</a>
+  <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
+</footer>
+
+<script src="js/config.js?v=12"></script>
+<script src="js/site.js?v=12"></script>
+<i id="end" hidden></i>
+</body>
+</html>

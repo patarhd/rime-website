@@ -1,0 +1,102 @@
+<?php
+// For the person who runs Rime, in the host's Terminal. From the web it does nothing.
+//
+//   php public_html/api/tool.php start          once: makes the folder rime-private, with its settings and signing key
+//   php public_html/api/tool.php check          looks over everything that has to be in place before selling
+//   php public_html/api/tool.php gift "for Sam" a key for someone who does not buy one
+//   php public_html/api/tool.php list           the latest orders (no names or addresses: none are kept)
+//   php public_html/api/tool.php show  KEY      one order
+//   php public_html/api/tool.php reset KEY      lets a key be used on a new PC; the old one stops
+//   php public_html/api/tool.php stop  KEY      a key stops working      (allow KEY: it works again)
+declare(strict_types=1);
+namespace Rime;
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+if (PHP_VERSION_ID < 80100) exit('Rime needs PHP 8.1 or newer, and the Terminal\'s is ' . PHP_VERSION . ". Pick a newer one under PHP version.\n");
+require __DIR__ . '/lib.php';
+
+$say = fn(string $line = '') => print($line . "\n");
+[, $do, $what] = $argv + ['', '', ''];
+$day = fn($t) => $t ? gmdate('Y-m-d H:i', (int)$t) : '-';
+
+if ($do === 'start') {
+    $dir = home();
+    if (is_file("$dir/config.php")) { $say("It is set up already, in $dir. Nothing was changed."); exit(1); }
+    if (!is_dir("$dir/releases")) mkdir("$dir/releases", 0700, true);
+    chmod($dir, 0700);
+    $options = ['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1'];
+    if ($c = getenv('OPENSSL_CONF')) $options['config'] = $c;
+    $key = openssl_pkey_new($options);
+    if (!$key || !openssl_pkey_export($key, $pem, null, $options)) { $say('The signing key could not be made: ' . openssl_error_string()); exit(1); }
+    file_put_contents("$dir/sign.pem", $pem); chmod("$dir/sign.pem", 0600);
+    $secret = bin2hex(random_bytes(32));
+    file_put_contents("$dir/config.php", <<<TXT
+    <?php
+    // Rime's private settings. Never copy this file anywhere, and never change 'secret': every key comes from it.
+    return [
+        'live' => true,
+        'stripe_key' => '',        // paste the restricted key here: rk_live_...
+        'webhook_secret' => '',    // paste the webhook's signing secret here: whsec_...
+        'payment_link' => '',      // plink_...
+        'secret' => '$secret',
+        'moves' => 0,              // how often in 30 days a buyer may move their key to a new PC without asking you
+    ];
+
+    TXT);
+    chmod("$dir/config.php", 0600);
+    $say("Made $dir.");
+    $do = 'public';
+}
+if ($do === 'public') {
+    $d = openssl_pkey_get_details(openssl_pkey_get_private((string)file_get_contents(home() . '/sign.pem')));
+    $raw = str_pad($d['ec']['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['ec']['y'], 32, "\0", STR_PAD_LEFT);
+    $say('The public half of the signing key, for siteKey in src\pass.hpp (it is not a secret):');
+    foreach (str_split($raw, 16) as $line) $say('    ' . implode(',', array_map(fn($c) => sprintf('0x%02X', ord($c)), str_split($line))) . ',');
+    exit(0);
+}
+if ($do === 'check') {
+    $bad = 0;
+    $look = function (string $what, bool $ok, string $else) use (&$bad, $say) { $say(($ok ? '  ok   ' : '  NO   ') . $what . ($ok ? '' : ": $else")); if (!$ok) $bad++; };
+    $look('PHP 8.1 or newer (' . PHP_VERSION . ')', PHP_VERSION_ID >= 80100, 'pick a newer one under PHP version');
+    foreach (['pdo_sqlite', 'openssl', 'curl'] as $e) $look("PHP's $e", extension_loaded($e), 'turn it on under PHP version, Extensions');
+    $look('the private folder', is_file(home() . '/config.php'), 'run: php public_html/api/tool.php start');
+    if ($bad) exit(1);
+    try { config('live'); } catch (Trouble $e) { $say('  NO   ' . $e->getMessage()); exit(1); }
+    $look('its secret', ready(), 'it was changed or cut short');
+    $look('the signing key', (bool)openssl_pkey_get_private((string)@file_get_contents(home() . '/sign.pem')), 'sign.pem is missing');
+    $look('the list of orders', (function () { try { db(); return true; } catch (\Throwable $e) { return false; } })(), 'the folder cannot be written to');
+    $look('the Stripe key is a restricted one', str_starts_with((string)config('stripe_key'), config('live') ? 'rk_live_' : 'rk_test_'), 'paste it into config.php');
+    $look('the webhook secret', str_starts_with((string)config('webhook_secret'), 'whsec_'), 'paste it into config.php');
+    $look('the payment link', str_starts_with((string)config('payment_link'), 'plink_'), 'write it into config.php');
+    if (config('stripe_key')) $look('Stripe answers', (function () { try { return stripe('/v1/checkout/sessions?limit=1') !== null; } catch (\Throwable $e) { return false; } })(), 'the key may not be allowed to read Checkout Sessions');
+    $newest = releases()[0] ?? '';
+    $look('Rime\'s files' . ($newest ? " (newest: $newest)" : ''), $newest !== '' && releaseFile($newest, 'RimeSetup.exe') !== null, 'no release is in ' . home() . '/releases');
+    $say($bad ? "\n$bad left to do." : "\nEverything is in place.");
+    exit($bad ? 1 : 0);
+}
+if (!ready()) { $say('Run this first: php public_html/api/tool.php start'); exit(1); }
+if ($do === 'gift') {
+    $o = make('gift', ['note' => substr($what, 0, 80)]);
+    $say(keyOf((int)$o['id'])); exit(0);
+}
+if ($do === 'list') {
+    foreach (run('SELECT * FROM orders ORDER BY id DESC LIMIT 40')->fetchAll() as $o)
+        $say(sprintf('%5d  %s  %-6s  %s  %-3s %-9s %s', $o['id'], keyOf((int)$o['id']), $o['kind'], $day($o['made']), $o['country'] ?: '-', ended($o) ?: ($o['pc'] ? 'in use' : 'not used'), $o['note']));
+    exit(0);
+}
+if (in_array($do, ['show', 'reset', 'stop', 'allow'], true)) {
+    $o = orderOf(plainKey($what));
+    if (!$o) { $say('No order has that key.'); exit(1); }
+    if ($do === 'reset') run('UPDATE orders SET pc=NULL, pc_since=NULL WHERE id=?', [$o['id']]);
+    if ($do === 'stop') run('UPDATE orders SET blocked=? WHERE id=?', [time(), $o['id']]);
+    if ($do === 'allow') {      // (an open dispute is set aside too; a refunded order stays ended)
+        run('UPDATE orders SET blocked=NULL, disputed=NULL WHERE id=?', [$o['id']]);
+        if ($o['payment']) { run('UPDATE ended SET disputed=NULL WHERE payment=?', [$o['payment']]); run('UPDATE disputes SET won=1 WHERE payment=?', [$o['payment']]); }
+    }
+    $o = row('SELECT * FROM orders WHERE id=?', [$o['id']]);
+    $say('order ' . $o['id'] . ' (' . $o['kind'] . ($o['note'] ? ', ' . $o['note'] : '') . '), made ' . $day($o['made']));
+    if ($o['payment']) $say('Stripe payment ' . $o['payment']);
+    $say('state: ' . (ended($o) ?: 'good') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
+    exit(0);
+}
+$say('start, check, gift, list, show, reset, stop, allow, public: see the top of this file.');
+exit(1);

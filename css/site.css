@@ -153,6 +153,17 @@ footer a:hover { color: var(--ink); }
 .more a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .alone { min-height: 100svh; display: grid; align-content: center; max-width: 1296px; padding: 110px 40px 70px 136px; }
 
+/* Terms, refunds and privacy: a heading on the left, plain words on the right, in lines short enough to read */
+
+.policy .log { max-width: 1120px; }
+.policy .rel { grid-template-columns: 270px minmax(0, 1fr); padding: 30px 32px; }
+.policy .rel > div { display: grid; gap: 12px; color: var(--soft); font-size: 17px; line-height: 1.6; max-width: 42em; }
+.policy .rel .dots { margin: 0; gap: 9px; }
+.policy .rel b { color: var(--ink); }
+a.in { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(145, 221, 255, .6); }
+a.in:hover { color: var(--ice); }
+footer .small { display: flex; gap: 24px; }
+
 /* ---- Parts rise as they come into view (only when the script runs) ---- */
 
 .motion .rise { opacity: 0; transform: translateY(34px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
@@ -161,6 +172,7 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 1020px) {
   section, .home, .two { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
   .sheetbox { justify-self: start; }
+  .policy .rel { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-height: 760px) and (min-width: 701px) {
@@ -188,6 +200,7 @@ footer a:hover { color: var(--ink); }
   h2 em, .big em { -webkit-text-stroke-width: 1.1px; }
   .page, .alone { padding: 100px 20px 40px; }
   .rel { grid-template-columns: minmax(0, 1fr); }
+  .policy .rel { padding: 24px 22px; }
   footer { padding: 20px 20px 108px; }
   .skip { left: 14px; }
 }
@@ -212,3 +225,29 @@ footer a:hover { color: var(--ink); }
 ::view-transition-new(rail) { animation: none; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; } }
+
+/* ---- The buyer's pages: the key and the download ---- */
+
+.get { max-width: 1010px; }
+.get .card { display: grid; align-content: start; min-height: 0; gap: 18px; max-width: 720px; margin-top: 34px; padding: 30px 32px; }
+.get .card h3 { margin: 0; }
+.get .card p { color: var(--soft); }
+.get .card p.quiet { color: var(--mute); font-size: 15px; }
+.get .card form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.get .card .btn { justify-self: start; }
+.get .sub a { color: var(--ice); }
+.key { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.key code { padding: 12px 20px; border-radius: 19px; border: 1px solid rgba(145, 221, 255, .3); background: rgba(7, 11, 14, .5); color: var(--ice); font: 600 clamp(17px, 2.4vw, 25px)/1.2 Consolas, "Cascadia Mono", monospace; letter-spacing: .03em; user-select: all; }
+.tick { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.tick input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--ice); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.get .pair .card { align-content: start; gap: 14px; }
+.pair label { color: var(--mute); font-size: 15px; }
+.field { width: 100%; min-height: 54px; padding: 0 18px; border-radius: 19px; border: 1px solid rgba(190, 225, 245, .26); background: rgba(7, 11, 14, .5); color: var(--ink); font: inherit; }
+.field::placeholder { color: #8396a1; }
+.problem { margin: 28px 0 0; color: #ffd2b0; font-size: 18px; }
+@media (max-width: 700px) {
+  .pair { grid-template-columns: 1fr; gap: 0; }
+  .get .card { padding: 24px 22px; }
+  .key code { width: 100%; padding: 14px 10px; text-align: center; font-size: clamp(15px, 4.6vw, 20px); }
+}

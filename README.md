@@ -7,7 +7,9 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `index.html` | Home, in the look of Rime's launcher: the switches with their real settings, the shader from day to night, replays, the launcher and quick answers |
 | `menu.html` | Try the menu: a copy of Rime's menu and HUD that works on the page. `menu.html#minimap` opens with that module on and its settings out |
 | `changelog.html` | Every release, newest first |
-| `thanks.html` | Where a buyer lands after paying |
+| `thanks.html` | Where a buyer lands after paying: their Rime key and the download |
+| `mine.html` | Get Rime again: the download with a key, or the key by email |
+| `terms.html`, `refunds.html`, `privacy.html` | What a buyer agrees to, when they get their money back, and what is kept about them |
 | `404.html` | Shown for addresses that don't exist |
 | `css/site.css`, `css/menu.css`, `css/launcher.css` | All the looks; the second is only for `menu.html`, the third only for the launcher on the home page |
 | `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, who makes Rime) |
@@ -16,6 +18,8 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `js/home.js` | Home's list of switches and the sun you can drag |
 | `js/launcher.js` | The launcher you can try on the home page. Nothing in it starts anything; its player counts, worlds and replays are examples |
 | `js/menu.js` | What each module does on `menu.html` |
+| `js/get.js` | What `thanks.html` and `mine.html` do |
+| `api/` | The pages behind early access, in PHP: payments, keys, and Rime's files for those with a key (see below) |
 | `img/` | The logo, the link-preview picture and the screenshots |
 | `robots.txt`, `sitemap.xml` | For search engines |
 
@@ -63,8 +67,8 @@ are written by hand, and so are the version, the news lines and the list of Mine
 ## After changing css/ or js/
 
 Browsers keep the files in `css/` and `js/` for a day (the host's `.htaccess` above), but never keep the pages. So
-every page asks for them with a number, like `?v=9`. When you change any of them, raise that number by one on all
-five pages, and visitors get the new files straight away. Pictures are kept for 30 days: a changed picture gets a
+every page asks for them with a number, like `?v=9`. When you change any of them, raise that number by one on
+every page, and visitors get the new files straight away. Pictures are kept for 30 days: a changed picture gets a
 new file name.
 
 ## Early access
@@ -74,9 +78,26 @@ In `js/config.js`, `earlyAccess` holds the price, the Stripe payment link and th
 - While `open` is `false` or `link` is empty, every button says "Coming soon" and leads to the price on Home.
 - With `open: true` and a link that starts with `https://buy.stripe.com/`, they say "Get early access" and open
   Stripe's own payment page. Nobody types card details on this site.
-- In Stripe, set the payment link to send buyers to `https://rimeclient.com/thanks.html` afterwards.
+- In Stripe, the payment link sends buyers to `https://rimeclient.com/thanks.html?session_id={CHECKOUT_SESSION_ID}` afterwards.
 
 A payment link is meant to be public. A Stripe **key** is not: never put one in this repository, it is public.
+
+### Keys and the download (`api/`)
+
+Needs PHP 8.1 or newer with `pdo_sqlite`, `openssl` and `curl`. Secrets, the list of orders and Rime's files are in a
+folder beside the website's, `rime-private`, which is not in this repository and has no web address. Until
+`php public_html/api/tool.php start` has made it, every page in `api/` answers that early access is closed.
+
+| File | What it does |
+| --- | --- |
+| `api/stripe.php` | Stripe tells it of payments, refunds and disputes |
+| `api/claim.php` | Gives a buyer their key on the thank-you page, after asking Stripe about the payment |
+| `api/setup.php` | Sends RimeSetup with the key in the file's name |
+| `api/open.php` | Rime asks it each time it opens, and gets a signed pass for a day |
+| `api/file.php` | Hands Rime's update files to those with a key |
+| `api/find.php` | Emails a lost key to the address it was bought with |
+| `api/lib.php` | What they share |
+| `api/tool.php` | For the host's Terminal: `start`, `check`, `gift`, `list`, `show`, `reset`, `stop`, `allow` |
 
 `downloadsOpen` is a separate switch: `true` shows the changelog's link to every release on GitHub.
 

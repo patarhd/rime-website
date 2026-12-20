@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=12">
+<meta name="referrer" content="no-referrer">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -30,19 +31,46 @@
   <a class="go foot" data-discord hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg><span>Join the Discord</span></a>
 </nav>
 
-<main id="main" class="alone">
+<main id="main" class="alone get">
   <h1 class="big">You're in. <em>Thank you</em></h1>
-  <p class="sub">That keeps Rime going. Your receipt is on its way to your email.</p>
-  <div class="row"><a class="btn main" data-discord hidden>Join the Discord</a><a class="btn" href="./">Back to Rime</a></div>
+
+  <section class="card" id="waiting" hidden aria-live="polite">
+    <h3 id="waiting-head">One moment</h3>
+    <p id="waiting-text">Stripe is telling us that your payment went through.</p>
+  </section>
+
+  <form class="card" id="ask" hidden>
+    <h3>One thing before your download</h3>
+    <p>Where you live, you can normally cancel within 14 days. A download is different: that right ends once it starts, if you agree to it.</p>
+    <label class="tick"><input type="checkbox" id="agree" required><span>Start my download now. I understand that my right to cancel ends when it does.</span></label>
+    <button class="btn main" type="submit">Get Rime</button>
+  </form>
+
+  <section class="card" id="ready" hidden>
+    <h3>Your Rime key</h3>
+    <div class="key"><code id="key"></code><button class="btn" id="copy" type="button">Copy</button></div>
+    <form method="post" action="api/setup.php"><input type="hidden" name="key" id="setup-key"><button class="btn main" type="submit">Download Rime</button><small id="version"></small></form>
+    <p>Run <b>RimeSetup</b>. It already knows your key, so there's nothing to type. The key is in your email too.</p>
+    <p class="quiet">Your key works on one PC, the first one you open Rime on. It's yours alone, so keep it to yourself.</p>
+  </section>
+
+  <section class="card" id="other" hidden>
+    <h3 id="other-head"></h3>
+    <p id="other-text"></p>
+  </section>
+
+  <div class="row"><a class="btn" data-discord hidden>Join the Discord</a><a class="btn" href="./">Back to Rime</a></div>
 </main>
 <footer>
   <span><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
   <a data-contact hidden></a>
   <a data-discord hidden>Discord</a>
+  <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=11"></script>
-<script src="js/site.js?v=11"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/site.js?v=12"></script>
+<script src="js/get.js?v=12"></script>
 <i id="end" hidden></i>
 </body>
 </html>
