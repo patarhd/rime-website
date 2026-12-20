@@ -3,6 +3,7 @@
 //
 //   php public_html/api/tool.php start          once: makes the folder rime-private, with its settings and signing key
 //   php public_html/api/tool.php check          looks over everything that has to be in place before selling
+//   php public_html/api/tool.php mail  ADDRESS  sends a test email there
 //   php public_html/api/tool.php gift "for Sam" a key for someone who does not buy one
 //   php public_html/api/tool.php list           the latest orders (no names or addresses: none are kept)
 //   php public_html/api/tool.php show  KEY      one order
@@ -37,6 +38,7 @@ if ($do === 'start') {
         'stripe_key' => '',        // paste the restricted key here: rk_live_...
         'webhook_secret' => '',    // paste the webhook's signing secret here: whsec_...
         'payment_link' => '',      // plink_...
+        'mail_password' => '',     // the password of the mailbox keys@rimeclient.com
         'secret' => '$secret',
         'moves' => 0,              // how often in 30 days a buyer may move their key to a new PC without asking you
     ];
@@ -68,12 +70,18 @@ if ($do === 'check') {
     $look('the webhook secret', str_starts_with((string)config('webhook_secret'), 'whsec_'), 'paste it into config.php');
     $look('the payment link', str_starts_with((string)config('payment_link'), 'plink_'), 'write it into config.php');
     if (config('stripe_key')) $look('Stripe answers', (function () { try { return stripe('/v1/checkout/sessions?limit=1') !== null; } catch (\Throwable $e) { return false; } })(), 'the key may not be allowed to read Checkout Sessions');
+    $look("the mailbox's password", config('mail_password') !== '', 'paste it into config.php');
+    if (config('mail_password') !== '') $look('the mailbox lets us in', mailServer([CURLOPT_NOBODY => true, CURLOPT_CUSTOMREQUEST => 'NOOP']), 'is its password right?');
     $newest = releases()[0] ?? '';
     $look('Rime\'s files' . ($newest ? " (newest: $newest)" : ''), $newest !== '' && releaseFile($newest, 'RimeSetup.exe') !== null, 'no release is in ' . home() . '/releases');
     $say($bad ? "\n$bad left to do." : "\nEverything is in place.");
     exit($bad ? 1 : 0);
 }
 if (!ready()) { $say('Run this first: php public_html/api/tool.php start'); exit(1); }
+if ($do === 'mail') {
+    $sent = mailTo($what, 'Rime can write to you', "This is a test from Rime's website. If it is in your inbox and not in junk, keys will arrive too.\n\nRime Client\n");
+    $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: see the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
+}
 if ($do === 'gift') {
     $o = make('gift', ['note' => substr($what, 0, 80)]);
     $say(keyOf((int)$o['id'])); exit(0);
@@ -98,5 +106,5 @@ if (in_array($do, ['show', 'reset', 'stop', 'allow'], true)) {
     $say('state: ' . (ended($o) ?: 'good') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
     exit(0);
 }
-$say('start, check, gift, list, show, reset, stop, allow, public: see the top of this file.');
+$say('start, check, mail, gift, list, show, reset, stop, allow, public: see the top of this file.');
 exit(1);

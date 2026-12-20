@@ -48,7 +48,10 @@ function config(string $name): mixed {
             'payment_link' => '',               // plink_...: only payments made through this link count
             'secret' => '',                     // keys are worked out from this: changing it would change every key
             'site' => 'https://rimeclient.com',
-            'mail_from' => 'hello@rimeclient.com',
+            'mail_server' => 'smtps://mail.enzonix.com:465',   // (smtps: the password never travels in the open)
+            'mail_user' => 'keys@rimeclient.com',              // the mailbox that email is sent from
+            'mail_password' => '',              // that mailbox's password
+            'mail_reply' => 'hello@rimeclient.com',            // where a buyer's answer goes
             'mail_to_file' => false,            // tests
             'stripe_api' => 'https://api.stripe.com',
             'moves' => 0,                       // how often in 30 days a buyer may move their key to another PC themselves
@@ -74,8 +77,15 @@ function answer(array $what, int $status = 200): never {
 function answerFirst(array $what): void {
     $body = json_encode($what, JSON_UNESCAPED_SLASHES);
     header('Content-Type: application/json'); header('Content-Length: ' . strlen($body)); quiet();
-    ignore_user_abort(true);
     echo $body;
+    letGo();
+}
+// Kept until the visitor has their answer, whatever it turns out to be.
+function afterwards(\Closure $do): void {
+    register_shutdown_function(function () use ($do): void { letGo(); try { $do(); } catch (\Throwable $e) { note($e); } });
+}
+function letGo(): void {
+    ignore_user_abort(true);
     if (function_exists('litespeed_finish_request')) litespeed_finish_request();
     elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
     else { while (ob_get_level()) ob_end_flush(); flush(); }
@@ -198,7 +208,7 @@ function stripe(string $path): ?array {      // null: Stripe knows no such thing
 function isSession(string $s): bool { return preg_match('/^cs_(live|test)_[A-Za-z0-9]{10,240}$/', $s) === 1; }
 // The order that a finished, paid checkout stands for, made the first time it is asked for. Null while it is not paid,
 // or if it was not for Rime. Stripe is asked, never the visitor believed.
-function fulfil(string $session): ?array {
+function fulfil(string $session, bool $mailAfter = false): ?array {
     if (!isSession($session)) return null;
     $o = row('SELECT * FROM orders WHERE session=?', [$session]);
     if ($o && ($o['mailed'] !== null || ended($o))) return $o;
@@ -215,12 +225,17 @@ function fulfil(string $session): ?array {
     if (!ended($o)) {
         // Only the first one here writes to the buyer. (mailed: 0 if there is no address to write to.)
         if (run('UPDATE orders SET mailed=? WHERE id=? AND mailed IS NULL', [$email === '' ? 0 : time(), $o['id']])->rowCount() === 1)
-            if ($email !== '' && !writeTo($email, $o)) unmailed($o);
+            if ($email !== '') writeOrNote($email, $o, $mailAfter);
     }
     return row('SELECT * FROM orders WHERE id=?', [$o['id']]);
 }
 
-// ---- email
+// ---- email: through a mailbox, as a mail app sends it. The domain tells the world to refuse what comes from anywhere
+// else, the website's own server included, so PHP's mail() is not used.
+function writeOrNote(string $email, array $o, bool $after): void {
+    $write = function () use ($email, $o): void { if (!writeTo($email, $o)) unmailed($o); };
+    if ($after) afterwards($write); else $write();
+}
 function unmailed(array $o): void {      // it did not go out: the next time the order is asked for, it is tried again
     run('UPDATE orders SET mailed=NULL WHERE id=?', [$o['id']]);
     error_log('Rime: the email of order ' . $o['id'] . ' could not be sent.');
@@ -242,9 +257,27 @@ function writeTo(string $email, array $o): bool {
 function mailTo(string $email, string $subject, string $text): bool {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email . $subject)) return false;
     if (config('mail_to_file')) return file_put_contents(home() . '/mail.log', "To: $email\nSubject: $subject\n\n$text\n----\n", FILE_APPEND) !== false;
-    $from = config('mail_from');
-    return mail($email, $subject, str_replace("\n", "\r\n", $text),
-        "From: Rime Client <$from>\r\nReply-To: $from\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8", '-f' . $from);
+    $from = config('mail_user'); $at = substr(strrchr($from, '@') ?: '@localhost', 1);
+    $letter = implode("\r\n", ['Date: ' . gmdate('D, d M Y H:i:s') . ' +0000', "From: Rime Client <$from>", "To: <$email>",
+        'Reply-To: Rime Client <' . config('mail_reply') . '>', 'Subject: ' . $subject, 'Message-ID: <' . bin2hex(random_bytes(16)) . "@$at>",
+        'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: 8bit', 'Auto-Submitted: auto-generated'])
+        . "\r\n\r\n" . str_replace("\n", "\r\n", $text);
+    $sent = 0;
+    return mailServer([CURLOPT_MAIL_FROM => "<$from>", CURLOPT_MAIL_RCPT => ["<$email>"], CURLOPT_UPLOAD => true,
+        CURLOPT_INFILESIZE => strlen($letter), CURLOPT_READFUNCTION => function ($c, $file, int $most) use ($letter, &$sent): string {
+            $part = substr($letter, $sent, $most); $sent += strlen($part); return $part; }]);
+}
+// Signs in to the mailbox and does one thing there. What goes wrong is written down as numbers only: the server's own
+// words can have the buyer's address in them.
+function mailServer(array $do): bool {
+    if ((string)config('mail_password') === '') { error_log("Rime: no email can be sent: the mailbox's password is not in config.php."); return false; }
+    $c = curl_init(config('mail_server') . '/' . (parse_url(config('site'), PHP_URL_HOST) ?: 'localhost'));
+    curl_setopt_array($c, $do + [CURLOPT_USERNAME => config('mail_user'), CURLOPT_PASSWORD => (string)config('mail_password'),
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => 20]);
+    curl_exec($c);
+    if (curl_errno($c) === 0) return true;
+    error_log('Rime: the mail server did not take it: curl ' . curl_errno($c) . ', answer ' . (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE) . '.');
+    return false;
 }
 
 // ---- the pass: what Rime is given when it opens with a good key. A signature line, then the words it signs, as an

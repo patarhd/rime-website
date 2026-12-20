@@ -10,7 +10,7 @@ onlyPost();
 $session = posted('session');
 if (!isSession($session)) refuse('unknown', 404);
 if (!allowed('claim', visitor(), 120, 3600)) refuse('slow', 429);
-try { $o = fulfil($session); }
+try { $o = fulfil($session, true); }      // (the key first, the email after: the buyer does not wait for the mail server)
 catch (StripeTrouble $e) { note($e); refuse('later', 503); }
 if (!$o) answer(['state' => 'waiting']);
 if ($why = ended($o)) answer(['state' => $why]);
@@ -21,7 +21,7 @@ if (mustAgree($o)) {
     run('UPDATE orders SET agreed=? WHERE id=? AND agreed IS NULL', [time(), $o['id']]);
     $o = row('SELECT * FROM orders WHERE id=?', [$o['id']]);
     // What they agreed to goes to them by email, with the key, as the law asks. The address is Stripe's: it is not kept here.
-    try { $email = (string)(stripe('/v1/checkout/sessions/' . $session)['customer_details']['email'] ?? ''); if ($email !== '' && !writeTo($email, $o)) unmailed($o); }
+    try { $email = (string)(stripe('/v1/checkout/sessions/' . $session)['customer_details']['email'] ?? ''); if ($email !== '') writeOrNote($email, $o, true); }
     catch (StripeTrouble $e) { note($e); unmailed($o); }
 }
 answer(['state' => 'ready', 'key' => keyOf((int)$o['id']), 'version' => releases()[0] ?? '']);
