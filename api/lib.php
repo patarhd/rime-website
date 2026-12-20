@@ -298,7 +298,7 @@ function writeTo(string $email, array $o): bool {
             . "Questions? Answer this email.\nRime Client\n");
     }
     $text = "Thank you for buying Rime Client early access. This is your Rime key:\n\n    " . keyOf((int)$o['id']) . "\n\n"
-        . "The first time you open Rime, sign in with your Microsoft account. That registers the key to your account and that PC, so nobody else can use it.\n\n"
+        . "When you open Rime, sign in with your Microsoft account. The first time, that registers the key to your account and that PC, so nobody else can use it. After that Rime keeps you signed in.\n\n"
         . "Keep this email: the key is how you get Rime again.\n\n"
         . "Download Rime, now or later:\n" . $find . "\n\n";
     if ($o['agreed']) $text .= 'On ' . gmdate('j F Y, H:i', (int)$o['agreed']) . " UTC you asked for your download to start at once, and agreed that your right to cancel within 14 days ended when it did.\n\n";
@@ -341,6 +341,21 @@ function signed(string $words): string {
         $n = ord($der[$at + 1]); $out .= str_pad(ltrim(substr($der, $at + 2, $n), "\0"), 32, "\0", STR_PAD_LEFT); $at += 2 + $n;
     }
     return bin2hex($out) . "\n" . $words;
+}
+// A pass this website gave, for this PC and this order, that has not run out, shown with the secret it was given for.
+function ownPass(string $pass, string $pc, int $order, string $hold): bool {
+    if ($hold === '') return false;
+    if (strlen($pass) < 140 || $pass[128] !== "\n" || !ctype_xdigit(substr($pass, 0, 128))) return false;
+    $rs = (string)hex2bin(substr($pass, 0, 128)); $words = substr($pass, 129);
+    $int = function (string $b): string { $b = ltrim($b, "\0"); if ($b === '' || (ord($b[0]) & 0x80)) $b = "\0" . $b; return "\x02" . chr(strlen($b)) . $b; };
+    $body = $int(substr($rs, 0, 32)) . $int(substr($rs, 32)); $der = "\x30" . chr(strlen($body)) . $body;
+    $key = openssl_pkey_get_private((string)@file_get_contents(home() . '/sign.pem'));
+    $public = $key ? openssl_pkey_get_public(openssl_pkey_get_details($key)['key']) : false;
+    if (!$public || openssl_verify($words, $der, $public, OPENSSL_ALGO_SHA256) !== 1) return false;
+    $p = json_decode($words, true); $now = time();
+    return is_array($p) && ($p['rime'] ?? '') === 'pass' && ($p['pc'] ?? '') === $pc && ($p['order'] ?? null) === $order
+        && is_int($p['until'] ?? null) && $p['until'] >= $now && is_int($p['made'] ?? null) && $p['made'] <= $now + 300
+        && is_string($p['held'] ?? null) && hash_equals($p['held'], hash('sha256', $hold));
 }
 function isPc(string $pc): bool { return preg_match('/^[0-9a-f]{32}$/', $pc) === 1; }
 

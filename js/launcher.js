@@ -114,7 +114,7 @@
       <button type="button" class="lgear" data-open="settings" aria-label="Settings">${line('', 'M12 8.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zM12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1')}</button>
     </div>
 
-    <div class="lmecard" hidden><img src="img/l-head.png" width="40" height="40" alt=""><p><b>RimePlayer</b>Xbox account</p><p class="say">You sign in once, to register your key. It puts your own name and face here.</p></div>
+    <div class="lmecard" hidden><img src="img/l-head.png" width="40" height="40" alt=""><p><b>RimePlayer</b>Xbox account</p><p class="say">Rime opens with your Microsoft account. It puts your own name and face here.</p></div>
     <div class="ldim" hidden></div>
     <div class="lsheet" data-sheet="update" role="dialog" aria-label="Update available" hidden>
       <button type="button" class="lx" data-do="later" aria-label="Close">${CROSS}</button>

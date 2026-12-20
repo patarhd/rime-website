@@ -97,7 +97,7 @@ folder beside the website's, `rime-private`, which is not in this repository and
 | `api/file.php` | Hands Rime's update files to those with a key |
 | `api/find.php` | Emails a lost key to the address it was bought with |
 | `api/lib.php` | What they share |
-| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow` |
+| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `send`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow` |
 
 Email goes out through the mailbox `keys@rimeclient.com`, whose password is `mail_password` in `rime-private/config.php`.
 The web server's own mail is not used: the domain's SPF record tells the world to refuse it.

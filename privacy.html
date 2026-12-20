@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=14">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -49,14 +49,14 @@
     <article class="card rel rise">
       <h2>What Rime connects to</h2>
       <div><ul class="dots">
-        <li><b>Our website</b>, each time Rime opens and every few hours while it stays open. Rime sends your key and a number that stands for your PC, and gets new versions there. The number is worked out from Windows' own number for the PC. It can't be turned back into that, and it tells us nothing else about your PC. The first time, Rime also sends a note that Microsoft signed, to register your key. It holds a number that Microsoft makes for you and Rime alone. Your name, email and password are not in it.</li>
+        <li><b>Our website</b>, each time Rime opens and every few hours while it stays open. Rime sends your key and a number that stands for your PC, and gets new versions there. The number is worked out from Windows' own number for the PC. It can't be turned back into that, and it tells us nothing else about your PC. Rime also sends a note that Microsoft signed about who is signed in: the first time to register your key, and after that to check it's still you. It holds a number that Microsoft makes for you and Rime alone. Your name, email and password are not in it.</li>
         <li><b>GitHub</b>, for the list of Minecraft versions.</li>
         <li><b>Microsoft</b> and its Xbox Live, when you sign in, and each time Rime opens while you stay signed in. Also when you pick another Minecraft version to download.</li>
         <li><b>Six servers</b>, to show how many people are playing: The Hive, CubeCraft, Lifeboat, Galaxite, Mineville and WitherBE. WitherBE is ours.</li></ul><p>Like any website you open, they see your internet address. Rime tells GitHub and the six servers nothing about you.</p></div>
     </article>
     <article class="card rel rise">
       <h2>Signing in</h2>
-      <div><p>You sign in with Microsoft once, to register your Rime key to your account. After that you can stay signed in or sign out. Staying signed in puts your gamertag and your skin's face in the launcher. You do it on Microsoft's own page, so Rime never sees your password.</p><p>Rime keeps your gamertag, your Xbox user number and a sign-in key on your PC. The key is encrypted. To find your skin, Rime sends your Xbox user number to GeyserMC, a public skin service, and gets the picture from Minecraft's own server.</p><p>Signing out deletes all of this from your PC. Your key stays registered to you.</p></div>
+      <div><p>Rime opens while you're signed in with Microsoft. The first time, that registers your Rime key to your account. Being signed in also puts your gamertag and your skin's face in the launcher. You do it on Microsoft's own page, so Rime never sees your password.</p><p>Rime keeps your gamertag, your Xbox user number and a sign-in key on your PC. The key is encrypted. To find your skin, Rime sends your Xbox user number to GeyserMC, a public skin service, and gets the picture from Minecraft's own server.</p><p>Signing out deletes all of this from your PC, and Rime closes until you sign in again. Your key stays registered to you.</p></div>
     </article>
     <article class="card rel rise">
       <h2>Your Discord status</h2>
@@ -97,8 +97,8 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=13"></script>
-<script src="js/site.js?v=13"></script>
+<script src="js/config.js?v=14"></script>
+<script src="js/site.js?v=14"></script>
 <i id="end" hidden></i>
 </body>
 </html>

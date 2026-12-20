@@ -5,6 +5,7 @@
 //   php public_html/api/tool.php check          looks over everything that has to be in place before selling
 //   php public_html/api/tool.php mail  ADDRESS  sends a test email there
 //   php public_html/api/tool.php gift "for Sam" a key for someone who does not buy one
+//   php public_html/api/tool.php send KEY you@example.com   the email a buyer gets with that key (or order number), to try it
 //   php public_html/api/tool.php list           the latest orders (no names or addresses: none are kept)
 //   php public_html/api/tool.php show  KEY      one order
 //   php public_html/api/tool.php reset KEY      lets a key be used on a new PC, with the same Microsoft account; the old PC stops
@@ -84,6 +85,12 @@ if ($do === 'mail') {
     $sent = mailTo($what, 'Rime can write to you', "This is a test from Rime's website. If it is in your inbox and not in junk, keys will arrive too.\n\nRime Client\n");
     $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: see the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
 }
+if ($do === 'send') {
+    $o = ctype_digit($what) ? row('SELECT * FROM orders WHERE id=?', [(int)$what]) : orderOf(plainKey($what));
+    if (!$o) { $say('No order has that key.'); exit(1); }
+    $sent = writeTo((string)($argv[3] ?? ''), $o);
+    $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: is the address right? See the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
+}
 if ($do === 'gift') {
     $o = make('gift', ['note' => substr($what, 0, 80)]);
     $say(keyOf((int)$o['id'])); exit(0);
@@ -109,5 +116,5 @@ if (in_array($do, ['show', 'reset', 'clear', 'stop', 'allow'], true)) {
     $say('state: ' . (ended($o) ?: 'good') . '; Microsoft account: ' . ($o['account'] ? 'registered' : 'none yet') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
     exit(0);
 }
-$say('start, check, mail, gift, list, show, reset, clear, stop, allow, public: see the top of this file.');
+$say('start, check, mail, send, gift, list, show, reset, clear, stop, allow, public: see the top of this file.');
 exit(1);
