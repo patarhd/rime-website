@@ -70,17 +70,19 @@ h2 em, .big em { font-style: normal; color: rgba(145, 221, 255, .07); -webkit-te
 .dots li { padding-left: 18px; position: relative; }
 .dots li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--ice); }
 
-.go-btn { display: flex; width: min(100%, 640px); min-height: 116px; border-radius: 30px; background: var(--ice); color: var(--on); font-weight: 800; overflow: hidden; transition: transform .5s var(--ease), background .4s; }
+.go-btn { position: relative; display: flex; width: min(100%, 640px); min-height: 116px; border-radius: 30px; background: var(--ice); color: var(--on); font-weight: 800; transition: transform .5s var(--ease), background .4s; }
 .go-btn:hover { transform: translateY(-3px); background: #abe6ff; }
 .go-btn b { flex: 1; display: flex; gap: 16px; align-items: center; justify-content: center; font-size: 34px; line-height: 1.15; }
 .go-btn b svg { width: 30px; flex: none; }
 .go-btn > span { display: grid; place-content: center; text-align: center; padding: 0 34px; margin: 22px 0; border-left: 1px solid rgba(6, 32, 44, .22); font-size: 16px; line-height: 1.35; }
 .go-btn > span strong { font-size: 27px; line-height: 1.1; }
 
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 19px; background: rgba(24, 32, 38, .72); border: 1px solid rgba(190, 225, 245, .22); font-weight: 700; transition: transform .5s var(--ease), background .35s, color .35s, border-color .35s; }
+.btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 19px; background: rgba(24, 32, 38, .72); border: 1px solid rgba(190, 225, 245, .22); font-weight: 700; transition: transform .5s var(--ease), background .35s, color .35s, border-color .35s; }
 .btn:hover { transform: translateY(-2px); background: rgba(52, 78, 94, .8); }
 .btn.main { background: var(--ice); color: var(--on); border-color: transparent; }
-.btn.main:hover { background: #abe6ff; }
+.btn.main:hover, .float:hover .btn.main { background: #abe6ff; }
+/* A button lifts when you point at it; this keeps its bottom edge under the pointer */
+.btn:hover::after, .go-btn:hover::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 4px; }
 .btn svg { width: 20px; flex: none; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
@@ -91,7 +93,7 @@ h2 em, .big em { font-style: normal; color: rgba(145, 221, 255, .07); -webkit-te
 section { min-height: 100svh; display: grid; align-content: end; padding: 110px 40px 56px 20px; max-width: 1500px; }
 .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 56px; align-content: center; align-items: center; }
 .home { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 56px; align-items: end; }
-.side { display: grid; gap: 30px; }
+.side { display: grid; gap: 38px; }
 
 .word { display: block; overflow: visible; width: min(100%, 800px); height: auto; margin-left: -4px; }
 .word text { font: 800 152px "Segoe UI Black", "Segoe UI", "Open Sans", sans-serif; letter-spacing: -.035em; }
@@ -103,7 +105,8 @@ section { min-height: 100svh; display: grid; align-content: end; padding: 110px 
 
 .float { display: block; position: relative; }
 .float img { width: 100%; animation: bob 9s ease-in-out infinite alternate; }
-.float span { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); white-space: nowrap; }
+.float .btn { position: absolute; left: 0; right: 0; bottom: -12px; width: max-content; margin: 0 auto; white-space: nowrap; }
+.float:hover .btn { transform: translateY(-2px); }
 @keyframes bob { from { transform: translateY(8px) rotate(.6deg); } to { transform: translateY(-12px) rotate(-.8deg); } }
 
 .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
