@@ -102,6 +102,10 @@ folder beside the website's, `rime-private`, which is not in this repository and
 Email goes out through the mailbox `keys@rimeclient.com`, whose password is `mail_password` in `rime-private/config.php`.
 The web server's own mail is not used: the domain's SPF record tells the world to refuse it.
 
+To try a purchase in Stripe's sandbox, set `'live' => false` in `config.php`: the `sandbox_stripe_key`,
+`sandbox_webhook_secret` and `sandbox_payment_link` lines are then used in place of the live three. A key bought in the
+sandbox stops working once `'live'` is `true` again.
+
 `downloadsOpen` is a separate switch: `true` shows the changelog's link to every release on GitHub.
 
 ## When a module is added, renamed or removed

@@ -40,6 +40,9 @@ if ($do === 'start') {
         'stripe_key' => '',        // paste the restricted key here: rk_live_...
         'webhook_secret' => '',    // paste the webhook's signing secret here: whsec_...
         'payment_link' => '',      // plink_...
+        'sandbox_stripe_key' => '',       // the same three from Stripe's sandbox (rk_test_...), used while 'live' is false
+        'sandbox_webhook_secret' => '',
+        'sandbox_payment_link' => '',
         'mail_password' => '',     // the password of the mailbox keys@rimeclient.com
         'secret' => '$secret',
         'moves' => 0,              // how often in 30 days a buyer may move their key to a new PC without asking you
@@ -68,9 +71,11 @@ if ($do === 'check') {
     $look('its secret', ready(), 'it was changed or cut short');
     $look('the signing key', (bool)openssl_pkey_get_private((string)@file_get_contents(home() . '/sign.pem')), 'sign.pem is missing');
     $look('the list of orders', (function () { try { db(); return true; } catch (\Throwable $e) { return false; } })(), 'the folder cannot be written to');
-    $look('the Stripe key is a restricted one', str_starts_with((string)config('stripe_key'), config('live') ? 'rk_live_' : 'rk_test_'), 'paste it into config.php');
-    $look('the webhook secret', str_starts_with((string)config('webhook_secret'), 'whsec_'), 'paste it into config.php');
-    $look('the payment link', str_starts_with((string)config('payment_link'), 'plink_'), 'write it into config.php');
+    $in = config('live') ? '' : 'sandbox_';
+    $say(config('live') ? '  Stripe: live, with real money.' : "  Stripe: the sandbox, with no real money. Its keys only work while 'live' stays false.");
+    $look('the Stripe key is a restricted one', str_starts_with((string)config('stripe_key'), config('live') ? 'rk_live_' : 'rk_test_'), "paste it into config.php, as {$in}stripe_key");
+    $look('the webhook secret', str_starts_with((string)config('webhook_secret'), 'whsec_'), "paste it into config.php, as {$in}webhook_secret");
+    $look('the payment link', str_starts_with((string)config('payment_link'), 'plink_'), "write it into config.php, as {$in}payment_link");
     $look("Microsoft's keys, for sign-ins", (function () { try { microsoftKey('check'); return is_file(home() . '/microsoft-keys.json'); } catch (\Throwable $e) { return false; } })(), 'they cannot be fetched from here');
     if (config('stripe_key')) $look('Stripe answers', (function () { try { return stripe('/v1/checkout/sessions?limit=1') !== null; } catch (\Throwable $e) { return false; } })(), 'the key may not be allowed to read Checkout Sessions');
     $look("the mailbox's password", config('mail_password') !== '', 'paste it into config.php');

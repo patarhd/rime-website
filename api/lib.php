@@ -47,6 +47,9 @@ function config(string $name): mixed {
             'stripe_key' => '',                 // a restricted key that may only read Checkout Sessions
             'webhook_secret' => '',
             'payment_link' => '',               // plink_...: only payments made through this link count
+            'sandbox_stripe_key' => '',         // the same three from Stripe's sandbox, used in their place while 'live' is false
+            'sandbox_webhook_secret' => '',
+            'sandbox_payment_link' => '',
             'secret' => '',                     // keys are worked out from this: changing it would change every key
             'site' => 'https://rimeclient.com',
             'mail_server' => 'smtps://mail.enzonix.com:465',   // (smtps: the password never travels in the open)
@@ -58,6 +61,9 @@ function config(string $name): mixed {
             'microsoft_keys' => 'https://login.microsoftonline.com/consumers/discovery/v2.0/keys',
             'moves' => 0,                       // how often in 30 days a buyer may move their key to another PC themselves
         ];
+        // (So trying a purchase in the sandbox means changing only 'live', and the real three are never overwritten
+        // or used there.)
+        if (!$all['live']) foreach (['stripe_key', 'webhook_secret', 'payment_link'] as $n) $all[$n] = (string)$all["sandbox_$n"];
     }
     return $all[$name];
 }
@@ -167,6 +173,8 @@ function orderOf(string $key): ?array { return $key === '' ? null : row('SELECT 
 function ended(array $o): string {
     if ($o['refunded']) return 'refunded';
     if ($o['blocked'] || $o['disputed']) return 'stopped';
+    // A sandbox purchase costs nothing, so its key works only while the website is in the sandbox too.
+    if ($o['kind'] === 'stripe' && str_starts_with((string)$o['session'], 'cs_test_') && config('live')) return 'stopped';
     return '';
 }
 // (A buyer whose country Stripe does not say is asked too.)
