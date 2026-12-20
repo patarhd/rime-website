@@ -13,8 +13,8 @@ window.RIME_SITE = {
   // a Stripe key in this file.
   earlyAccess: {
     price: "$10",
-    open: false,
-    link: "",
+    open: true,
+    link: "https://buy.stripe.com/3cI6oJ6az5b79h36qedwc00",
   },
 
   // Set this to true when anyone may download Rime: the changelog then shows
