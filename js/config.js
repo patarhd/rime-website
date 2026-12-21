@@ -13,7 +13,7 @@ window.RIME_SITE = {
   // a Stripe key in this file.
   earlyAccess: {
     price: "$10",
-    open: true,
+    open: false,
     link: "https://buy.stripe.com/3cI6oJ6az5b79h36qedwc00",
   },
 
