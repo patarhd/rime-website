@@ -70,7 +70,7 @@
 
   const show = (got) => {
     if (!got.orders) { failed(got); return; }
-    only('in');
+    only('in'); $('runs').hidden = !got.runs;
     const good = got.orders.filter((o) => o.state === 'good'), has = good.length > 0, off = got.orders[0];
     $('plus').hidden = !has; $('no-plus').hidden = has; $('discord').hidden = !has || (!got.link && !good.some((o) => o.discord));
     $('no-head').textContent = off ? (off.why === 'refunded' ? 'This order was refunded' : 'Your key is on hold') : 'No Rime+ here yet';
@@ -108,6 +108,11 @@
   };
 
   $('sign-in').addEventListener('click', signIn);
+  // For the person who runs Rime: a fresh way in to keys.html, or first Microsoft's page again when it has been a while.
+  $('keys').addEventListener('click', async () => {
+    say(''); const got = await doing($('keys'), 'keys');
+    if (got.go) location.assign(got.go); else if (got.error === 'again') signIn(); else failed(got);
+  });
   $('leave').addEventListener('click', async () => { say(''); await post('leave'); only('out'); });
   $('add').addEventListener('submit', async (e) => {
     e.preventDefault(); say('');

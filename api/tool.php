@@ -14,6 +14,8 @@
 //   php public_html/api/tool.php unlink KEY     takes the key from the Discord account that claimed Rime+ with it
 //   php public_html/api/tool.php bot   NUMBER   lets the Discord bot ask about keys: the number it shows when it starts
 //                                               (bot off: it, and everyone on keys.html, is shut out at once)
+//   php public_html/api/tool.php owner KEY      the Microsoft account that key is registered to runs Rime: account.html
+//                                               opens keys.html for it      (owner off: for nobody)
 declare(strict_types=1);
 namespace Rime;
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
@@ -102,10 +104,20 @@ if ($do === 'send') {
     $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: is the address right? See the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
 }
 // (The bot has a secret of its own making; what is kept here is only that secret's SHA-256, which opens nothing.)
+if ($do === 'owner' && $what === 'off') {
+    @unlink(home() . '/owner.txt'); run("DELETE FROM doors WHERE kind<>'me'");
+    $say('No account opens keys.html any more, and everyone on it is shut out. Discord\'s /keys still works.'); exit(0);
+}
+if ($do === 'owner') {
+    $o = ctype_digit($what) ? row('SELECT * FROM orders WHERE id=?', [(int)$what]) : orderOf(plainKey($what));
+    if (!$o || $o['account'] === null) { $say($o ? 'That key is not registered to a Microsoft account yet.' : 'No order has that key.'); exit(1); }
+    $file = home() . '/owner.txt'; file_put_contents($file, $o['account'] . "\n"); chmod($file, 0600);
+    $say('The Microsoft account of order ' . $o['id'] . ' can open keys.html from account.html now, and no other.'); exit(0);
+}
 if ($do === 'bot') {
     $file = home() . '/bot.txt'; $number = strtolower($what);
     if ($what !== 'off' && preg_match('/^[0-9a-f]{64}$/', $number) !== 1) { $say('That is not the bot\'s number: 64 digits and letters from a to f, or the word off.'); exit(1); }
-    run('DELETE FROM doors');
+    run("DELETE FROM doors WHERE kind<>'me'");      // (buyers stay signed in on account.html)
     if ($what === 'off') { @unlink($file); $say('The bot is shut out, and so is everyone on keys.html.'); exit(0); }
     file_put_contents($file, $number . "\n"); chmod($file, 0600);
     $say('The bot may ask about keys now.'); exit(0);
@@ -129,5 +141,5 @@ if (in_array($do, ['show', ...CHANGES], true)) {
     $say('state: ' . (ended($o) ?: 'good') . '; Microsoft account: ' . ($o['account'] ? 'registered' : 'none yet') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
     exit(0);
 }
-$say('start, check, mail, send, gift, list, show, reset, clear, stop, allow, unlink, bot, public: see the top of this file.');
+$say('start, check, mail, send, gift, list, show, reset, clear, stop, allow, unlink, bot, owner, public: see the top of this file.');
 exit(1);

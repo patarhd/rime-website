@@ -120,14 +120,14 @@
     else $('made').textContent = wrong[got.error] || wrong.later;
     $('made').hidden = false;
   });
-  $('leave').addEventListener('click', async () => { await post('leave'); shut('Signed out', 'Type /keys in the Rime Client server to come back.'); });
+  $('leave').addEventListener('click', async () => { await post('leave'); shut('Signed out', 'Open it from your account, or type /keys in the Rime Client server, to come back.'); });
 
   (async () => {
     const door = location.hash.slice(1); let got;
     if (/^[0-9a-f]{48}$/.test(door)) {
       history.replaceState(null, '', location.pathname);      // (it works once; nothing of it stays in the address)
       got = await post('enter', { door });
-      if (got.error === 'door') { got = await post('who'); if (got.error) { shut('That link has run out', 'Each one works once, within five minutes. Type /keys in the Rime Client server for a new one.'); return; } }
+      if (got.error === 'door') { got = await post('who'); if (got.error) { shut('That link has run out', 'Each one works once, within five minutes. Open it from your account, or type /keys in the Rime Client server, for a new one.'); return; } }
     } else got = await post('who');
     if (got.error) { shut(got.error === 'door' ? '' : 'No answer', got.error === 'door' ? '' : wrong[got.error] || wrong.later); return; }
     $('name').textContent = got.name || 'You'; $('me').hidden = false; $('open').hidden = false; list();

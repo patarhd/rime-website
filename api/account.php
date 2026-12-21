@@ -24,7 +24,7 @@ $do = posted('do'); $now = time();
 // What someone sees of their own orders. (The note on a gift is ours, not theirs.)
 $see = function (string $me): array {
     $orders = array_map(function (array $o): array { $c = card($o); unset($c['note']); return $c; }, ofAccount($me));
-    return ['orders' => $orders, 'version' => releases()[0] ?? '', 'link' => config('discord_app') !== ''];
+    return ['orders' => $orders, 'version' => releases()[0] ?? '', 'link' => config('discord_app') !== ''] + (runsRime($me) ? ['runs' => true] : []);
 };
 function ofAccount(string $me): array { return run('SELECT * FROM orders WHERE account=? ORDER BY id DESC LIMIT 20', [$me])->fetchAll(); }
 
@@ -50,7 +50,18 @@ $visit = $words === '' ? null : row('SELECT * FROM doors WHERE tag=? AND kind=? 
 if (!$visit) refuse('signed_out', 401);
 $me = $visit['who'];
 if ($do === 'see') answer($see($me));
-if ($do === 'leave') { run('DELETE FROM doors WHERE tag=?', [$visit['tag']]); $cookie(ME, '', 1); answer(['ok' => true]); }
+if ($do === 'leave') {      // (and out of keys.html, if this browser is in there)
+    foreach ([$visit['tag'], mark('stay', $kept('rime_keys'))] as $tag) run('DELETE FROM doors WHERE tag=?', [$tag]);
+    $cookie(ME, '', 1); answer(['ok' => true]);
+}
+// The way to keys.html for the person who runs Rime. A sign-in here lasts thirty days, but the keys want one from the
+// last twelve hours, as keys.html does itself.
+if ($do === 'keys') {
+    if (!runsRime($me)) refuse('what', 400);
+    if ($visit['until'] - 30 * DAY < $now - DAY / 2) refuse('again');
+    $names = array_filter(array_column(ofAccount($me), 'discord_name'));
+    answer(['go' => wayIn('account', (string)(reset($names) ?: ''))]);
+}
 
 // A key that was never used is registered to this account here, as Rime does it the first time it opens. One that is on
 // a PC without an account gets its account there and nowhere else (open.php).

@@ -102,9 +102,9 @@ folder beside the website's, `rime-private`, which is not in this repository and
 | `api/account.php` | Behind `account.html` |
 | `api/bot.php` | Rime's Discord bot asks it: claiming Rime+, and what `/keys` does |
 | `api/keys.php` | Behind `keys.html` |
-| `api/owner.php` | What the last two share: what can be seen and done with a key |
+| `api/owner.php` | What the last two share: what can be seen and done with a key. The person who runs Rime opens `keys.html` from Discord, or from `account.html` once `tool.php owner KEY` has said which Microsoft account is theirs |
 | `api/lib.php` | What they all share |
-| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `send`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow`, `unlink`, `bot` |
+| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `send`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow`, `unlink`, `bot`, `owner` |
 
 Email goes out through the mailbox `keys@rimeclient.com`, whose password is `mail_password` in `rime-private/config.php`.
 The web server's own mail is not used: the domain's SPF record tells the world to refuse it.

@@ -42,12 +42,5 @@ if ($do === 'leave') {
     foreach ($all as $o) { change($o, 'unlink'); did($o, 'leave', '', ''); }
     answer(['left' => count($all)]);
 }
-// A way in to keys.html: works once, within five minutes. It is in the part of the address after #, which browsers keep
-// to themselves, so it is in no server's records.
-if ($do === 'door') {
-    $words = bin2hex(random_bytes(24));
-    run('DELETE FROM doors WHERE until<?', [time()]);
-    run('INSERT INTO doors VALUES(?,?,?,?,?)', [mark('door', $words), 'link', $who, $name, time() + 300]);
-    answer(['link' => config('site') . '/keys.html#' . $words]);
-}
+if ($do === 'door') answer(['link' => wayIn($who, $name)]);
 answer(ownerDoes($do, $who, $name));

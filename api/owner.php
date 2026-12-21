@@ -19,6 +19,19 @@ function card(array $o): array {
     ];
 }
 function did(array $o, string $what, string $who, string $name): void { run('INSERT INTO acts VALUES(?,?,?,?,?)', [time(), $o['id'], $what, $who, $name]); }
+// A way in to keys.html: works once, within five minutes. It is in the part of the address after #, which browsers keep
+// to themselves, so it is in no server's records.
+function wayIn(string $who, string $name): string {
+    $words = bin2hex(random_bytes(24));
+    run('DELETE FROM doors WHERE until<?', [time()]);
+    run('INSERT INTO doors VALUES(?,?,?,?,?)', [mark('door', $words), 'link', $who, $name, time() + 300]);
+    return config('site') . '/keys.html#' . $words;
+}
+// Whether this Microsoft account is the one of the person who runs Rime (tool.php owner writes down which that is).
+function runsRime(string $account): bool {
+    $file = home() . '/owner.txt'; $is = is_file($file) ? trim((string)file_get_contents($file)) : '';
+    return $is !== '' && hash_equals($is, $account);
+}
 function isPerson(string $id): bool { return preg_match('/^\d{15,20}$/', $id) === 1; }
 // A name or a note on one line, at most 80 letters, and only whole ones: some letters are several bytes.
 function plainName(string $name): string {
