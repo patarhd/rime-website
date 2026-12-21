@@ -11,6 +11,9 @@
 //   php public_html/api/tool.php reset KEY      lets a key be used on a new PC, with the same Microsoft account; the old PC stops
 //   php public_html/api/tool.php clear KEY      forgets the account too: the key can be registered anew by whoever has it
 //   php public_html/api/tool.php stop  KEY      a key stops working      (allow KEY: it works again)
+//   php public_html/api/tool.php unlink KEY     takes the key from the Discord account that claimed Rime+ with it
+//   php public_html/api/tool.php bot   NUMBER   lets the Discord bot ask about keys: the number it shows when it starts
+//                                               (bot off: it, and everyone on keys.html, is shut out at once)
 declare(strict_types=1);
 namespace Rime;
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
@@ -98,6 +101,15 @@ if ($do === 'send') {
     $sent = writeTo((string)($argv[3] ?? ''), $o);
     $say($sent ? 'Sent. Look in the inbox, and in junk.' : 'It could not be sent: is the address right? See the end of ' . home() . '/errors.log'); exit($sent ? 0 : 1);
 }
+// (The bot has a secret of its own making; what is kept here is only that secret's SHA-256, which opens nothing.)
+if ($do === 'bot') {
+    $file = home() . '/bot.txt'; $number = strtolower($what);
+    if ($what !== 'off' && preg_match('/^[0-9a-f]{64}$/', $number) !== 1) { $say('That is not the bot\'s number: 64 digits and letters from a to f, or the word off.'); exit(1); }
+    run('DELETE FROM doors');
+    if ($what === 'off') { @unlink($file); $say('The bot is shut out, and so is everyone on keys.html.'); exit(0); }
+    file_put_contents($file, $number . "\n"); chmod($file, 0600);
+    $say('The bot may ask about keys now.'); exit(0);
+}
 if ($do === 'gift') {
     $o = make('gift', ['note' => substr($what, 0, 80)]);
     $say(keyOf((int)$o['id'])); exit(0);
@@ -107,21 +119,15 @@ if ($do === 'list') {
         $say(sprintf('%5d  %s  %-6s  %s  %-3s %-9s %s', $o['id'], keyOf((int)$o['id']), $o['kind'], $day($o['made']), $o['country'] ?: '-', ended($o) ?: ($o['pc'] ? 'in use' : 'not used'), $o['note']));
     exit(0);
 }
-if (in_array($do, ['show', 'reset', 'clear', 'stop', 'allow'], true)) {
+if (in_array($do, ['show', ...CHANGES], true)) {
     $o = orderOf(plainKey($what));
     if (!$o) { $say('No order has that key.'); exit(1); }
-    if ($do === 'reset') run('UPDATE orders SET pc=NULL, pc_since=NULL WHERE id=?', [$o['id']]);
-    if ($do === 'clear') run('UPDATE orders SET pc=NULL, pc_since=NULL, account=NULL WHERE id=?', [$o['id']]);
-    if ($do === 'stop') run('UPDATE orders SET blocked=? WHERE id=?', [time(), $o['id']]);
-    if ($do === 'allow') {      // (an open dispute is set aside too; a refunded order stays ended)
-        run('UPDATE orders SET blocked=NULL, disputed=NULL WHERE id=?', [$o['id']]);
-        if ($o['payment']) { run('UPDATE ended SET disputed=NULL WHERE payment=?', [$o['payment']]); run('UPDATE disputes SET won=1 WHERE payment=?', [$o['payment']]); }
-    }
-    $o = row('SELECT * FROM orders WHERE id=?', [$o['id']]);
+    if (in_array($do, CHANGES, true)) { $o = change($o, $do); run('INSERT INTO acts VALUES(?,?,?,?,?)', [time(), $o['id'], $do, '', 'the Terminal']); }
     $say('order ' . $o['id'] . ' (' . $o['kind'] . ($o['note'] ? ', ' . $o['note'] : '') . '), made ' . $day($o['made']));
     if ($o['payment']) $say('Stripe payment ' . $o['payment']);
+    if ($o['discord']) $say('claimed on Discord by ' . $o['discord_name'] . ' (' . $o['discord'] . '), ' . $day($o['discord_at']));
     $say('state: ' . (ended($o) ?: 'good') . '; Microsoft account: ' . ($o['account'] ? 'registered' : 'none yet') . '; PC since ' . $day($o['pc_since']) . '; agreed ' . $day($o['agreed']) . '; refunded ' . $day($o['refunded']) . '; disputed ' . $day($o['disputed']));
     exit(0);
 }
-$say('start, check, mail, send, gift, list, show, reset, clear, stop, allow, public: see the top of this file.');
+$say('start, check, mail, send, gift, list, show, reset, clear, stop, allow, unlink, bot, public: see the top of this file.');
 exit(1);

@@ -9,7 +9,7 @@
 // cancel), when the key was made, a mark for the one PC the key is used on, made from a number that Rime works out
 // there, and a mark for the Microsoft account the key is registered to, made from a number Microsoft gives Rime alone.
 // The email address is kept only as a mark that can be compared, never as an address. Keys are not kept either: they
-// are worked out again when needed.
+// are worked out again when needed. A buyer who claims Rime+ on our Discord adds their Discord account's number and name.
 declare(strict_types=1);
 namespace Rime;
 
@@ -59,6 +59,10 @@ function config(string $name): mixed {
             'mail_to_file' => false,            // tests
             'stripe_api' => 'https://api.stripe.com',
             'microsoft_keys' => 'https://login.microsoftonline.com/consumers/discovery/v2.0/keys',
+            'microsoft_sign_in' => 'https://login.microsoftonline.com/consumers/oauth2/v2.0',
+            'discord_app' => DISCORD_APP,       // empty: account.html doesn't offer to link Discord
+            'discord_sign_in' => 'https://discord.com/oauth2/authorize',
+            'discord_api' => 'https://discord.com/api/v10',
             'moves' => 0,                       // how often in 30 days a buyer may move their key to another PC themselves
         ];
         // (So trying a purchase in the sandbox means changing only 'live', and the real three are never overwritten
@@ -74,16 +78,17 @@ function note(\Throwable $e): void {
 function ready(): bool { return strlen((string)config('secret')) >= 32; }
 
 // ---- answers
+const AS_JSON = JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;     // (one spoilt letter must not empty a whole answer)
 function answer(array $what, int $status = 200): never {
     http_response_code($status);
     header('Content-Type: application/json');
     quiet();
-    echo json_encode($what, JSON_UNESCAPED_SLASHES);
+    echo json_encode($what, AS_JSON);
     exit;
 }
 // The visitor has their answer now; what the page does after this they neither wait for nor see.
 function answerFirst(array $what): void {
-    $body = json_encode($what, JSON_UNESCAPED_SLASHES);
+    $body = json_encode($what, AS_JSON);
     header('Content-Type: application/json'); header('Content-Length: ' . strlen($body)); quiet();
     echo $body;
     letGo();
@@ -121,6 +126,7 @@ function db(): \PDO {
     $db->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     $db->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
     $db->exec('PRAGMA busy_timeout=5000');
+    $db->exec('PRAGMA secure_delete=ON');      // (what is deleted is gone from the file as well)
     $db->exec('CREATE TABLE IF NOT EXISTS orders(
         id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, session TEXT UNIQUE, payment TEXT, tag TEXT UNIQUE,
         email TEXT, country TEXT, note TEXT, made INTEGER NOT NULL, agreed INTEGER, mailed INTEGER,
@@ -133,9 +139,14 @@ function db(): \PDO {
     $db->exec('CREATE TABLE IF NOT EXISTS moves(order_id INTEGER, at INTEGER)');
     $db->exec('CREATE TABLE IF NOT EXISTS hits(what TEXT, who TEXT, at INTEGER)');
     $db->exec('CREATE INDEX IF NOT EXISTS hits_who ON hits(what, who, at)');
-    // (A list from before keys were registered to an account. Two visitors at once may both find it so.)
-    $has = fn() => in_array('account', array_column($db->query('PRAGMA table_info(orders)')->fetchAll(), 'name'), true);
-    if (!$has()) try { $db->exec('ALTER TABLE orders ADD COLUMN account TEXT'); } catch (\PDOException $e) { if (!$has()) throw $e; }
+    // What was done with a key and by whom, and who is let in to keys.html (tags only: a link's or a visit's own words
+    // are never kept).
+    $db->exec('CREATE TABLE IF NOT EXISTS acts(at INTEGER, order_id INTEGER, what TEXT, who TEXT, name TEXT)');
+    $db->exec('CREATE TABLE IF NOT EXISTS doors(tag TEXT PRIMARY KEY, kind TEXT, who TEXT, name TEXT, until INTEGER)');
+    // (A list from before keys were registered to an account, or claimed on Discord. Two visitors at once may both find it so.)
+    $has = fn() => array_column($db->query('PRAGMA table_info(orders)')->fetchAll(), 'name');
+    foreach (array_diff_key(['account' => 'TEXT', 'discord' => 'TEXT', 'discord_name' => 'TEXT', 'discord_at' => 'INTEGER'], array_flip($has())) as $name => $type)
+        try { $db->exec("ALTER TABLE orders ADD COLUMN $name $type"); } catch (\PDOException $e) { if (!in_array($name, $has(), true)) throw $e; }
     return $db;
 }
 function run(string $sql, array $with = []): \PDOStatement { $s = db()->prepare($sql); $s->execute($with); return $s; }
@@ -188,6 +199,25 @@ function allBack(string $payment): bool {
     run('UPDATE orders SET refunded=COALESCE(refunded,?) WHERE id=?', [time(), $o['id']]);
     return true;
 }
+// What can be done with a key: `reset` lets it be registered on a new PC by the same Microsoft account, `clear` by any;
+// `stop` ends it and `allow` takes that back (an open dispute is set aside too; a refunded order stays ended); `unlink`
+// takes it from the Discord account that claimed it.
+const CHANGES = ['reset', 'clear', 'stop', 'allow', 'unlink'];
+function change(array $o, string $do): array {
+    $id = $o['id'];
+    if ($do === 'reset') run('UPDATE orders SET pc=NULL, pc_since=NULL WHERE id=?', [$id]);
+    if ($do === 'clear') run('UPDATE orders SET pc=NULL, pc_since=NULL, account=NULL WHERE id=?', [$id]);
+    if ($do === 'stop') run('UPDATE orders SET blocked=? WHERE id=?', [time(), $id]);
+    if ($do === 'allow') {
+        run('UPDATE orders SET blocked=NULL, disputed=NULL WHERE id=?', [$id]);
+        if ($o['payment']) { run('UPDATE ended SET disputed=NULL WHERE payment=?', [$o['payment']]); run('UPDATE disputes SET won=1 WHERE payment=?', [$o['payment']]); }
+    }
+    if ($do === 'unlink') {      // (their name goes from what was written down about the key too)
+        run('UPDATE acts SET who=\'\', name=\'\' WHERE order_id=? AND who=?', [$id, (string)$o['discord']]);
+        run('UPDATE orders SET discord=NULL, discord_name=NULL, discord_at=NULL WHERE id=?', [$id]);
+    }
+    return row('SELECT * FROM orders WHERE id=?', [$id]);
+}
 function make(string $kind, array $with): array {
     $db = db();
     $db->beginTransaction();
@@ -212,8 +242,11 @@ function make(string $kind, array $with): array {
 const RIME_AT_MICROSOFT = 'c0a9697b-ac5a-4e20-9353-e42c8a5e9afc';      // (Rime's number there: builtInClientId in src/account.hpp. Not a secret.)
 const MICROSOFT = 'https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0';     // (how it signs for personal accounts)
 
-// Whom a note is about; empty if it is not a good one.
-function accountIn(string $note): string {
+// The number of Rime's own application on Discord. Not a secret; it has none here (see account.php).
+const DISCORD_APP = '1558739609129717780';
+
+// Whom a note is about; empty if it is not a good one. `nonce`: what must be in it, when it was asked for by a page here.
+function accountIn(string $note, ?string $nonce = null): string {
     $parts = explode('.', $note); if (count($parts) !== 3) return '';
     $plain = fn(string $t): string => (string)base64_decode(strtr($t, '-_', '+/'));
     $head = json_decode($plain($parts[0]), true); $says = json_decode($plain($parts[1]), true);
@@ -223,6 +256,7 @@ function accountIn(string $note): string {
     $now = time(); $late = 300;      // (clocks differ a little)
     if (($says['iss'] ?? '') !== MICROSOFT || ($says['aud'] ?? '') !== RIME_AT_MICROSOFT) return '';
     if (!is_int($says['exp'] ?? null) || $says['exp'] < $now - $late || !is_int($says['iat'] ?? null) || $says['iat'] > $now + $late || $says['iat'] < $now - DAY) return '';
+    if ($nonce !== null && !hash_equals($nonce, is_string($says['nonce'] ?? null) ? $says['nonce'] : '')) return '';
     $sub = $says['sub'] ?? null;
     return is_string($sub) && strlen($sub) <= 255 ? $sub : '';
 }

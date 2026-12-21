@@ -9,9 +9,11 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `changelog.html` | Every release, newest first |
 | `thanks.html` | Where a buyer lands after paying: their Rime key and the download |
 | `mine.html` | Get Rime again: the download with a key, or the key by email |
+| `account.html` | A buyer's own Rime: they sign in with Microsoft and see Rime+, their key and download, and link Discord |
+| `keys.html` | The private list of keys, for the person who runs Rime. The only way in is `/keys` in Discord |
 | `terms.html`, `refunds.html`, `privacy.html` | What a buyer agrees to, when they get their money back, and what is kept about them |
 | `404.html` | Shown for addresses that don't exist |
-| `css/site.css`, `css/menu.css`, `css/launcher.css` | All the looks; the second is only for `menu.html`, the third only for the launcher on the home page |
+| `css/site.css`, `css/menu.css`, `css/launcher.css`, `css/account.css` | All the looks; the second is only for `menu.html`, the third only for the launcher on the home page, the fourth for `account.html` and `keys.html` |
 | `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, who makes Rime) |
 | `js/modules.js` | Every module: name, group, sentence, and its settings with their names and starting values |
 | `js/site.js` | Fills in the config and the newest release from GitHub, and moves the side panel's light |
@@ -19,6 +21,7 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `js/launcher.js` | The launcher you can try on the home page. Nothing in it starts anything; its player counts, worlds and replays are examples |
 | `js/menu.js` | What each module does on `menu.html` |
 | `js/get.js` | What `thanks.html` and `mine.html` do |
+| `js/account.js`, `js/keys.js` | What `account.html` and `keys.html` do |
 | `api/` | The pages behind early access, in PHP: payments, keys, and Rime's files for those with a key (see below) |
 | `img/` | The logo, the link-preview picture and the screenshots |
 | `robots.txt`, `sitemap.xml` | For search engines |
@@ -96,11 +99,26 @@ folder beside the website's, `rime-private`, which is not in this repository and
 | `api/open.php` | Rime asks it each time it opens, and gets a signed pass for a day |
 | `api/file.php` | Hands Rime's update files to those with a key |
 | `api/find.php` | Emails a lost key to the address it was bought with |
-| `api/lib.php` | What they share |
-| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `send`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow` |
+| `api/account.php` | Behind `account.html` |
+| `api/bot.php` | Rime's Discord bot asks it: claiming Rime+, and what `/keys` does |
+| `api/keys.php` | Behind `keys.html` |
+| `api/owner.php` | What the last two share: what can be seen and done with a key |
+| `api/lib.php` | What they all share |
+| `api/tool.php` | For the host's Terminal: `start`, `check`, `mail`, `send`, `gift`, `list`, `show`, `reset`, `clear`, `stop`, `allow`, `unlink`, `bot` |
 
 Email goes out through the mailbox `keys@rimeclient.com`, whose password is `mail_password` in `rime-private/config.php`.
 The web server's own mail is not used: the domain's SPF record tells the world to refuse it.
+
+### Discord
+
+The bot is in a folder of its own, not in this repository. It makes itself a secret the first time it starts, and shows
+that secret's SHA-256. `php public_html/api/tool.php bot <that number>` lets it in; `bot off` shuts it out, together with
+everyone on `keys.html`. The secret itself never leaves the bot.
+
+`account.html` signs people in with the same Microsoft application as the launcher (`RIME_AT_MICROSOFT` in `api/lib.php`),
+which needs `https://rimeclient.com/account.html` among its redirect addresses, as a single-page application. Linking
+Discord uses Rime's own application there (`DISCORD_APP`), with the same address among its redirects and "Public Client"
+on. Neither needs a secret here.
 
 To try a purchase in Stripe's sandbox, set `'live' => false` in `config.php`: the `sandbox_stripe_key`,
 `sandbox_webhook_secret` and `sandbox_payment_link` lines are then used in place of the live three. A key bought in the
