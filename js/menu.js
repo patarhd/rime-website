@@ -40,6 +40,7 @@
   const S = {};
   ALL.forEach((m) => { S[m.id] = Object.assign({ on: !!m.on }, first(m)); });
   S.style.accent = 0;
+  S.shader.java = S.shader.own = false; // java: a Java pack is chosen; own: Rime's own look is on the picture
   S.block_outline.colour = 'ffffff';
   // One size and one opacity for the whole HUD, as in the client: several sheets show the same setting.
   const SAME = { 'keystrokes.scale': 'size', 'keystrokes.opacity': 'hud', 'cps.opacity': 'hud', 'memory.opacity': 'hud' };
@@ -137,8 +138,9 @@
 
     // the picture: day or night, with the shader over it as strongly as asked
     const sh = S.shader;
-    const strong = sh.on ? sh.strength : 0;
-    const lit = scene.night && on('dynamic_lights') && !sh.on;
+    if (!sh.on) sh.own = false; else if (!sh.java) sh.own = true; // with no Java pack to show, what was there stays, as in the game
+    const strong = sh.own ? sh.strength : 0;
+    const lit = scene.night && on('dynamic_lights') && !sh.own;
     stage.classList.toggle('night', scene.night && !scene.hill);
     stage.classList.toggle('onhill', scene.hill);
     $('#p-day').style.opacity = 1;
@@ -281,7 +283,7 @@
       const cx = Math.floor(me.x / 16);
       const cz = Math.floor(me.z / 16);
       const lines = (n, rowsOf) => { n.innerHTML = rowsOf.map(([a, b]) => '<p>' + (a ? '<i>' + a + '</i>' : '') + esc(b || '') + '</p>').join(''); };
-      lines(debugL, [['Minecraft ', '1.26.71'], ['Rime ', '0.2.57'], ['FPS: ', Math.round(fps) + ' (' + (1000 / Math.max(1, fps)).toFixed(1) + ' ms)'], ['Dimension: ', 'Overworld'], ['', ''],
+      lines(debugL, [['Minecraft ', '1.26.71'], ['Rime ', window.RIME_VERSION], ['FPS: ', Math.round(fps) + ' (' + (1000 / Math.max(1, fps)).toFixed(1) + ' ms)'], ['Dimension: ', 'Overworld'], ['', ''],
         ['XYZ: ', me.x.toFixed(2) + ' / ' + me.y.toFixed(2) + ' / ' + me.z.toFixed(2)], ['Chunk: ', cx + ' 4 ' + cz], ['Facing: ', 'west'], ['Biome: ', 'Plains'], ['', ''],
         ['Time: ', 'Day 12, ' + (scene.night ? '00:00' : '12:00')], ['Weather: ', 'Clear']]);
       lines(debugR, (S.debug_screen.system ? [['CPU: ', (navigator.hardwareConcurrency || '?') + ' threads'], ['Display: ', screen.width + 'x' + screen.height], ['', '']] : [])
@@ -447,6 +449,7 @@
     ghost() { scene.ghost = !scene.ghost; scene.hill = true; paint(); },
     pixels() { S.crosshair.style = 3; S.crosshair.on = true; paint(); sheet(openId, true); },
     shader0() { Object.assign(S.shader, first(by.shader), { tab: S.shader.tab }); paint(); sheet(openId, true); },
+    pack0() { tell(PACKS); },
     gamehud0() { W.game_hud.style.setProperty('--x', .5); W.game_hud.style.setProperty('--y', 1); tell("The game's HUD is back where Minecraft puts it."); },
     style0() { S.style.accent = 0; S.style.rainbow = false; paint(); sheet(openId, true); },
   };
@@ -461,12 +464,13 @@
   const noKeys = (s) => s.replace('Walk with W, A, S and D', 'Hold Walk').replace('Press W, A, S and D, or tap', 'Tap').replace('Hold W to walk', 'Hold Walk')
     .replace('Hold W:', 'Hold Walk:').replace('Hold C to', 'Hold the button to').replace('Click', 'Tap').replace('Tap Shift once. Tap it', 'Press it once. Press it');
   const tell = (s) => { $('#tip').textContent = s; };
+  const PACKS = 'Java packs run in the game, not on this page.';
   const tip = (id) => {
     const m = by[id];
     tipFor = id;
     const b = document.createElement('b');
     b.textContent = m.name + (id === 'style' ? '' : on(id) ? '' : ' is off') + '. ';
-    const line = id !== 'style' && !on(id) ? m.say : m.tip;
+    const line = id !== 'style' && !on(id) ? m.say : m.ways && S[id].java ? PACKS : m.tip;
     $('#tip').replaceChildren(b, touch ? noKeys(line) : line);
     const what = on(id) ? m.do : null;
     act.hidden = !(what && what[0]);
@@ -489,6 +493,17 @@
   $('#time').addEventListener('click', DO.time);
   $('#say').addEventListener('submit', (e) => { e.preventDefault(); const box = $('#line'); if (box.value.trim()) say('<You> ' + box.value.trim()); box.value = ''; });
 
+  // The shader's switch at the top of its sheet: off, its own, or a Java pack.
+  const JAVA = 'A shader pack made for Minecraft Java.';
+  const wayOf = (id) => (on(id) ? (S[id].java ? 2 : 1) : 0);
+  const setWay = (id) => {
+    const box = $('.src', $('#sheet'));
+    if (!box || openId !== id) return;
+    const at = wayOf(id);
+    box.style.setProperty('--at', at);
+    box.classList.toggle('lit', at > 0);
+    $$('button', box).forEach((b, i) => { b.classList.toggle('on', i === at); b.setAttribute('aria-pressed', i === at); });
+  };
   const flip = (id, to = !on(id)) => {
     S[id].on = to;
     if (to) {
@@ -510,6 +525,7 @@
     }
     paint();
     tip(id);
+    setWay(id);
     const power = $('.power');
     if (power && openId === id) { power.setAttribute('aria-checked', to); $('span', power).textContent = by[id].name + (to ? ' is on' : ' is off'); }
   };
@@ -568,6 +584,19 @@
     if (kind === 'px') return S.crosshair.style === 3 ? '<div class="px" aria-hidden="true">' + Array.from({ length: 225 }, (x, i) => '<i class="' + (pixels.has(i) ? 'on' : '') + '"></i>').join('') + '</div><p class="no">Draw on it. Draw over a square again to take it away.</p>' : '';
     return '<p class="' + kind + '">' + esc(k) + '</p>';
   };
+  // The light under the open tab is as wide as its name.
+  const fit = (still) => {
+    const t = $('.tabs', panel);
+    if (!t) return;
+    const b = $('.on', t);
+    t.classList.toggle('still', !!still);
+    t.style.setProperty('--x', b.offsetLeft - 3 + 'px');
+    t.style.setProperty('--w', b.offsetWidth + 'px');
+    if (still) { t.getBoundingClientRect(); t.classList.remove('still'); }
+  };
+  addEventListener('resize', () => fit(true));
+  if (document.fonts) document.fonts.ready.then(() => fit(true));
+  const rows = (id) => (by[id].ways && S[id].java ? by[id].java : by[id].set).map((c) => row(id, c)).join('');
   const sheet = (id, keep) => {
     const was = openId;
     const top = keep ? $('.body', panel).scrollTop : 0;
@@ -581,9 +610,11 @@
     if (!keep) cameFrom = document.activeElement;
     const m = by[id];
     const style = id === 'style';
-    panel.innerHTML = '<div class="name">' + (style ? '<span class="tile">' + $('.menu .tile').innerHTML + '</span>' : '<img src="img/i-' + id + '.webp" width="74" height="74" alt="">') + '<h2>' + esc(m.name) + '</h2><p>' + (style ? 'Colours and size' : m.group + ' module') + '</p><button type="button" class="round" data-close aria-label="Close the settings">' + CROSS + '</button></div><div class="body"><p>' + esc(m.say) + '</p>'
-      + (style ? '' : '<button type="button" class="power" role="switch" aria-checked="' + on(id) + '"><span>' + esc(m.name) + (on(id) ? ' is on' : ' is off') + '</span><i class="pill"><i></i></i></button>')
-      + (m.keys || []).map(([l, k]) => row(id, ['key', l, k])).join('') + m.set.map((c) => row(id, c)).join('') + '</div><div class="end"><span>Saved</span>' + (m.group === 'HUD' ? '<button type="button" class="edit" data-go="edit">Edit HUD</button>' : '') + '</div>';
+    panel.innerHTML = '<div class="name">' + (style ? '<span class="tile">' + $('.menu .tile').innerHTML + '</span>' : '<img src="img/i-' + id + '.webp" width="74" height="74" alt="">') + '<h2>' + esc(m.name) + '</h2><p>' + (style ? 'Colours and size' : m.group + ' module') + '</p><button type="button" class="round" data-close aria-label="Close the settings">' + CROSS + '</button></div><div class="body"><p>' + esc(m.ways && S[id].java ? JAVA : m.say) + '</p>'
+      + (style ? '' : m.ways ? '<div class="src" role="group" aria-label="' + esc(m.name) + '">' + m.ways.map((n, i) => '<button type="button" data-way="' + i + '">' + esc(n) + '</button>').join('') + '</div>' : '<button type="button" class="power" role="switch" aria-checked="' + on(id) + '"><span>' + esc(m.name) + (on(id) ? ' is on' : ' is off') + '</span><i class="pill"><i></i></i></button>')
+      + (m.keys || []).map(([l, k]) => row(id, ['key', l, k])).join('') + (m.ways ? '<div class="pane" data-rest>' + rows(id) + '</div>' : rows(id)) + '</div><div class="end"><span>Saved</span>' + (m.group === 'HUD' ? '<button type="button" class="edit" data-go="edit">Edit HUD</button>' : '') + '</div>';
+    setWay(id);
+    fit(true);
     const body = $('.body', panel);
     Array.from(body.children).forEach((n, i) => { if (keep) n.style.animation = 'none'; else n.style.setProperty('--i', i); });
     body.scrollTop = top;
@@ -605,6 +636,20 @@
     const d = b.dataset;
     if ('close' in d) sheet(null);
     else if (b.classList.contains('power')) flip(openId);
+    else if (d.way) {
+      const java = S[openId].java;
+      if (+d.way) S[openId].java = d.way === '2';
+      flip(openId, d.way !== '0');
+      if (S[openId].java !== java) {
+        $('.body > p', panel).textContent = S[openId].java ? JAVA : by[openId].say;
+        const rest = $('[data-rest]', panel);
+        rest.innerHTML = rows(openId);
+        rest.style.animation = 'none';
+        rest.getBoundingClientRect();
+        rest.style.cssText = '--i:0';
+        fit(true);
+      }
+    }
     else if (d.sw) { const v = !get(openId, d.sw); put(openId, d.sw, v); b.setAttribute('aria-checked', v); if (openId === 'block_outline') $$('[data-col]', panel).forEach((n) => n.setAttribute('aria-pressed', !v && n.dataset.col === S.block_outline.colour)); paint(); }
     else if (d.ch) {
       put(openId, d.ch, +d.i);
@@ -614,7 +659,7 @@
       paint();
       if (openId === 'kill_effects' && d.ch === 'effect') DO.kill();
       if (openId === 'hit_effects') DO.hit();
-    } else if (b.parentNode.dataset.tabs) { S[openId][b.parentNode.dataset.tabs] = +d.i; b.parentNode.style.setProperty('--at', d.i); $$('button', b.parentNode).forEach((n) => { n.classList.toggle('on', n === b); n.setAttribute('aria-pressed', n === b); }); const c = by[openId].set.find((x) => x[0] === 'tabs'); $('.pane', panel).innerHTML = c[3][+d.i].map((x) => row(openId, x)).join(''); }
+    } else if (b.parentNode.dataset.tabs) { S[openId][b.parentNode.dataset.tabs] = +d.i; b.parentNode.style.setProperty('--at', d.i); $$('button', b.parentNode).forEach((n) => { n.classList.toggle('on', n === b); n.setAttribute('aria-pressed', n === b); }); fit(); const c = by[openId].set.find((x) => x[0] === 'tabs'); b.parentNode.nextElementSibling.innerHTML = c[3][+d.i].map((x) => row(openId, x)).join(''); }
     else if (d.col) { S.block_outline.colour = d.col; S.block_outline.rgb = false; sheet(openId, true); paint(); }
     else if (d.acc) { S.style.accent = +d.acc; S.style.rainbow = false; sheet(openId, true); paint(); }
     else if (d.go) DO[d.go]();

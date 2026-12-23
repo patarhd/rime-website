@@ -127,7 +127,7 @@
   // A release's notes are short lines that start with "- ". Anything after them
   // (the "how to install" line) is left out.
   const notesOf = (body) => {
-    const lines = clean(body).split(/\r?\n/).map((s) => s.trim());
+    const lines = clean(body).split(/\r?\n/).map((s) => s.trim()).filter((s) => !/licen[sc]e/i.test(s)); // (none are shown on the site: 0.2.40's notes speak of a window that is gone)
     const dashed = lines.filter((s) => /^[-*]\s+/.test(s)).map((s) => s.replace(/^[-*]\s+/, ''));
     if (dashed.length) return dashed;
     const first = [];

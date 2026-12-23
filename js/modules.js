@@ -13,7 +13,13 @@
      two buttons   action, label, 1 if main, action, label, 1 if main
      in / no       a line of text: the bright one, the quiet one
      tabs          key, names, a list of settings for each
+
+   The shader has two more: ways, the names of its switch at the top (off, its own, a Java pack), and java, what
+   stands under it with the last of them. pic is the name of its picture where that is not its id.
      col, px       the outline's colours, the crosshair's paint grid */
+
+/* The newest Rime, for the menu and the launcher to try. Raise it after a release. */
+window.RIME_VERSION = '0.2.63';
 
 window.RIME_MODULES = [
   { id: 'fps', name: 'FPS', group: 'HUD', on: 1, say: 'Frames per second, updated once each second.',
@@ -132,17 +138,24 @@ window.RIME_MODULES = [
     tip: 'Your own browser again: a flat line is smooth.', keys: [['Toggle key', 'Unbound']],
     set: [['in', 'The time each frame takes, as a line: a flat line is smooth, spikes are stutters.'], ['no', '1% low is the frame rate of the slowest frames in a hundred.']] },
 
-  { id: 'shader', name: 'Shader', group: 'Visual', say: "Rime's own shader, in Fancy and Simple graphics: warm light, clear water, soft clouds and a starry sky.",
+  { id: 'shader', name: 'Shader', group: 'Visual', say: "Rime's own shader, for Fancy and Simple graphics: warm light, clear water, soft clouds and a starry sky.",
     tip: 'The same spot, with and without it. Try the night too.', do: ['Day or night', 'time'], keys: [['Toggle key', 'Unbound']],
-    set: [['tabs', 'tab', ['Look', 'Fog & light', 'Sky', 'Quality'], [
-      [['sl', 'strength', 'Strength', .2, 1, 1, '%'], ['sl', 'contrast', 'Contrast', 0, 2, 1, '%'], ['sl', 'colour', 'Colour', 0, 2, 1, '%'], ['sl', 'clarity', 'Clarity', 0, 2, 1, '%'],
-        ['sl', 'night', 'Night brightness', .5, 2, 1, '%'], ['go', 'shader0', 'Reset all'], ['in', 'These five change the picture on this page. The other tabs need the game.']],
-      [['sw', [['fog', 'Fog', 0], ['rays', 'Sun rays', 1]]], ['sl', 'fogAmount', 'Fog amount', 0, 2, 1, '%'], ['sl', 'rayAmount', 'Ray strength', 0, 2, 1, '%'],
-        ['sw', [['glow', 'Glow', 1], ['soft', 'Soft shadows', 1], ['sun', 'Sun shadows', 1], ['water', 'Water', 1], ['sway', 'Plant sway', 1], ['ores', 'Ores & lamps', 1], ['wet', 'Wet ground in rain', 1], ['eye', 'Eye adjustment', 1]]]],
-      [['sw', [['clouds', 'Clouds', 1], ['sky', 'Night sky', 1]]], ['sl', 'cover', 'Cloud cover', 0, 2, 1, '%'], ['sl', 'speed', 'Cloud speed', 0, 3, 1, '%'], ['sl', 'stars', 'Star brightness', 0, 2, 1, '%'],
-        ['ch', 'aurora', 'Northern lights', ['Off', 'Cold places', 'Every night'], 1, 3]],
-      [['ch', 'quality', 'Quality', ['Low', 'Medium', 'High', 'Ultra'], 2, 4], ['in', 'High is how Rime is tuned. Low is the fastest, Ultra the sharpest.'],
-        ['no', 'For more frames still, switch off what you can do without: clouds cost the most, then sun rays, then the night sky.']]]]] },
+    pic: 'shader-2', ways: ['Off', 'Built-in', 'Java pack'],
+    set: [['tabs', 'tab', ['Main', 'Sky', 'Lighting', 'Water', 'Dimensions'], [
+      [['sl', 'strength', 'Strength', .2, 1, 1, '%'], ['ch', 'quality', 'Quality', ['Low', 'Medium', 'High', 'Ultra'], 2, 4], ['in', 'High is how Rime is meant to look.'],
+        ['no', 'More frames: switch off clouds first, then water.'], ['go', 'shader0', 'Reset all'],
+        ['in', 'On this page, the picture follows Strength, Clarity, Contrast, Colour and Night brightness. The rest needs the game.']],
+      [['sw', [['clouds', 'Clouds', 1]]], ['sl', 'cover', 'Cloud cover', 0, 2, 1, '%'], ['sl', 'speed', 'Cloud speed', 0, 3, 1, '%'],
+        ['sw', [['sky', 'Night sky', 1]]], ['sl', 'stars', 'Star brightness', 0, 2, 1, '%'], ['ch', 'aurora', 'Northern lights', ['Off', 'Cold places', 'Every night'], 1, 3],
+        ['sw', [['fog', 'Fog', 0]]], ['sl', 'fogAmount', 'Fog amount', 0, 2, 1, '%'], ['sl', 'clarity', 'Clarity', 0, 2, 1, '%'],
+        ['no', "Fog is thin by day, thick and warm when the sun is low, and blue by night. Clarity takes off the game's own haze."]],
+      [['sl', 'contrast', 'Contrast', 0, 2, 1, '%'], ['sl', 'colour', 'Colour', 0, 2, 1, '%'], ['sl', 'night', 'Night brightness', .5, 2, 1, '%'],
+        ['sw', [['sun', 'Sun shadows', 1], ['soft', 'Soft shadows', 1], ['glow', 'Glow', 1], ['ores', 'Ores & lamps', 1], ['eye', 'Eye adjustment', 1], ['rays', 'Sun rays', 1]]],
+        ['sl', 'rayAmount', 'Ray strength', 0, 2, 1, '%'], ['no', 'Sun rays show only under water.']],
+      [['sw', [['water', 'Water', 1], ['wet', 'Wet ground in rain', 1], ['sway', 'Plant sway', 1]]]],
+      [['sw', [['nether', 'The Nether', 1], ['end', 'The End', 1]]], ['no', "Rime's own look in each of them. Off leaves Minecraft's picture there as it is."]]]]],
+    java: [['in', 'No packs yet.'], ['no', 'Import the .zip file of a shader pack, or put it into the packs folder. It shows up here a moment later.'], ['go', 'pack0', 'Import', 1],
+      ['two', 'pack0', 'Open folder', 0, 'pack0', 'Refresh', 0], ['in', 'Java packs run in the game, so there is none to pick on this page.']] },
 
   { id: 'chat_position', name: 'Chat', group: 'HUD', say: "Rime's own chat in place of Minecraft's: clean, smooth, and where you put it.",
     tip: 'Write a line. It only shows here.', do: ['', 'say'], keys: [],

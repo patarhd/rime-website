@@ -65,7 +65,9 @@ Then open http://localhost:8000.
 
 The version number and the changelog read the newest release from `github.com/patarhd/rime-releases` in the
 visitor's browser. Publishing a release is enough for those. The three lines under "What's new" on the home page
-are written by hand, and so are the version, the news lines and the list of Minecraft versions at the top of `js/launcher.js`.
+are written by hand. So are the version at the top of `js/modules.js` (the try-menu and the try-launcher read it), and the news
+lines, the version before it and the list of Minecraft versions at the top of `js/launcher.js`. The list in `changelog.html` shows
+only when GitHub can't be reached; give it the new version too.
 
 ## After changing css/ or js/
 
@@ -129,7 +131,8 @@ sandbox stops working once `'live'` is `true` again.
 ## When a module is added, renamed or removed
 
 1. Change `js/modules.js`.
-2. Add its settings sheet as `img/s-<id>.webp` (524 x 934) and its round icon as `img/i-<id>.webp` (74 x 74).
+2. Add its settings sheet as `img/s-<id>.webp` (524 x 934) and its round icon as `img/i-<id>.webp` (74 x 74). A sheet that
+   has changed gets a new name, given as `pic` in `js/modules.js`.
 3. In `js/menu.js`, say what it does on the picture.
 4. Check the numbers in the text ("32 switches") and the list in words at the foot of `menu.html`.
 

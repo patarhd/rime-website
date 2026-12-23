@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -47,6 +47,55 @@
 
   <!-- Kept for when GitHub can't be reached. The page swaps in the full, current list. -->
   <div class="log" id="log">
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.63</h2><time datetime="2026-12-23">23 Dec 2026</time></div>
+      <ul class="dots">
+        <li>The launcher's Settings page is simpler</li>
+      </ul>
+    </article>
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.62</h2><time datetime="2026-12-23">23 Dec 2026</time></div>
+      <ul class="dots">
+        <li>New shader: sky, light, water and night made anew</li>
+        <li>The Nether and the End have a look of their own</li>
+        <li>Java shader packs: import one in the Shader settings</li>
+        <li>Fixed: blue shapes over the land after the Nether</li>
+        <li>The shader is for Fancy and Simple graphics only now</li>
+      </ul>
+    </article>
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.61</h2><time datetime="2026-12-21">21 Dec 2026</time></div>
+      <ul class="dots">
+        <li>Replays go back to the recorded weather and time at once.</li>
+        <li>Day and night keep pace when a replay is paused or sped up.</li>
+        <li>The Debug Screen's clock now moves minute by minute.</li>
+      </ul>
+    </article>
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.60</h2><time datetime="2026-12-21">21 Dec 2026</time></div>
+      <ul class="dots">
+        <li>Each HUD module has its own background and opacity.</li>
+        <li>Turn a background off to see just the text.</li>
+        <li>Fixed the Debug Screen saying Thunderstorm in clear weather.</li>
+      </ul>
+    </article>
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.59</h2><time datetime="2026-12-21">21 Dec 2026</time></div>
+      <ul class="dots">
+        <li>Rime now updates itself as soon as it opens.</li>
+        <li>With Minecraft open, it installs when you close the game.</li>
+        <li>Opening Rime from the tray looks for updates too.</li>
+      </ul>
+    </article>
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.58</h2><time datetime="2026-12-20">20 Dec 2026</time></div>
+      <ul class="dots">
+        <li>Rime is in early access now: it asks for your key.</li>
+        <li>Get a key at rimeclient.com.</li>
+        <li>Sign in with Microsoft once to register the key.</li>
+        <li>Updates now come from rimeclient.com.</li>
+      </ul>
+    </article>
     <article class="card rel rise">
       <div><h2>Rime 0.2.57</h2><time datetime="2026-12-19">19 Dec 2026</time></div>
       <ul class="dots">
@@ -98,8 +147,8 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=19"></script>
-<script src="js/site.js?v=19"></script>
+<script src="js/config.js?v=20"></script>
+<script src="js/site.js?v=20"></script>
 <i id="end" hidden></i>
 </body>
 </html>

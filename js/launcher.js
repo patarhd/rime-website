@@ -2,20 +2,20 @@
    sizes and words, measured in the launcher's own window of 1200 by 750. It starts nothing on the visitor's PC. The
    player counts, worlds and replays are examples.
 
-   After a release, raise RIME and OLDER below, and NEWS if the launcher's What's new has changed. */
+   After a release, raise RIME_VERSION in js/modules.js, OLDER below, and NEWS if the launcher's What's new has changed. */
 
 (() => {
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = '0.2.57', OLDER = '0.2.56';
-  const HEADLINE = 'A whole new launcher';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.62';
+  const HEADLINE = 'A new shader, and packs';
   const NEWS = [
-    ['New launcher', "A fresh look, to match Rime's menu."],
-    ['Servers on the side', 'Hover for player counts, click to join.'],
-    ['Continue', 'Opens the world you played last.'],
-    ['Library', 'All your worlds and replays in one place.'],
-    ['Versions', 'Pick another one and switch on one page.']];
+    ['New shader', 'The sky, light, water and night are made anew.'],
+    ['Nether and End', 'Each has a look of its own, and lamps light the ground there.'],
+    ['Java packs', "Import one in the Shader settings. Mobs keep the game's own light."],
+    ['Fixes', 'No blue shapes over land after the Nether, and no long wait for the shader.'],
+    ['Graphics', 'The shader is for Fancy and Simple now, not for Vibrant Visuals.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['witherbe', 'WitherBE', 64, '#1d1e26'],
     ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38'], ['mineville', 'Mineville', 2046, '#1a2a1c']];
   const VERSIONS = [['1.26.71', '1.26.7101.0'], ['1.26.70', '1.26.7003.0'], ['1.26.65', '1.26.6501.0'], ['1.26.63', '1.26.6301.0'], ['1.26.62', '1.26.6201.0'],
@@ -89,7 +89,6 @@
     <div class="lpage" data-is="settings">
       <p class="ltitle two2">Settings</p>
       <div class="lbig lflat labout"><p><b>Rime ${RIME}</b><span>Up to date</span></p><button type="button" class="lsmall" data-do="check">Check</button></div>
-      <button type="button" class="lflat lside2" data-do="licenses">Licenses</button>
       <div class="lflat lcard sets">
         ${row('Accent', 'Used here and in the in-game menu.', '<div class="laccents"><i></i>' + ACCENTS.map((c, i) => '<button type="button" data-accent="' + i + '" style="background:' + c + '" aria-label="Accent ' + (i + 1) + '" aria-pressed="' + !i + '"></button>').join('') + '</div>')}
         ${row('Discord Rich Presence', 'Shares your world or server and session time.', flip('discord', 'Discord Rich Presence', true))}
@@ -122,10 +121,6 @@
       <ul>${NEWS.map((n) => '<li>' + n[0] + '</li>').join('')}</ul>
       <div class="foot"><p>You have ${OLDER}</p><button type="button" class="lsmall" data-do="later">Later</button><button type="button" class="lsmall ice" data-do="now">Update now</button></div>
       <div class="bar" hidden><p></p><i><b></b></i></div>
-    </div>
-    <div class="lsheet" data-sheet="licenses" role="dialog" aria-label="Licenses" hidden>
-      <button type="button" class="lx" data-do="later" aria-label="Close">${CROSS}</button>
-      <h3>Licenses</h3><p class="say">Rime is built with other people's open software. In the launcher, each licence is here to read in full, so its folder holds only Rime's own files.</p>
     </div>
   </div>
 
@@ -391,7 +386,7 @@
     }
   });
 
-  /* ---- Over the page: the update, the licences, the account ---- */
+  /* ---- Over the page: the update, the account ---- */
 
   const sheet = (which) => {
     $$('.lsheet').forEach((s) => { s.hidden = s.dataset.sheet !== which; });
@@ -457,7 +452,6 @@
     update: () => sheet('update'),
     now: update,
     later: () => sheet(''),
-    licenses: () => sheet('licenses'),
     folder: () => note("On your PC, this opens Rime's folder.", 3200),
     me: () => { const c = $('.lmecard'); c.hidden = !c.hidden; $('.lme').setAttribute('aria-expanded', !c.hidden); },
     check: () => {

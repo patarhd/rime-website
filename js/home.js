@@ -32,7 +32,7 @@
     const pic = new Image(524, 934);
     pic.className = 'off';
     pic.alt = 'The settings of ' + m.name + " in Rime's menu";
-    pic.src = 'img/s-' + id + '.webp';
+    pic.src = 'img/s-' + (m.pic || id) + '.webp';
     const put = () => {
       const before = $$('#sheet img');
       sheet.append(pic);

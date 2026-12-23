@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -68,7 +68,7 @@
       <h2>What we ask</h2>
       <div><ul class="dots">
         <li>Don't sell, share or re-upload Rime or your key, or say it's yours.</li>
-        <li>Don't use it to break a server's rules.</li></ul><p>Parts of Rime are other people's open-source work. Their licences are in Rime under Settings, Licenses, and nothing here takes away what those allow.</p></div>
+        <li>Don't use it to break a server's rules.</li></ul><p>Parts of Rime are other people's work, and nothing on this page takes away what their makers allow.</p></div>
     </article>
     <article class="card rel rise">
       <h2>Minecraft and servers</h2>
@@ -96,7 +96,7 @@
     </article>
   </div>
 
-  <p class="more">Last changed 20 December 2026. Questions? <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a></p>
+  <p class="more">Last changed 23 December 2026. Questions? <a class="in" href="mailto:hello@rimeclient.com">hello@rimeclient.com</a></p>
 </main>
 <footer>
   <span><span data-madeby hidden></span> Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
@@ -105,8 +105,8 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=19"></script>
-<script src="js/site.js?v=19"></script>
+<script src="js/config.js?v=20"></script>
+<script src="js/site.js?v=20"></script>
 <i id="end" hidden></i>
 </body>
 </html>
