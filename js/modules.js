@@ -132,7 +132,7 @@ window.RIME_MODULES = [
     tip: 'Your own browser again: a flat line is smooth.', keys: [['Toggle key', 'Unbound']],
     set: [['in', 'The time each frame takes, as a line: a flat line is smooth, spikes are stutters.'], ['no', '1% low is the frame rate of the slowest frames in a hundred.']] },
 
-  { id: 'shader', name: 'Shader', group: 'Visual', say: "Rime's own shader, in every graphics mode: warm light, fog, sun rays, soft clouds and a starry sky.",
+  { id: 'shader', name: 'Shader', group: 'Visual', say: "Rime's own shader, in Fancy and Simple graphics: warm light, clear water, soft clouds and a starry sky.",
     tip: 'The same spot, with and without it. Try the night too.', do: ['Day or night', 'time'], keys: [['Toggle key', 'Unbound']],
     set: [['tabs', 'tab', ['Look', 'Fog & light', 'Sky', 'Quality'], [
       [['sl', 'strength', 'Strength', .2, 1, 1, '%'], ['sl', 'contrast', 'Contrast', 0, 2, 1, '%'], ['sl', 'colour', 'Colour', 0, 2, 1, '%'], ['sl', 'clarity', 'Clarity', 0, 2, 1, '%'],
