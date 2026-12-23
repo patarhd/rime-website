@@ -10,7 +10,7 @@
 /* ---- The picture ---- */
 
 .screen { position: absolute; inset: 0; overflow: hidden; background: #0a1116; cursor: crosshair; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-.back { position: absolute; inset: -50px; background: url("../img/try-day.webp") center / cover; filter: blur(34px) brightness(.5); transition: filter 1.1s; }
+.back { position: absolute; inset: -50px; background: url("../img/try-day-2.webp") center / cover; filter: blur(34px) brightness(.5); transition: filter 1.1s; }
 .night .back { filter: blur(34px) brightness(.12); }
 .world { position: absolute; left: 50%; top: 50%; aspect-ratio: 1152 / 633; width: max(106vw, 193svh); will-change: transform; transform-origin: 50% 48.1%; transform: translate(-50%, -48.1%); }
 .land { position: absolute; inset: 0; }

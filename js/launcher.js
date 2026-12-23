@@ -349,7 +349,7 @@
     note({ game: 'Opening Minecraft with Rime...', server: 'Opening Minecraft and joining ' + name + '...', world: 'Opening Minecraft and ' + name + '...', replay: 'Opening Minecraft and your replay...' }[kind]);
     paintGo();
     const game = $('.lgame'), pic = game.querySelector('.pic2');
-    pic.src = kind === 'replay' ? 'img/studio.webp' : 'img/try-day.webp';
+    pic.src = kind === 'replay' ? 'img/studio.webp' : 'img/try-day-2.webp';
     game.querySelector('.m img').src = 'img/try-map.webp';
     game.dataset.kind = kind;
     game.querySelector('.lafter b').textContent = { game: 'Minecraft, with Rime in it', server: 'Straight onto ' + name, world: 'Straight into ' + name, replay: 'Your replay, in Rime Studio' }[kind];
