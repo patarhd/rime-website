@@ -8,13 +8,13 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.62';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.63';
   const HEADLINE = 'A new shader, and packs';
   const NEWS = [
     ['New shader', 'The sky, light, water and night are made anew.'],
     ['Nether and End', 'Each has a look of its own, and lamps light the ground there.'],
     ['Java packs', "Import one in the Shader settings. Mobs keep the game's own light."],
-    ['Fixes', 'No blue shapes over land after the Nether, and no long wait for the shader.'],
+    ['Fixes', 'The HUD and the chat stay when another window lies on top of the game.'],
     ['Graphics', 'The shader is for Fancy and Simple now, not for Vibrant Visuals.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['witherbe', 'WitherBE', 64, '#1d1e26'],
     ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38'], ['mineville', 'Mineville', 2046, '#1a2a1c']];
