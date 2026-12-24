@@ -8,14 +8,14 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.63';
-  const HEADLINE = 'A new shader, and packs';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.64';
+  const HEADLINE = 'Java packs work better';
   const NEWS = [
-    ['New shader', 'The sky, light, water and night are made anew.'],
-    ['Nether and End', 'Each has a look of its own, and lamps light the ground there.'],
-    ['Java packs', "Import one in the Shader settings. Mobs keep the game's own light."],
-    ['Fixes', 'The HUD and the chat stay when another window lies on top of the game.'],
-    ['Graphics', 'The shader is for Fancy and Simple now, not for Vibrant Visuals.']];
+    ['Java shader packs', 'The picture no longer runs ahead when you turn or walk.'],
+    ['Weather', 'Shader packs stay on in rain and snow over water.'],
+    ['Switching', 'A shader pack picked while you play has the right light and fog.'],
+    ['Skies', 'Each shader pack draws its own sky, with one sun and one moon.'],
+    ['Leaves and mobs', 'No specks in the leaves and no bright lines around mobs.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['witherbe', 'WitherBE', 64, '#1d1e26'],
     ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38'], ['mineville', 'Mineville', 2046, '#1a2a1c']];
   const VERSIONS = [['1.26.71', '1.26.7101.0'], ['1.26.70', '1.26.7003.0'], ['1.26.65', '1.26.6501.0'], ['1.26.63', '1.26.6301.0'], ['1.26.62', '1.26.6201.0'],
