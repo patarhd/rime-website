@@ -8,16 +8,16 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.64';
-  const HEADLINE = 'Java packs work better';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.65';
+  const HEADLINE = 'New menus for Minecraft';
   const NEWS = [
-    ['Java shader packs', 'The picture no longer runs ahead when you turn or walk.'],
-    ['Weather', 'Shader packs stay on in rain and snow over water.'],
-    ['Switching', 'A shader pack picked while you play has the right light and fog.'],
-    ['Skies', 'Each shader pack draws its own sky, with one sun and one moon.'],
-    ['Leaves and mobs', 'No specks in the leaves and no bright lines around mobs.']];
-  const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['witherbe', 'WitherBE', 64, '#1d1e26'],
-    ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38'], ['mineville', 'Mineville', 2046, '#1a2a1c']];
+    ['New menus', 'Home, Worlds, Servers, Settings and Pause. Turn off Game Menus to go back.'],
+    ['Java shader packs', 'More packs run, with any settings, and mobs in water look right.'],
+    ['Texture packs', "Drag them into order on Rime's own page, now with their pictures."],
+    ['Discord', "Your status shows your world or server, with Minecraft's picture."],
+    ['Toggle Sprint', 'Sprinting starts with your first step, without the short delay.']];
+  const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['mineville', 'Mineville', 2046, '#1a2a1c'],
+    ['witherbe', 'WitherBE', 64, '#1d1e26'], ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38']];
   const VERSIONS = [['1.26.71', '1.26.7101.0'], ['1.26.70', '1.26.7003.0'], ['1.26.65', '1.26.6501.0'], ['1.26.63', '1.26.6301.0'], ['1.26.62', '1.26.6201.0'],
     ['1.26.60', '1.26.6005.0'], ['1.26.52', '1.26.5203.0'], ['1.26.51', '1.26.5101.0'], ['1.26.50', '1.26.5004.0'], ['1.26.45', '1.26.4501.0'],
     ['1.26.44', '1.26.4403.0'], ['1.26.42', '1.26.4201.0'], ['1.26.40', '1.26.4005.0'], ['1.26.33', '1.26.3301.0']];

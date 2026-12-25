@@ -22,7 +22,7 @@
 
   const ACCENTS = ['#91ddff', '#69cbf7', '#8fe3b4', '#ffd27a', '#ffab91', '#f5a3c7', '#b9a5ff', '#eef4f8'];
   const STYLE = { id: 'style', name: 'Style', say: 'Make Rime yours. Saved with your active preset.', tip: 'The menu and the HUD change together.',
-    set: [['acc'], ['sw', [['rainbow', 'Rainbow accent', 0]]], ['sl', 'menu', 'Menu opacity', .65, 1, .97, '%'], ['sl', 'hud', 'HUD opacity', .2, 1, .85, '%'],
+    set: [['acc'], ['sw', [['rainbow', 'Rainbow accent', 0]]], ['sl', 'menu', 'Menu opacity', .65, 1, .97, '%'],
       ['sl', 'size', 'HUD size', .6, 1.6, 1, '%'], ['sl', 'corners', 'HUD corners', 0, 18, 9, 0], ['go', 'style0', 'Reset colors', 1]] };
   const ALL = MODS.concat(STYLE);
   const by = Object.fromEntries(ALL.map((m) => [m.id, m]));
@@ -32,6 +32,7 @@
       if (c[0] === 'sl') s[c[1]] = c[5];
       if (c[0] === 'sw') c[1].forEach(([k, , v]) => { s[k] = !!v; });
       if (c[0] === 'ch') s[c[1]] = c[4];
+      if (c[0] === 'look') { s.back = !!c[2]; s.solid = .85; }
       if (c[0] === 'tabs') { s[c[1]] = 0; c[3].forEach(walk); }
     });
     walk(m.set || []);
@@ -43,7 +44,7 @@
   S.shader.java = S.shader.own = false; // java: a Java pack is chosen; own: Rime's own look is on the picture
   S.block_outline.colour = 'ffffff';
   // One size and one opacity for the whole HUD, as in the client: several sheets show the same setting.
-  const SAME = { 'keystrokes.scale': 'size', 'keystrokes.opacity': 'hud', 'cps.opacity': 'hud', 'memory.opacity': 'hud' };
+  const SAME = { 'keystrokes.scale': 'size' };
   const get = (id, k) => (SAME[id + '.' + k] ? S.style[SAME[id + '.' + k]] : S[id][k]);
   const put = (id, k, v) => { if (SAME[id + '.' + k]) S.style[SAME[id + '.' + k]] = v; else S[id][k] = v; };
   const on = (id) => S[id].on;
@@ -131,7 +132,6 @@
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(ac.slice(i, i + 2), 16));
     stage.style.setProperty('--icon', Math.round(Math.atan2(1.732 * (g - b), 2 * r - g - b) * 180 / Math.PI + 360) % 360 - 198);
     stage.style.setProperty('--tint', st.rainbow ? 1 : Math.min(1, (Math.max(r, g, b) - Math.min(r, g, b)) / 95).toFixed(2));
-    stage.style.setProperty('--op', st.hud);
     stage.style.setProperty('--hs', st.size);
     stage.style.setProperty('--hr', st.corners / 10 + 'em');
     stage.style.setProperty('--mo', st.menu);
@@ -211,7 +211,7 @@
 
     const chat = $('.chat', W.chat_position);
     chat.style.setProperty('--t', [.75, 1, 1.25, 1.5][S.chat_position.size]);
-    chat.classList.toggle('shade', S.chat_position.shade);
+    chat.classList.toggle('shade', S.chat_position.back);
 
     const dbg = S.debug_screen;
     const up = dbg.on && scene.debug && !scene.editing;
@@ -221,6 +221,12 @@
     slow();
     covered();
     drawAim();
+
+    // each piece's own background
+    MODS.forEach((m) => {
+      if (!m.set.some((c) => c[0] === 'look')) return;
+      ({ tab_list: [list9], death_recap: [recap], debug_screen: [debugL, debugR] }[m.id] || [W[m.id]]).forEach((n) => n.style.setProperty('--op', S[m.id].back ? S[m.id].solid : 0));
+    });
 
     // the menu itself
     $$('.m', grid).forEach((m) => {
@@ -573,6 +579,7 @@
     const [kind, k] = c;
     if (kind === 'sl') { const v = get(id, k); return '<label class="sl"><span>' + esc(c[2]) + '</span><output>' + show(v, c[6]) + '</output><input type="range" data-sl="' + k + '" data-how="' + c[6] + '" min="' + c[3] + '" max="' + c[4] + '" step="' + (c[6] === '%' ? .01 : c[6] === 1 ? .1 : 1) + '" value="' + v + '" style="--f:' + (v - c[3]) / (c[4] - c[3]) * 100 + '%"></label>'; }
     if (kind === 'sw') return '<div class="box">' + k.map(([a, l]) => pills(a, l, get(id, a))).join('') + '</div>';
+    if (kind === 'look') return '<div class="look' + (S[id].back ? '' : ' off') + '"><div class="box">' + pills('back', k, S[id].back) + '</div><div' + (S[id].back ? '' : ' inert') + '>' + row(id, ['sl', 'solid', 'Background opacity', c[3], 1, .85, '%']) + '</div></div>';
     if (kind === 'ch') return '<div class="ch" style="--n:' + c[5] + '" role="group" aria-label="' + esc(c[2] || 'Style') + '">' + (c[2] ? '<p>' + esc(c[2]) + '</p>' : '') + '<div>' + c[3].map((n, i) => '<button type="button" data-ch="' + k + '" data-i="' + i + '" aria-pressed="' + (get(id, k) === i) + '">' + esc(n) + '</button>').join('') + '</div></div>';
     if (kind === 'go') return '<button type="button" class="act' + (c[3] ? ' main' : '') + '" data-go="' + k + '">' + esc(c[2]) + '</button>';
     if (kind === 'two') return '<div class="pair"><button type="button" class="act' + (c[3] ? ' main' : '') + '" data-go="' + k + '">' + esc(c[2]) + '</button><button type="button" class="act' + (c[6] ? ' main' : '') + '" data-go="' + c[4] + '">' + esc(c[5]) + '</button></div>';
@@ -650,7 +657,7 @@
         fit(true);
       }
     }
-    else if (d.sw) { const v = !get(openId, d.sw); put(openId, d.sw, v); b.setAttribute('aria-checked', v); if (openId === 'block_outline') $$('[data-col]', panel).forEach((n) => n.setAttribute('aria-pressed', !v && n.dataset.col === S.block_outline.colour)); paint(); }
+    else if (d.sw) { const v = !get(openId, d.sw); put(openId, d.sw, v); b.setAttribute('aria-checked', v); const look = d.sw === 'back' && b.closest('.look'); if (look) { look.classList.toggle('off', !v); look.lastElementChild.inert = !v; } if (openId === 'block_outline') $$('[data-col]', panel).forEach((n) => n.setAttribute('aria-pressed', !v && n.dataset.col === S.block_outline.colour)); paint(); }
     else if (d.ch) {
       put(openId, d.ch, +d.i);
       $$('[data-ch="' + d.ch + '"]', panel).forEach((n) => n.setAttribute('aria-pressed', n === b));

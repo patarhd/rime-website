@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try the menu · Rime Client</title>
-<meta name="description" content="Open Rime's menu right here: flip all 32 switches, move their settings and see what each one does.">
+<meta name="description" content="Open Rime's menu right here: flip all 33 switches, move their settings and see what each one does.">
 <meta name="theme-color" content="#070b0e">
 <link rel="canonical" href="https://rimeclient.com/menu.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Try the menu · Rime Client">
-<meta property="og:description" content="Open Rime's menu right here: flip all 32 switches, move their settings and see what each one does.">
+<meta property="og:description" content="Open Rime's menu right here: flip all 33 switches, move their settings and see what each one does.">
 <meta property="og:url" content="https://rimeclient.com/menu.html">
 <meta property="og:image" content="https://rimeclient.com/img/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=23">
-<link rel="stylesheet" href="css/menu.css?v=23">
+<link rel="stylesheet" href="css/site.css?v=24">
+<link rel="stylesheet" href="css/menu.css?v=24">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -92,7 +92,7 @@
 </div>
 
 <section class="words" id="words">
-  <h2 class="rise">All 32, <em>in words</em></h2>
+  <h2 class="rise">All 33, <em>in words</em></h2>
   <div class="cols">
     <div class="card rise"><h3>HUD, 18</h3>
         <p><b>FPS</b>Frames per second, updated once each second.</p>
@@ -115,7 +115,7 @@
         <p><b>Game HUD</b>Move the game's own hearts, hunger, hotbar and more to where you want them.</p>
     </div>
     <div>
-      <div class="card rise" style="--d:1"><h3>Visual, 9</h3>
+      <div class="card rise" style="--d:1"><h3>Visual, 10</h3>
         <p><b>Crosshair</b>Shapes and a custom 15 by 15 pixel design.</p>
         <p><b>Zoom</b>Adjust the game camera field of view.</p>
         <p><b>Frame Generation</b>Shows a generated frame between every two real ones.</p>
@@ -125,6 +125,7 @@
         <p><b>Shader</b>Rime's own shader, for Fancy and Simple graphics: warm light, clear water, soft clouds and a starry sky.</p>
         <p><b>Block Outline</b>An outline around the block you can reach, in the colour you pick or cycling through them all.</p>
         <p><b>Dynamic Lights</b>A torch or lantern in your hand lights what is around you. No shader needed.</p>
+        <p><b>Game Menus</b>Rime's own home, worlds, servers, settings and pause menus in place of Minecraft's.</p>
       </div>
       <div class="card rise" style="--d:2"><h3>Utility, 5</h3>
         <p><b>Toggle Sprint</b>Sprint automatically while moving forward. Respects game movement rules.</p>
@@ -149,10 +150,10 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=23"></script>
-<script src="js/site.js?v=23"></script>
-<script src="js/modules.js?v=23"></script>
-<script src="js/menu.js?v=23"></script>
+<script src="js/config.js?v=24"></script>
+<script src="js/site.js?v=24"></script>
+<script src="js/modules.js?v=24"></script>
+<script src="js/menu.js?v=24"></script>
 <i id="end" hidden></i>
 </body>
 </html>

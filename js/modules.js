@@ -8,6 +8,7 @@
    One setting:
      sl  slider    key, label, from, to, starts at, how it reads ('%', whole, or one decimal)
      sw  switches  [key, label, starts on] ...
+     look          a HUD module's own background: its switch's name, starts on, and the least its opacity goes down to
      ch  choice    key, label, names, starts at, how many to a row
      go  button    action, label, 1 if it is the main one
      two buttons   action, label, 1 if main, action, label, 1 if main
@@ -19,16 +20,16 @@
      col, px       the outline's colours, the crosshair's paint grid */
 
 /* The newest Rime, for the menu and the launcher to try. Raise it after a release. */
-window.RIME_VERSION = '0.2.65';
+window.RIME_VERSION = '0.2.66';
 
 window.RIME_MODULES = [
   { id: 'fps', name: 'FPS', group: 'HUD', on: 1, say: 'Frames per second, updated once each second.',
     tip: 'This is how fast your own browser is drawing right now.', keys: [['Toggle key', 'Unbound']],
-    set: [['sl', 'text', 'Text size', 1, 1.6, 1, '%'], ['sw', [['label', 'Show "FPS" after the number', 1]]], ['no', 'Use Edit HUD to move it.']] },
+    set: [['look', 'Background', 1, .2], ['sl', 'text', 'Text size', 1, 1.6, 1, '%'], ['sw', [['label', 'Show "FPS" after the number', 1]]], ['no', 'Use Edit HUD to move it.']] },
 
   { id: 'keystrokes', name: 'Keystrokes', group: 'HUD', on: 1, say: 'Your movement keys and mouse buttons, lit as you press them.',
     tip: 'Press W, A, S and D, or tap the keys themselves.', keys: [['Toggle key', 'Unbound']],
-    set: [['sl', 'scale', 'HUD size', .6, 1.6, 1, '%'], ['sl', 'opacity', 'Opacity', .2, 1, .85, '%'],
+    set: [['look', 'Background', 1, .2], ['sl', 'scale', 'HUD size', .6, 1.6, 1, '%'],
       ['sw', [['mouse', 'Mouse buttons', 1], ['space', 'Space bar', 0], ['shift', 'Shift', 0]]]] },
 
   { id: 'crosshair', name: 'Crosshair', group: 'Visual', say: 'Shapes and a custom 15 by 15 pixel design.',
@@ -38,7 +39,7 @@ window.RIME_MODULES = [
 
   { id: 'clock', name: 'Clock', group: 'HUD', say: 'Local time, 12/24-hour display, seconds, and date.',
     tip: 'Your own time. Add seconds or the date in its settings.', keys: [['Toggle key', 'Unbound']],
-    set: [['sw', [['seconds', 'Show seconds', 0], ['h24', '24-hour time', 1], ['date', 'Show date', 0]]]] },
+    set: [['look', 'Background', 1, .2], ['sw', [['seconds', 'Show seconds', 0], ['h24', '24-hour time', 1], ['date', 'Show date', 0]]]] },
 
   { id: 'armor_hud', name: 'Armor HUD', group: 'HUD', say: 'Equipped armor, held items, and remaining durability.',
     tip: 'What you wear and hold, with a bar for how much is left.', keys: [['Toggle key', 'Unbound']],
@@ -46,7 +47,7 @@ window.RIME_MODULES = [
 
   { id: 'coordinates', name: 'Coordinates', group: 'HUD', say: 'Your player position in the active world.',
     tip: 'Hold W to walk and watch the numbers change.', do: ['Walk', 'walk', 1], keys: [['Toggle key', 'Unbound']],
-    set: [['in', 'Uses live data from your current world or server.'], ['no', 'Use Edit HUD to move and snap it.']] },
+    set: [['look', 'Background', 1, .2], ['in', 'Uses live data from your current world or server.'], ['no', 'Use Edit HUD to move and snap it.']] },
 
   { id: 'zoom', name: 'Zoom', group: 'Visual', say: 'Adjust the game camera field of view.',
     tip: 'Hold C to look closer.', do: ['Hold to zoom', 'zoom', 1], keys: [['Toggle key', 'Unbound']],
@@ -60,19 +61,19 @@ window.RIME_MODULES = [
 
   { id: 'potion_effects', name: 'Potion Effects', group: 'HUD', say: 'Active effects and their remaining durations.',
     tip: 'Two effects, counting down.', keys: [['Toggle key', 'Unbound']],
-    set: [['in', 'Uses live data from your current world or server.'], ['no', 'Use Edit HUD to move and snap it.']] },
+    set: [['look', 'Background', 1, .2], ['in', 'Uses live data from your current world or server.'], ['no', 'Use Edit HUD to move and snap it.']] },
 
   { id: 'cps', name: 'CPS', group: 'HUD', say: 'Separate left and right click counters.',
     tip: 'Click in the picture as fast as you can.', keys: [['Toggle key', 'Unbound']],
-    set: [['sl', 'opacity', 'HUD opacity', .2, 1, .85, '%']] },
+    set: [['look', 'Background', 1, .2], ['no', 'Use Edit HUD to move it.']] },
 
   { id: 'memory', name: 'Memory', group: 'HUD', say: 'Current host process working-set memory.',
     tip: 'How much memory Minecraft uses. Here it is only an example number.', keys: [['Toggle key', 'Unbound']],
-    set: [['sl', 'opacity', 'HUD opacity', .2, 1, .85, '%']] },
+    set: [['look', 'Background', 1, .2], ['no', 'Use Edit HUD to move it.']] },
 
   { id: 'stopwatch', name: 'Stopwatch', group: 'HUD', say: 'A session stopwatch with start, pause, and reset.',
     tip: 'Start it here or in its settings.', do: ['Start or pause', 'watch'], keys: [['Toggle key', 'Unbound']],
-    set: [['two', 'watch', 'Start / Pause', 1, 'watch0', 'Reset', 0], ['sw', [['running', 'Allow reset while running', 0]]]] },
+    set: [['look', 'Background', 1, .2], ['two', 'watch', 'Start / Pause', 1, 'watch0', 'Reset', 0], ['sw', [['running', 'Allow reset while running', 0]]]] },
 
   { id: 'frame_generation', name: 'Frame Generation', group: 'Visual', say: 'Shows a generated frame between every two real ones.',
     tip: "Smoother motion. A web page can't show this one, so you'll see it in the game.", keys: [['Toggle key', 'Unbound']],
@@ -114,11 +115,11 @@ window.RIME_MODULES = [
 
   { id: 'combo', name: 'Combo', group: 'HUD', say: 'Your hits in a row, and how far the last one reached.',
     tip: 'Click in the picture. It ends when you are hit, or after three seconds.', do: ['Take a hit', 'hurt'], keys: [['Toggle key', 'Unbound']],
-    set: [['sw', [['reach', 'Show reach', 1]]], ['no', 'Counts your hits in a row. It ends when you are hit, or after three seconds without one.']] },
+    set: [['look', 'Background', 1, .2], ['sw', [['reach', 'Show reach', 1]]], ['no', 'Counts your hits in a row. It ends when you are hit, or after three seconds without one.']] },
 
   { id: 'tab_list', name: 'Tab List', group: 'HUD', say: 'Hold a key to see who is in the world or on the server, with their faces.',
     tip: 'In the game you hold Tab.', do: ['Hold to show', 'tab', 1], keys: [['List key', 'Tab']],
-    set: [['sl', 'size', 'Size', .6, 1.4, .85, '%'], ['sw', [['toggle', 'Press to toggle', 0]]],
+    set: [['look', 'Background', 1, .55], ['sl', 'size', 'Size', .6, 1.4, .85, '%'], ['sw', [['toggle', 'Press to toggle', 0]]],
       ['no', 'The list shows at the top of the screen, with each player\'s face, their names in order, and on a server how long it takes to answer.']] },
 
   { id: 'hurt_cam', name: 'Hurt Cam', group: 'Visual', say: 'Keeps your view level when you take damage.',
@@ -127,16 +128,16 @@ window.RIME_MODULES = [
 
   { id: 'session_stats', name: 'Session Stats', group: 'HUD', say: 'Your kills, deaths, hits and time played this session.',
     tip: 'Your clicks count as hits here.', keys: [['Toggle key', 'Unbound']],
-    set: [['in', 'Kills and hits are your own: something you struck that then died.'], ['no', 'Use Edit HUD to move it.']] },
+    set: [['look', 'Background', 1, .2], ['in', 'Kills and hits are your own: something you struck that then died.'], ['no', 'Use Edit HUD to move it.']] },
 
   { id: 'death_recap', name: 'Death Recap', group: 'HUD', say: 'When you die: where it was, and the blows that did it.',
     tip: 'It shows for ten seconds after you die.', do: ['Show one', 'death'], keys: [['Toggle key', 'Unbound']],
-    set: [['in', 'For ten seconds after you die: where it was, and the blows before it.'],
+    set: [['look', 'Background', 1, .7], ['in', 'For ten seconds after you die: where it was, and the blows before it.'],
       ['no', 'The blows are read from how your health drops, so it cannot say who struck them.']] },
 
   { id: 'fps_graph', name: 'Performance Graph', group: 'HUD', say: 'Frame times as a graph, with average and 1% low FPS.',
     tip: 'Your own browser again: a flat line is smooth.', keys: [['Toggle key', 'Unbound']],
-    set: [['in', 'The time each frame takes, as a line: a flat line is smooth, spikes are stutters.'], ['no', '1% low is the frame rate of the slowest frames in a hundred.']] },
+    set: [['look', 'Background', 1, .2], ['in', 'The time each frame takes, as a line: a flat line is smooth, spikes are stutters.'], ['no', '1% low is the frame rate of the slowest frames in a hundred.']] },
 
   { id: 'shader', name: 'Shader', group: 'Visual', say: "Rime's own shader, for Fancy and Simple graphics: warm light, clear water, soft clouds and a starry sky.",
     tip: 'The same spot, with and without it. Try the night too.', do: ['Day or night', 'time'], keys: [['Toggle key', 'Unbound']],
@@ -159,14 +160,14 @@ window.RIME_MODULES = [
 
   { id: 'chat_position', name: 'Chat', group: 'HUD', say: "Rime's own chat in place of Minecraft's: clean, smooth, and where you put it.",
     tip: 'Write a line. It only shows here.', do: ['', 'say'], keys: [],
-    set: [['ch', 'size', 'Text size', ['Smaller', 'As Minecraft', 'Larger', 'Largest'], 1, 2], ['sl', 'stay', 'Seconds a line stays', 3, 30, 10, 0],
-      ['sw', [['shade', 'Shade behind each line', 0], ['own', "Rime's own chat box", 1]]], ['key', 'Open chat key', 'T'],
+    set: [['look', 'Shade behind each line', 0, .55], ['ch', 'size', 'Text size', ['Smaller', 'As Minecraft', 'Larger', 'Largest'], 1, 2], ['sl', 'stay', 'Seconds a line stays', 3, 30, 10, 0],
+      ['sw', [['own', "Rime's own chat box", 1]]], ['key', 'Open chat key', 'T'],
       ['in', 'Use Edit HUD to put it where you like, anywhere above the line you write in.']] },
 
   { id: 'debug_screen', name: 'Debug Screen', group: 'HUD', say: 'Where you are, what you look at and how the game runs, on one clean screen. F3 shows and hides it.',
     tip: 'What it can read here comes from your browser. Widgets under it step aside.', keys: [['Show and hide key', 'F3']],
-    set: [['ch', 'size', 'Text size', ['Smaller', 'As Minecraft', 'Larger', 'Largest'], 1, 2],
-      ['sw', [['system', 'This computer', 1], ['target', 'The block you look at', 1], ['back', 'Strips behind the lines', 1]]], ['no', 'The seed is shown in your own worlds only.']] },
+    set: [['look', 'Strips behind the lines', 1, .55], ['ch', 'size', 'Text size', ['Smaller', 'As Minecraft', 'Larger', 'Largest'], 1, 2],
+      ['sw', [['system', 'This computer', 1], ['target', 'The block you look at', 1]]], ['no', 'The seed is shown in your own worlds only.']] },
 
   { id: 'pack_changer', name: 'Pack Changer', group: 'Utility', say: 'Change your global resource packs in a world, on a server or in a Realm, without going back to the main menu.',
     tip: "It opens Minecraft's own pack page while you play, so there is nothing to see on this picture.", keys: [],
@@ -192,4 +193,9 @@ window.RIME_MODULES = [
     tip: 'Press Edit HUD and drag the hotbar.', do: ['Edit HUD', 'edit'], keys: [],
     set: [['in', "Open Edit HUD and drag the game's hotbar, hearts, armor, hunger, air, paper doll, scoreboard, coordinates and day counter."], ['go', 'gamehud0', 'Put everything back'],
       ['no', 'The game still draws them itself, so items, numbers and animations stay as they are.'], ['no', 'Fitted to Minecraft 1.26.70 and 1.26.71.']] },
+
+  { id: 'menus', name: 'Game Menus', group: 'Visual', on: 1, say: "Rime's own home, worlds, servers, settings and pause menus in place of Minecraft's.",
+    tip: "It changes Minecraft's own menus, so there is nothing to see on this picture.", keys: [],
+    set: [['sw', [['moving', 'Moving background', 1]]], ['no', "With this off, or where Rime does not know the Minecraft version, Minecraft's own menus show as always."],
+      ['no', 'The store, the Dressing Room and what only Minecraft may ask stay its own.'], ['no', 'Fitted to Minecraft 1.26.71.']] },
 ];

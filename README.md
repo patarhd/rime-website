@@ -132,9 +132,9 @@ sandbox stops working once `'live'` is `true` again.
 
 1. Change `js/modules.js`.
 2. Add its settings sheet as `img/s-<id>.webp` (524 x 934) and its round icon as `img/i-<id>.webp` (74 x 74). A sheet that
-   has changed gets a new name, given as `pic` in `js/modules.js`.
+   has changed keeps its name: the page asks for it by Rime's version, so no browser shows its old copy.
 3. In `js/menu.js`, say what it does on the picture.
-4. Check the numbers in the text ("32 switches") and the list in words at the foot of `menu.html`.
+4. Check the numbers in the text ("33 switches") and the list in words at the foot of `menu.html`.
 
 ## The pictures
 
