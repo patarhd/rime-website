@@ -72,12 +72,19 @@ function ownerDoes(string $do, string $who, string $name): array {
         $to = posted('to'); $o = make('gift', ['note' => plainName(posted('note', 400))]);
         did($o, 'gift', $who, $name);
         if (isPerson($to)) $o = claimBy($o, $to, plainName(posted('to_name')));
-        return ['key' => keyOf((int)$o['id']), 'order' => card($o)];       // (the only time a whole key is shown)
+        return ['key' => keyOf((int)$o['id']), 'order' => card($o)];
     }
     $o = row('SELECT * FROM orders WHERE id=?', [(int)posted('order')]);
     if (!$o) refuse('unknown', 404);
     if ($do === 'order')
         return ['order' => card($o), 'acts' => run('SELECT at, what, name FROM acts WHERE order_id=? ORDER BY rowid DESC LIMIT 12', [$o['id']])->fetchAll()];
+    // The whole key, for when it got lost. That it was shown is written down, and only so many are shown in an hour,
+    // whoever asks: a browser that was left open does not give away all of them.
+    if ($do === 'key') {
+        if (!allowed('owner key', 'anyone', 30, 3600)) refuse('slow', 429);
+        did($o, 'key', $who, $name);
+        return ['key' => keyOf((int)$o['id']), 'order' => card($o)];
+    }
     if (in_array($do, CHANGES, true)) {
         if ($do === 'allow' && $o['refunded']) refuse('refunded');
         $o = change($o, $do); did($o, $do, $who, $name);

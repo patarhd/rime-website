@@ -19,12 +19,12 @@
 .tools .btn { flex: none; }
 .new { margin-top: 14px; display: grid; gap: 12px; }
 .new label { color: var(--mute); }
-.new code, .facts2 code { color: var(--ice); font: 600 1em/1.4 Consolas, "Cascadia Mono", monospace; user-select: all; }
+.facts2 code { color: var(--ice); font: 600 1em/1.4 Consolas, "Cascadia Mono", monospace; user-select: all; }
 .pick button b { margin-left: 8px; opacity: .65; font-weight: 600; }
 #none { margin: 34px 0 0; }
 .keys { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
-.keys li { border: 1px solid var(--line); border-radius: 24px; background: rgba(24, 32, 38, .62); transition: border-color .4s; }
-.keys li:hover, .keys li.on { border-color: rgba(145, 221, 255, .3); }
+.keys > li { border: 1px solid var(--line); border-radius: 24px; background: rgba(24, 32, 38, .62); transition: border-color .4s; }
+.keys > li:hover, .keys > li.on { border-color: rgba(145, 221, 255, .3); }
 .keys .line { width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 18px; align-items: center; min-height: 74px; padding: 12px 22px; text-align: left; border-radius: 24px; }
 .keys .line > :first-child { color: var(--mute); font-weight: 700; }
 .keys .line b { display: block; font-size: 18px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -35,6 +35,9 @@
 .facts2 dd { margin: 0; overflow-wrap: anywhere; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; }
 .acts .btn { min-height: 46px; padding: 0 18px; border-radius: 16px; font-size: 16px; }
+.desk .key { gap: 10px; }
+.desk .key code { padding: 11px 18px; border-radius: 16px; font-size: clamp(15px, 1.8vw, 20px); }
+.desk .key .btn { min-height: 46px; padding: 0 18px; border-radius: 16px; font-size: 16px; }
 .sure { display: grid; gap: 14px; padding: 18px 20px; border-radius: 18px; background: rgba(7, 11, 14, .45); }
 .past { margin: 0; padding: 0; list-style: none; color: var(--soft); font-size: 15.5px; display: grid; gap: 4px; }
 .past time { color: var(--mute); }

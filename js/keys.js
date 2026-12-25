@@ -28,6 +28,18 @@
   const pill = (o) => { const [cls, text] = stateOf(o); return make('span', 'pill ' + cls, text); };
   const whose = (o) => (o.discord ? o.name || o.discord : o.note || (o.kind === 'gift' ? 'A gift' : 'Not claimed yet'));
 
+  // A whole key, with a button that copies it.
+  const whole = (key) => {
+    const box = make('div', 'key'), code = make('code', '', key), copy = make('button', 'btn', 'Copy');
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(key); copy.textContent = 'Copied'; } catch (e) { getSelection().selectAllChildren(code); }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
+    });
+    box.append(code, copy);
+    return box;
+  };
+
   const row = (o) => {
     const li = make('li'), line = make('button', 'line');
     line.type = 'button'; line.setAttribute('aria-expanded', 'false');
@@ -70,6 +82,13 @@
       });
       go.focus();
     };
+    button('Show key', async () => {
+      const got2 = await post('key', { order });
+      if (!got2.key) { said.replaceChildren(make('p', '', wrong[got2.error] || wrong.later)); return; }
+      const box = whole(got2.key), hide = make('button', 'btn', 'Hide');
+      hide.type = 'button'; hide.addEventListener('click', () => said.replaceChildren());
+      box.append(hide); said.replaceChildren(box);
+    });
     if (o.state === 'off') { if (o.why !== 'refunded' && o.why !== 'test') button('Turn it back on', ask('allow', 'The key works again the next time Rime opens.', 'Turn it on'), 'main'); }
     else button('Disable', ask('stop', 'Rime stops opening with this key: at once if it is closed, within four hours if it is open. Their Rime+ role goes too. You can turn it back on.', 'Disable it'));
     if (o.used) button('New PC', ask('reset', 'The key can then be registered on another PC by the same Microsoft account. The old PC stops.', 'Allow a new PC'));
@@ -85,7 +104,7 @@
       });
       if (o.state !== 'off') button('Email the key again', ask('send', 'Their key goes to the address they paid with.', 'Send it'));
     }
-    const words = { stop: 'Disabled', allow: 'Turned back on', reset: 'Allowed on a new PC', clear: 'Account forgotten', unlink: 'Discord unlinked', claim: 'Rime+ claimed', leave: 'Rime+ given up', gift: 'Made as a gift', send: 'Key emailed again', buyer: 'Buyer looked up', add: 'Added on the account page' };
+    const words = { stop: 'Disabled', allow: 'Turned back on', reset: 'Allowed on a new PC', clear: 'Account forgotten', unlink: 'Discord unlinked', claim: 'Rime+ claimed', leave: 'Rime+ given up', gift: 'Made as a gift', send: 'Key emailed again', buyer: 'Buyer looked up', key: 'Key shown', add: 'Added on the account page' };
     (got.acts || []).forEach((a) => { const l = make('li'); l.append(make('time', '', moment(a.at)), ' ' + (words[a.what] || a.what) + (a.name ? ', ' + a.name : '')); past.append(l); });
     more.replaceChildren(facts, acts, said, past);
   };
@@ -116,7 +135,7 @@
     e.preventDefault();
     const b = e.submitter || $('new').querySelector('button'); b.disabled = true;
     const got = await post('gift', { note: $('note').value }); b.disabled = false;
-    if (got.key) { $('made').replaceChildren('Here it is, shown only now: ', make('code', '', got.key)); $('note').value = ''; list(); }
+    if (got.key) { $('made').replaceChildren(whole(got.key)); $('note').value = ''; list(); }
     else $('made').textContent = wrong[got.error] || wrong.later;
     $('made').hidden = false;
   });
