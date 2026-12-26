@@ -336,11 +336,11 @@
   const headOf = (dots, inks) => '<svg class="hd" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' + Array.from(dots, (c, i) => '<path d="M' + i % 8 + ' ' + Math.floor(i / 8) + 'h1v1h-1z" fill="' + inks['abcde'.indexOf(c)] + '"/>').join('') + '</svg>';
   const HEARD = [
     { key: 'alex', name: 'Alex', from: 700, to: 3900, head: headOf('aaaaaaaaaaaaaaaaaabaaaaaabbbbbbbbcdbbdcbbbbbbbbbbbbeeebbbbbbbbbb', ['#c56f3b', '#efc8a5', '#fff', '#3f8a62', '#d48a79']) },
-    { key: 'steve', name: 'Steve', from: 5600, to: 8300, soft: true, head: headOf('aaaaaaaaaaaaaaaaabbbbbbabbbbbbbbbcdbbdcbbbbbbbbbbbeeeebbbeeeeeeb', ['#523b2a', '#c0976f', '#fff', '#3a5a8a', '#68462f']) },
+    { key: 'steve', name: 'Kai', from: 5600, to: 8300, soft: true, head: headOf('aaaaaaaaaaaaaaaaaabbbbbabbbbbbbbbcdbbbcdbbbbbbbbbbeeeebbbbbbbbbb', ['#33475a', '#dcae88', '#fff', '#2f8fc4', '#b9785f']) },
   ];
   voice.innerHTML = HEARD.map((h) => '<div class="p vr" data-v="' + h.key + '"><div class="in"><span><b></b><em><svg aria-hidden="true"></svg>' + (h.soft ? '<i>whispers</i>' : '') + '</em></span>' + h.head + '</div></div>').join('')
     + '<div class="p vr own"><div class="in"><svg class="sign" viewBox="0 0 26 30" aria-hidden="true"><path/><path/><path class="under"/><path class="cross"/></svg><span class="word"><b></b></span>'
-    + headOf('aaaaaaaaaaaaaaaaaabbbbbabbbbbbbbbcdbbbcdbbbbbbbbbbeeeebbbbbbbbbb', ['#33475a', '#dcae88', '#fff', '#2f8fc4', '#b9785f']) + '</div></div>';
+    + headOf('aaaaaaaaaaaaaaaaabbbbbbabbbbbbbbbcdbbdcbbbbeebbbbbeddebbbbeeeebb', ['#33200f', '#b07a5a', '#fff', '#523d89', '#6e3f2a']) + '</div></div>';
   const mine = $('.own', voice);
   HEARD.forEach((h) => { h.row = $('[data-v="' + h.key + '"]', voice); h.lines = $('em svg', h.row); });
   let voiceFrom = 0;
