@@ -8,14 +8,14 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.67';
-  const HEADLINE = 'Launch crashes, fixed';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.68';
+  const HEADLINE = 'Performance Graph, fixed';
   const NEWS = [
+    ['Performance Graph', 'With Frame Generation on, it counts every frame, as the FPS counter does.'],
     ['Launching Minecraft', 'No more crash at launch on graphics cards without ray tracing.'],
     ['NVIDIA Smooth Motion', 'No more crash with it on. With DirectX 12 it stays off while Rime is there.'],
     ['Safer starts', 'If a start ever fails, the next one does less by itself and gets you in.'],
-    ['Shaders', 'Rime switches Minecraft to DirectX 12 by itself when they need it.'],
-    ['Joining servers', 'A server you have never been to no longer hangs at Connecting.']];
+    ['Shaders', 'Rime switches Minecraft to DirectX 12 by itself when they need it.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['mineville', 'Mineville', 2046, '#1a2a1c'],
     ['witherbe', 'WitherBE', 64, '#1d1e26'], ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38']];
   const VERSIONS = [['1.26.71', '1.26.7101.0'], ['1.26.70', '1.26.7003.0'], ['1.26.65', '1.26.6501.0'], ['1.26.63', '1.26.6301.0'], ['1.26.62', '1.26.6201.0'],

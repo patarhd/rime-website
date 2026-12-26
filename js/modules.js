@@ -20,7 +20,7 @@
      col, px       the outline's colours, the crosshair's paint grid */
 
 /* The newest Rime, for the menu and the launcher to try. Raise it after a release. */
-window.RIME_VERSION = '0.2.68';
+window.RIME_VERSION = '0.2.69';
 
 window.RIME_MODULES = [
   { id: 'fps', name: 'FPS', group: 'HUD', on: 1, say: 'Frames per second, updated once each second.',
