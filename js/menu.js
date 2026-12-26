@@ -345,6 +345,7 @@
   HEARD.forEach((h) => { h.row = $('[data-v="' + h.key + '"]', voice); h.lines = $('em svg', h.row); });
   let voiceFrom = 0;
   let voiceMuted = false;
+  let voiceSoft = false;
   let voiceWord = null;
   let ownLevel = 0;
   // Something that wanders between 0 and 1, so that no two strokes move alike.
@@ -379,17 +380,17 @@
       const level = (talks ? (h.soft ? .3 : .5) + .4 * wander(t / 420 + h.from) : 0) * Math.min(1, v[h.key]);
       Array.from(h.lines.children, (n, k) => n.setAttribute('d', slant(2.8 + k * 6, 6, Math.max(.4, 10 * wave(t, h.from, k, level)))));
     });
-    const talks = !voiceMuted && (keys.v || (v.sends === 1 && at > 9000 && at < 10600));
-    const soft = !voiceMuted && !talks && keys.g;
-    const live = talks || soft;
+    const live = !voiceMuted && (keys.v || (v.sends === 1 && at > 9000 && at < 10600));
+    const talks = live && !voiceSoft;
+    const soft = live && voiceSoft;
     ownLevel += ((live ? .4 + .6 * wander(t / 380) : 0) * Math.min(1, v.mine) - ownLevel) * .2;
     const [one, two, under, cross] = mine.sign || (mine.sign = $$('.sign path', mine));
-    const how = voiceMuted ? 'muted' : talks ? 'talks' : soft ? 'soft' : '';
+    const how = voiceMuted ? 'muted' : talks ? 'talks' : soft ? 'soft' : voiceSoft ? 'hush' : '';
     if (how !== voiceWord) {
       voiceWord = how;
-      ['muted', 'talks', 'soft'].forEach((c) => mine.classList.toggle(c, c === how));
+      ['muted', 'talks', 'soft', 'hush'].forEach((c) => mine.classList.toggle(c, c === how));
       const b = $('.word b', mine);
-      if (how) b.textContent = { muted: 'Muted', talks: 'Talking', soft: 'Whispering' }[how];
+      if (how) b.textContent = { muted: 'Muted', talks: 'Talking', soft: 'Whispering', hush: 'Whisper' }[how];
       $('.word', mine).style.width = how ? b.offsetWidth + 'px' : 0;
       under.setAttribute('d', 'M21.6 7.8L4.4 22.2');
       cross.setAttribute('d', 'M21.6 7.8L4.4 22.2');
@@ -541,7 +542,7 @@
   // A phone has no keys to press: say the button instead.
   const touch = matchMedia('(hover: none)').matches;
   const noKeys = (s) => s.replace('Walk with W, A, S and D', 'Hold Walk').replace('Press W, A, S and D, or tap', 'Tap').replace('Hold W to walk', 'Hold Walk')
-    .replace('Hold W:', 'Hold Walk:').replace('Hold V to talk, G to whisper', 'Hold the button to talk').replace('Hold C to', 'Hold the button to').replace('Click', 'Tap').replace('Tap Shift once. Tap it', 'Press it once. Press it');
+    .replace('Hold W:', 'Hold Walk:').replace('Hold V to talk. G switches to a whisper and back', 'Hold the button to talk').replace('Hold C to', 'Hold the button to').replace('Click', 'Tap').replace('Tap Shift once. Tap it', 'Press it once. Press it');
   const tell = (s) => { $('#tip').textContent = s; };
   const PACKS = 'Java packs run in the game, not on this page.';
   const tip = (id) => {
@@ -851,6 +852,7 @@
   const press = (k, is) => {
     if (!!keys[k] === is) return;
     keys[k] = is;
+    if (k === 'g' && is && on('proximity_chat')) voiceSoft = !voiceSoft;
     if (k === 'shift') {
       if (on('toggle_sneak')) { if (is) me.sneaking = !me.sneaking; } else me.sneaking = is;
       light('shift', me.sneaking);

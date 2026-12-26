@@ -85,9 +85,9 @@
 [data-v="steve"] em svg { stroke: color-mix(in srgb, var(--ac) 40%, #bdc6cd); }
 .vr.own { width: auto; height: 3.6em; opacity: 1; } .own .in { padding-left: .57em; } .own .sign { width: 2.6em; height: 3em; stroke: #bdc6cd; stroke-width: 4.44; transition: opacity .3s; }
 .own .sign path + path { stroke: color-mix(in srgb, var(--ac) 22%, #d5dde2); } .own.talks .sign path { stroke: var(--ac); } .own.talks .sign path + path { stroke: color-mix(in srgb, var(--ac) 54%, #fff); }
-.own.soft .sign path { stroke: color-mix(in srgb, var(--ac) 45%, #bdc6cd); } .own.soft .sign path + path { stroke: color-mix(in srgb, var(--ac) 32%, #dbe5ea); }
+.own.soft .sign path, .own.hush .sign path { stroke: color-mix(in srgb, var(--ac) 45%, #bdc6cd); } .own.soft .sign path + path, .own.hush .sign path + path { stroke: color-mix(in srgb, var(--ac) 32%, #dbe5ea); }
 .own .sign .under, .own .sign .cross { opacity: 0; } .own.muted .sign path { stroke: #84909a; } .own.muted .sign .under { opacity: 1; stroke: #1d2a34; stroke-width: 6.6; } .own.muted .sign .cross { opacity: 1; stroke: #f3b3a8; stroke-width: 3; }
-.word { overflow: hidden; width: 0; opacity: 0; transition: width .3s var(--ease), opacity .3s; } .own.talks .word, .own.soft .word, .own.muted .word { opacity: 1; margin-left: .1em; } .own.muted .word b { color: #f2d2cc; }
+.word { overflow: hidden; width: 0; opacity: 0; transition: width .3s var(--ease), opacity .3s; } .own.talks .word, .own.soft .word, .own.hush .word, .own.muted .word { opacity: 1; margin-left: .1em; } .own.muted .word b { color: #f2d2cc; }
 .own .hd { opacity: .74; } .own.talks .hd, .own.soft .hd { opacity: 1; } .own.muted .hd { filter: grayscale(1) brightness(.72); }
 .own::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .27em; background: var(--ac); opacity: 0; transition: opacity .18s; } .own.talks::after { opacity: 1; } .own.soft::after { opacity: 1; background: color-mix(in srgb, var(--ac) 60%, #bdc6cd); }
 .graph canvas { position: absolute; left: .8em; right: .8em; bottom: .7em; width: calc(100% - 1.6em); height: 2.8em; }

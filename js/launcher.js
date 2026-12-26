@@ -8,14 +8,14 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.69';
-  const HEADLINE = 'Proximity Chat, in testing';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.70';
+  const HEADLINE = 'Launcher in full screen';
   const NEWS = [
-    ['Proximity Chat', "New and in testing: talk to players near you. It's off until you turn it on."],
-    ['Talking', 'Hold V to talk, G to whisper. F9 mutes you, F10 mutes everybody else.'],
-    ['Who hears you', 'Only players near you who have it on too. Rime records nothing.'],
-    ['Zoom', 'It no longer breaks when you tap its key quickly.'],
-    ['Java shaders', 'No more lines of light across signs and stands on servers.']];
+    ['Full screen', 'A button at the top right, or F11. The launcher opens the way you left it.'],
+    ['Whisper', 'One press of G switches to a whisper, the next one back. No more holding.'],
+    ['Voice keys', "Click a key in Proximity Chat's settings to change it."],
+    ['Microphone', 'Push to talk or Open microphone: pick one in the settings.'],
+    ['Proximity Chat', 'Still in testing, and off until you turn it on.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['mineville', 'Mineville', 2046, '#1a2a1c'],
     ['witherbe', 'WitherBE', 64, '#1d1e26'], ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38']];
   const VERSIONS = [['1.26.71', '1.26.7101.0'], ['1.26.70', '1.26.7003.0'], ['1.26.65', '1.26.6501.0'], ['1.26.63', '1.26.6301.0'], ['1.26.62', '1.26.6201.0'],
