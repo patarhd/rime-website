@@ -162,8 +162,9 @@ footer a:hover { color: var(--ink); }
 .policy .rel > div { display: grid; gap: 12px; color: var(--soft); font-size: 17px; line-height: 1.6; max-width: 42em; }
 .policy .rel .dots { margin: 0; gap: 9px; }
 .policy .rel b { color: var(--ink); }
-a.in { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(145, 221, 255, .6); }
-a.in:hover { color: var(--ice); }
+/* (not a button that has risen into view: it is given the class "in" as well) */
+a.in:not(.rise) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(145, 221, 255, .6); }
+a.in:not(.rise):hover { color: var(--ice); }
 footer .small { display: flex; gap: 24px; }
 
 /* ---- Parts rise as they come into view (only when the script runs) ---- */
