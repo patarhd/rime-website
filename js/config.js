@@ -24,6 +24,7 @@ window.RIME_SITE = {
   // Shown at the foot of every page.
   contactEmail: "hello@rimeclient.com",
   discord: "https://discord.gg/zHg2jt8NC6",
+  x: "https://x.com/rimeclient",
   madeBy: "",
 
 };

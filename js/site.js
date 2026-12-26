@@ -1,6 +1,6 @@
 /* Rime website: the small moving parts every page shares.
    The pages read fine without this file. It fills in what js/config.js holds
-   (early access, contact, Discord) and the newest release from GitHub. */
+   (early access, contact, Discord, X) and the newest release from GitHub. */
 
 (() => {
   const cfg = window.RIME_SITE || {};
@@ -23,10 +23,9 @@
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     $$('[data-contact]').forEach((a) => { a.href = 'mailto:' + email; a.textContent = email; a.hidden = false; });
   }
-  const discord = webLink(cfg.discord);
-  if (discord) {
-    $$('[data-discord]').forEach((a) => { a.href = discord; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
-  }
+  [['[data-discord]', webLink(cfg.discord)], ['[data-x]', webLink(cfg.x)]].forEach(([where, link]) => {
+    if (link) $$(where).forEach((a) => { a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+  });
   const madeBy = clean(cfg.madeBy);
   if (madeBy) {
     $$('[data-madeby]').forEach((s) => { s.textContent = 'Made by ' + madeBy + '.'; s.hidden = false; });

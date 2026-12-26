@@ -48,6 +48,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rail .dot { position: absolute; left: 11px; top: 76px; width: 52px; height: 52px; border-radius: 17px; background: var(--ice); transition: top .6s var(--ease); z-index: -2; }
 .rail .foot { margin-top: auto; }
 .rail a.go.foot svg { fill: currentColor; stroke: none; padding: 13px; }
+.rail a.go.x svg { padding: 16px; }
+.rail .x:not([hidden]) + .foot { margin-top: 0; }      /* X stands right above Discord */
 
 main { display: block; padding-left: 116px; }
 .top { position: absolute; left: 136px; right: 40px; top: 34px; display: flex; gap: 30px; align-items: center; color: var(--mute); font-weight: 600; }
@@ -175,9 +177,14 @@ footer .small { display: flex; gap: 24px; }
   .policy .rel { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-height: 760px) and (min-width: 701px) {
+@media (max-height: 800px) and (min-width: 701px) {
   .rail { gap: 2px; padding: 12px 0; }
   .rail .logo { margin-bottom: 4px; }
+}
+/* No room for X in the panel of a very low window: it is at the foot of the page too */
+@media (max-height: 710px) and (min-width: 701px) {
+  .rail a.go.x { display: none; }
+  .rail .x:not([hidden]) + .foot { margin-top: auto; }
 }
 
 @media (max-width: 700px) {

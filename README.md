@@ -14,7 +14,7 @@ The website for Rime Client. Plain HTML and CSS with a few small scripts, no bui
 | `terms.html`, `refunds.html`, `privacy.html` | What a buyer agrees to, when they get their money back, and what is kept about them |
 | `404.html` | Shown for addresses that don't exist |
 | `css/site.css`, `css/menu.css`, `css/launcher.css`, `css/account.css` | All the looks; the second is only for `menu.html`, the third only for the launcher on the home page, the fourth for `account.html` and `keys.html` |
-| `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, who makes Rime) |
+| `js/config.js` | **The few things to fill in** (early access, downloads, contact email, Discord, X, who makes Rime) |
 | `js/modules.js` | Every module: name, group, sentence, and its settings with their names and starting values |
 | `js/site.js` | Fills in the config and the newest release from GitHub, and moves the side panel's light |
 | `js/home.js` | Home's list of switches and the sun you can drag |
