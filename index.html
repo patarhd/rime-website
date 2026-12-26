@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=32">
-<link rel="stylesheet" href="css/launcher.css?v=32">
+<link rel="stylesheet" href="css/site.css?v=33">
+<link rel="stylesheet" href="css/launcher.css?v=33">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -70,12 +70,12 @@
   <div class="side">
     <a class="float rise" style="--d:2" href="menu.html"><img src="img/menu-34.webp" width="1495" height="1070" alt="Rime's menu: a grid of switches with big round icons"><span class="btn main">Try the menu</span></a>
     <div class="card rise" style="--d:3">
-      <small>What's new in <span data-version>0.2.72</span></small>
-      <h3>A limit for your FPS</h3>
+      <small>What's new in <span data-version>0.2.73</span></small>
+      <h3>A larger menu</h3>
       <ul class="dots">
-        <li>Pick a number, or match your screen</li>
+        <li>Rime's menu opens larger in the game</li>
+        <li>FPS limit: pick a number, or match your screen</li>
         <li>Save power in menus and in the background</li>
-        <li>Both off until you turn them on</li>
       </ul>
     </div>
   </div>
@@ -172,11 +172,11 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=32"></script>
-<script src="js/site.js?v=32"></script>
-<script src="js/modules.js?v=32"></script>
-<script src="js/home.js?v=32"></script>
-<script src="js/launcher.js?v=32"></script>
+<script src="js/config.js?v=33"></script>
+<script src="js/site.js?v=33"></script>
+<script src="js/modules.js?v=33"></script>
+<script src="js/home.js?v=33"></script>
+<script src="js/launcher.js?v=33"></script>
 <i id="end" hidden></i>
 </body>
 </html>

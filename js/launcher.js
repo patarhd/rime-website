@@ -8,13 +8,13 @@
   const root = document.querySelector('#try-launcher');
   if (!root) return;
 
-  const RIME = window.RIME_VERSION, OLDER = '0.2.71';
-  const HEADLINE = 'A limit for your FPS';
+  const RIME = window.RIME_VERSION, OLDER = '0.2.72';
+  const HEADLINE = 'A larger menu';
   const NEWS = [
+    ['Menu size', 'The menu in the game opens larger. Change it under Style, Size &amp; shape.'],
     ['FPS limit', "New in Rime's Settings, under VSync. Pick a number or match your screen."],
     ['Save power', "60 FPS in menus and 30 while you're in another window. Off by default."],
     ['Full screen', 'A button at the top right, or F11. The launcher opens the way you left it.'],
-    ['Whisper', 'One press of G switches to a whisper, the next one back. No more holding.'],
     ['Proximity Chat', 'Still in testing, and off until you turn it on.']];
   const SERVERS = [['hive', 'The Hive', 21847, '#2c2513'], ['cubecraft', 'CubeCraft', 10680, '#14273a'], ['mineville', 'Mineville', 2046, '#1a2a1c'],
     ['witherbe', 'WitherBE', 64, '#1d1e26'], ['lifeboat', 'Lifeboat', 3905, '#2b1a1a'], ['galaxite', 'Galaxite', 1288, '#1d1a38']];
