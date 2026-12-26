@@ -73,8 +73,9 @@
       + '<svg class="me" viewBox="0 0 20 20"><path d="M10 2l6 15-6-3.4L4 17z" fill="#fff" stroke="#0b1218" stroke-width="1.6" stroke-linejoin="round"/></svg></div><p></p><p>Plains</p></div>'],
     potion_effects: [1, .52, '<div class="p effects"><p>Speed 2<i></i></p><p>Night Vision 1<i></i></p></div>'],
     armor_hud: [1, .76, '<img src="img/try-armor.webp" width="351" height="252" alt="Armor HUD: a helmet, chestplate, boots and sword with how much is left of each">'],
-    fps_graph: [1, .91, '<div class="p graph"><p></p><p></p><canvas></canvas></div>'],
+    fps_graph: [.5, .8, '<div class="p graph"><p></p><p></p><canvas></canvas></div>'],
     game_hud: [.5, 1, '<img src="img/try-hotbar.webp" width="828" height="108" alt="Minecraft\'s hotbar">'],
+    proximity_chat: [1, 1, '<div class="voice"></div>'],
     list: [0, .74, '<img src="img/try-build-list.webp" width="498" height="620" alt="builderZ\'s list: the blocks this build still needs">'],
   };
   const hud = $('#hud');
@@ -219,12 +220,13 @@
     list9.style.setProperty('--t', S.tab_list.size);
     list9.classList.toggle('on', on('tab_list') && tally.tab && !scene.editing);
     slow();
+    voicePaint();
     covered();
     drawAim();
 
     // each piece's own background
     MODS.forEach((m) => {
-      if (!m.set.some((c) => c[0] === 'look')) return;
+      if (!m.set.some(function look(c) { return c[0] === 'look' || (c[0] === 'tabs' && c[3].some((l) => l.some(look))); })) return;
       ({ tab_list: [list9], death_recap: [recap], debug_screen: [debugL, debugR] }[m.id] || [W[m.id]]).forEach((n) => n.style.setProperty('--op', S[m.id].back ? S[m.id].solid : 0));
     });
 
@@ -324,6 +326,77 @@
     const t = now();
     if (t - saidAt > 4600) { saidAt = t; say(...SAID[saidNext++ % SAID.length]); }
     $$('.chat p', W.chat_position).forEach((p) => p.classList.toggle('gone', t - p.at > S.chat_position.stay * 1000));
+  };
+
+  /* ---- Proximity Chat: two players near you who say something now and then, and you while you hold V. All of it is
+     made up here: no microphone is opened and nothing is heard. The heads are drawings of Rime's own. ---- */
+
+  const voice = $('.voice', W.proximity_chat);
+  const NS = 'http://www.w3.org/2000/svg';
+  const headOf = (dots, inks) => '<svg class="hd" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' + Array.from(dots, (c, i) => '<path d="M' + i % 8 + ' ' + Math.floor(i / 8) + 'h1v1h-1z" fill="' + inks['abcde'.indexOf(c)] + '"/>').join('') + '</svg>';
+  const HEARD = [
+    { key: 'alex', name: 'Alex', from: 700, to: 3900, head: headOf('aaaaaaaaaaaaaaaaaabaaaaaabbbbbbbbcdbbdcbbbbbbbbbbbbeeebbbbbbbbbb', ['#c56f3b', '#efc8a5', '#fff', '#3f8a62', '#d48a79']) },
+    { key: 'steve', name: 'Steve', from: 5600, to: 8300, soft: true, head: headOf('aaaaaaaaaaaaaaaaabbbbbbabbbbbbbbbcdbbdcbbbbbbbbbbbeeeebbbeeeeeeb', ['#523b2a', '#c0976f', '#fff', '#3a5a8a', '#68462f']) },
+  ];
+  voice.innerHTML = HEARD.map((h) => '<div class="p vr" data-v="' + h.key + '"><div class="in"><span><b></b><em><svg aria-hidden="true"></svg>' + (h.soft ? '<i>whispers</i>' : '') + '</em></span>' + h.head + '</div></div>').join('')
+    + '<div class="p vr own"><div class="in"><svg class="sign" viewBox="0 0 26 30" aria-hidden="true"><path/><path/><path class="under"/><path class="cross"/></svg><span class="word"><b></b></span>'
+    + headOf('aaaaaaaaaaaaaaaaaabbbbbabbbbbbbbbcdbbbcdbbbbbbbbbbeeeebbbbbbbbbb', ['#33475a', '#dcae88', '#fff', '#2f8fc4', '#b9785f']) + '</div></div>';
+  const mine = $('.own', voice);
+  HEARD.forEach((h) => { h.row = $('[data-v="' + h.key + '"]', voice); h.lines = $('em svg', h.row); });
+  let voiceFrom = 0;
+  let voiceMuted = false;
+  let voiceWord = null;
+  let ownLevel = 0;
+  // Something that wanders between 0 and 1, so that no two strokes move alike.
+  const wander = (x) => { const at = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; const i = Math.floor(x); const f = x - i; return at(i) + (at(i + 1) - at(i)) * f * f * (3 - 2 * f); };
+  const wave = (t, seed, i, level) => .16 + level * (.25 + .75 * (still ? .6 : wander(t / 143 + i * .9 + seed * 13)));
+  // One stroke with the lean of Rime's logo, round its middle.
+  const slant = (x, y, l) => 'M' + (x - .1923 * l).toFixed(2) + ' ' + (y - .4615 * l).toFixed(2) + 'L' + (x + .1923 * l).toFixed(2) + ' ' + (y + .4615 * l + .001).toFixed(2);
+  const voicePaint = () => {
+    const v = S.proximity_chat;
+    voice.classList.toggle('bare', !v.heads);
+    voice.classList.toggle('low', +W.proximity_chat.style.getPropertyValue('--y') > .5);
+    voice.classList.toggle('left', +W.proximity_chat.style.getPropertyValue('--x') < .5);
+    HEARD.forEach((h) => {
+      const name = v.names ? h.name : 'Someone near you';
+      const b = $('b', h.row);
+      if (b.textContent !== name) b.textContent = name;
+      h.row.classList.toggle('nameless', !v.names);
+      const many = h.soft ? 5 : clamp(Math.floor((b.offsetWidth / parseFloat(getComputedStyle(voice).fontSize) * 10 + 2.7) / 6), 4, 12);
+      if (h.lines.childElementCount !== many) { h.lines.replaceChildren(...Array.from({ length: many }, () => document.createElementNS(NS, 'path'))); h.lines.setAttribute('viewBox', '0 0 ' + many * 6 + ' 12'); h.lines.style.width = many * .6 + 'em'; }
+      h.row.style.setProperty('--w', $('.in', h.row).offsetWidth + 'px');
+    });
+    voiceWord = null;
+  };
+  const voiceTick = (t) => {
+    const v = S.proximity_chat;
+    const at = (t - voiceFrom) % 11000;
+    HEARD.forEach((h) => {
+      const talks = at > h.from && at < h.to;
+      const open = v.sign && v[h.key] > 0 && at > h.from && at < h.to + 800;
+      h.row.classList.toggle('on', open);
+      if (!open) return;
+      const level = (talks ? (h.soft ? .3 : .5) + .4 * wander(t / 420 + h.from) : 0) * Math.min(1, v[h.key]);
+      Array.from(h.lines.children, (n, k) => n.setAttribute('d', slant(2.8 + k * 6, 6, Math.max(.4, 10 * wave(t, h.from, k, level)))));
+    });
+    const talks = !voiceMuted && (keys.v || (v.sends === 1 && at > 9000 && at < 10600));
+    const soft = !voiceMuted && !talks && keys.g;
+    const live = talks || soft;
+    ownLevel += ((live ? .4 + .6 * wander(t / 380) : 0) * Math.min(1, v.mine) - ownLevel) * .2;
+    const [one, two, under, cross] = mine.sign || (mine.sign = $$('.sign path', mine));
+    const how = voiceMuted ? 'muted' : talks ? 'talks' : soft ? 'soft' : '';
+    if (how !== voiceWord) {
+      voiceWord = how;
+      ['muted', 'talks', 'soft'].forEach((c) => mine.classList.toggle(c, c === how));
+      const b = $('.word b', mine);
+      if (how) b.textContent = { muted: 'Muted', talks: 'Talking', soft: 'Whispering' }[how];
+      $('.word', mine).style.width = how ? b.offsetWidth + 'px' : 0;
+      under.setAttribute('d', 'M21.6 7.8L4.4 22.2');
+      cross.setAttribute('d', 'M21.6 7.8L4.4 22.2');
+    }
+    const [a, z] = how === 'talks' ? [.45 + .75 * ownLevel, .45 + .75 * wave(t, 1, 3, ownLevel)] : how === 'soft' ? [.34 + .5 * ownLevel, .34 + .5 * wave(t, 1, 3, ownLevel)] : how === 'muted' ? [.68, .68] : [.3, .3];
+    one.setAttribute('d', slant(8.4, 17.3, 14.7 * a));
+    two.setAttribute('d', slant(17.6, 12.7, 14.7 * z));
   };
 
   /* ---- Particles: hits, trails and kill effects, drawn over the picture ---- */
@@ -459,7 +532,7 @@
     gamehud0() { W.game_hud.style.setProperty('--x', .5); W.game_hud.style.setProperty('--y', 1); tell("The game's HUD is back where Minecraft puts it."); },
     style0() { S.style.accent = 0; S.style.rainbow = false; paint(); sheet(openId, true); },
   };
-  const HOLD = { walk: (v) => press('w', v), zoom: (v) => press('c', v), tab: (v) => { if (S.tab_list.toggle) { if (v) tally.tab = !tally.tab; } else tally.tab = v; paint(); } };
+  const HOLD = { walk: (v) => press('w', v), zoom: (v) => press('c', v), talk: (v) => press('v', v), tab: (v) => { if (S.tab_list.toggle) { if (v) tally.tab = !tally.tab; } else tally.tab = v; paint(); } };
 
   /* ---- The line under the picture: what to try with what was just switched on ---- */
 
@@ -468,7 +541,7 @@
   // A phone has no keys to press: say the button instead.
   const touch = matchMedia('(hover: none)').matches;
   const noKeys = (s) => s.replace('Walk with W, A, S and D', 'Hold Walk').replace('Press W, A, S and D, or tap', 'Tap').replace('Hold W to walk', 'Hold Walk')
-    .replace('Hold W:', 'Hold Walk:').replace('Hold C to', 'Hold the button to').replace('Click', 'Tap').replace('Tap Shift once. Tap it', 'Press it once. Press it');
+    .replace('Hold W:', 'Hold Walk:').replace('Hold V to talk, G to whisper', 'Hold the button to talk').replace('Hold C to', 'Hold the button to').replace('Click', 'Tap').replace('Tap Shift once. Tap it', 'Press it once. Press it');
   const tell = (s) => { $('#tip').textContent = s; };
   const PACKS = 'Java packs run in the game, not on this page.';
   const tip = (id) => {
@@ -518,6 +591,7 @@
       if (id === 'dynamic_lights') { scene.night = true; S.shader.on = false; }
       if (id === 'debug_screen') scene.debug = true;
       if (id === 'chat_position') saidAt = now() - 3600;
+      if (id === 'proximity_chat') { voiceFrom = now(); voiceMuted = false; }
       if (id === 'tab_list') { tally.tab = true; clearTimeout(flip.tab); flip.tab = setTimeout(() => { tally.tab = false; paint(); }, 2600); }
       if (id === 'death_recap') DO.death();
       if (id === 'kill_effects') DO.kill();
@@ -785,7 +859,7 @@
     }
     light(k, is);
   };
-  const KEY = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', Space: 'space', ShiftLeft: 'shift', ShiftRight: 'shift', KeyC: 'c', ArrowUp: '', ArrowDown: '' };
+  const KEY = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', Space: 'space', ShiftLeft: 'shift', ShiftRight: 'shift', KeyC: 'c', KeyV: 'v', KeyG: 'g', ArrowUp: '', ArrowDown: '' };
   const inView = () => stage.getBoundingClientRect().bottom > innerHeight * .4;
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !inView()) return;
@@ -798,6 +872,7 @@
     if (typing) return;
     if (e.code === 'KeyM' && !e.repeat) { e.preventDefault(); if (scene.editing) arrange(false); else if (!scene.begun) begin(); else if (!narrow.matches) openMenu(!scene.open); return; }
     if (e.code === 'F3' && on('debug_screen')) { e.preventDefault(); scene.debug = !scene.debug; paint(); return; }
+    if (e.code === 'F9' && on('proximity_chat')) { e.preventDefault(); if (!e.repeat) voiceMuted = !voiceMuted; return; }
     if (e.code === 'KeyT' && on('chat_position')) { e.preventDefault(); tip('chat_position'); $('#line').focus(); return; }
     if (e.code === 'Tab' || !KEY[e.code]) return;
     if (e.code === 'Space' && (e.target.closest('button, a, input') || !scene.begun)) return;
@@ -938,6 +1013,7 @@
       ms.forEach((v, i) => { const x = i / (ms.length - 1) * w; const y = h - h * Math.min(1, v / top); if (i) g.lineTo(x, y); else g.moveTo(x, y); });
       g.stroke();
     }
+    if (on('proximity_chat')) voiceTick(t);
     particles(dt);
     if (t - quarter > 120) { quarter = t; slow(); chatTick(); }
     requestAnimationFrame(frame);

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rime Client · for Minecraft Bedrock</title>
-<meta name="description" content="A client for Minecraft Bedrock on Windows: 33 switches, a built-in shader, replays you can film in, a minimap and waypoints. No cheats, and no packs needed.">
+<meta name="description" content="A client for Minecraft Bedrock on Windows: 34 switches, a built-in shader, replays you can film in, a minimap and waypoints. No cheats, and no packs needed.">
 <meta name="theme-color" content="#070b0e">
 <link rel="canonical" href="https://rimeclient.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rime Client · for Minecraft Bedrock">
-<meta property="og:description" content="A client for Minecraft Bedrock on Windows: 33 switches, a built-in shader, replays you can film in, a minimap and waypoints. No cheats, and no packs needed.">
+<meta property="og:description" content="A client for Minecraft Bedrock on Windows: 34 switches, a built-in shader, replays you can film in, a minimap and waypoints. No cheats, and no packs needed.">
 <meta property="og:url" content="https://rimeclient.com/">
 <meta property="og:image" content="https://rimeclient.com/img/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
-<link rel="stylesheet" href="css/launcher.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
+<link rel="stylesheet" href="css/launcher.css?v=30">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -61,21 +61,21 @@
       <text x="0" y="132" fill="url(#g)">Rime</text><text class="o" x="388" y="132">Client</text>
       <g clip-path="url(#c)"><rect class="shine" width="190" height="180" fill="url(#l)" opacity=".5" transform="skewX(-22)"/></g>
     </svg></h1>
-    <p class="lead rise">A client for Minecraft Bedrock. 33 switches, its own shader and replays you can film in, all built in. No cheats, and no packs needed.</p>
+    <p class="lead rise">A client for Minecraft Bedrock. 34 switches, its own shader and replays you can film in, all built in. No cheats, and no packs needed.</p>
     <a class="go-btn rise" style="--d:1" data-buy href="#answers">
       <b><svg data-buy-open hidden viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 001.5.8l12-7.5a1 1 0 000-1.6l-12-7.5A1 1 0 006 4.5z"/></svg><span data-buy-soon>Coming soon</span><span data-buy-open hidden>Get early access</span></b>
       <span>Early access<strong data-price>$10</strong></span>
     </a>
   </div>
   <div class="side">
-    <a class="float rise" style="--d:2" href="menu.html"><img src="img/menu-33.webp" width="1495" height="1070" alt="Rime's menu: a grid of switches with big round icons"><span class="btn main">Try the menu</span></a>
+    <a class="float rise" style="--d:2" href="menu.html"><img src="img/menu-34.webp" width="1495" height="1070" alt="Rime's menu: a grid of switches with big round icons"><span class="btn main">Try the menu</span></a>
     <div class="card rise" style="--d:3">
-      <small>What's new in <span data-version>0.2.69</span></small>
-      <h3>Performance Graph, fixed</h3>
+      <small>What's new in <span data-version>0.2.70</span></small>
+      <h3>Proximity Chat, in testing</h3>
       <ul class="dots">
-        <li>It counts generated frames too</li>
-        <li>No more crashes at launch</li>
-        <li>Shaders get DirectX 12 by themselves</li>
+        <li>Talk to players near you</li>
+        <li>Off until you turn it on</li>
+        <li>Zoom and Java shaders, fixed</li>
       </ul>
     </div>
   </div>
@@ -83,9 +83,9 @@
 
 <section class="two" id="switches">
   <div>
-    <h2 class="rise">Switches, <em>33 of them</em></h2>
+    <h2 class="rise">Switches, <em>34 of them</em></h2>
     <p class="sub rise" style="--d:1">FPS, Keystrokes and Game Menus start on. The rest is up to you. Pick one to see its real settings.</p>
-    <div class="pick rise" id="tabs" style="--d:2"><button type="button" data-group="HUD" class="on" aria-pressed="true">HUD 18</button><button type="button" data-group="Visual" class="" aria-pressed="false">Visual 10</button><button type="button" data-group="Utility" class="" aria-pressed="false">Utility 5</button></div>
+    <div class="pick rise" id="tabs" style="--d:2"><button type="button" data-group="HUD" class="on" aria-pressed="true">HUD 18</button><button type="button" data-group="Visual" class="" aria-pressed="false">Visual 10</button><button type="button" data-group="Utility" class="" aria-pressed="false">Utility 6</button></div>
     <div class="pick rise" id="names" style="--d:3"><button type="button" data-id="fps" class="" aria-pressed="false">FPS</button><button type="button" data-id="keystrokes" class="" aria-pressed="false">Keystrokes</button><button type="button" data-id="clock" class="" aria-pressed="false">Clock</button><button type="button" data-id="armor_hud" class="" aria-pressed="false">Armor HUD</button><button type="button" data-id="coordinates" class="" aria-pressed="false">Coordinates</button><button type="button" data-id="potion_effects" class="" aria-pressed="false">Potion Effects</button><button type="button" data-id="cps" class="" aria-pressed="false">CPS</button><button type="button" data-id="memory" class="" aria-pressed="false">Memory</button><button type="button" data-id="stopwatch" class="" aria-pressed="false">Stopwatch</button><button type="button" data-id="minimap" class="on" aria-pressed="true">Minimap</button><button type="button" data-id="combo" class="" aria-pressed="false">Combo</button><button type="button" data-id="tab_list" class="" aria-pressed="false">Tab List</button><button type="button" data-id="session_stats" class="" aria-pressed="false">Session Stats</button><button type="button" data-id="death_recap" class="" aria-pressed="false">Death Recap</button><button type="button" data-id="fps_graph" class="" aria-pressed="false">Performance Graph</button><button type="button" data-id="chat_position" class="" aria-pressed="false">Chat</button><button type="button" data-id="debug_screen" class="" aria-pressed="false">Debug Screen</button><button type="button" data-id="game_hud" class="" aria-pressed="false">Game HUD</button></div>
     <p class="say" id="say" aria-live="polite"><b>Minimap</b>The land around you from above, with your own waypoints.</p>
     <a class="btn" id="try" href="menu.html#minimap">Try it in the menu</a>
@@ -172,11 +172,11 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=29"></script>
-<script src="js/site.js?v=29"></script>
-<script src="js/modules.js?v=29"></script>
-<script src="js/home.js?v=29"></script>
-<script src="js/launcher.js?v=29"></script>
+<script src="js/config.js?v=30"></script>
+<script src="js/site.js?v=30"></script>
+<script src="js/modules.js?v=30"></script>
+<script src="js/home.js?v=30"></script>
+<script src="js/launcher.js?v=30"></script>
 <i id="end" hidden></i>
 </body>
 </html>

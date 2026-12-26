@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -48,6 +48,15 @@
 
   <!-- Kept for when GitHub can't be reached. The page swaps in the full, current list. -->
   <div class="log" id="log">
+    <article class="card rel rise">
+      <div><h2>Rime 0.2.70</h2><time datetime="2026-12-26">26 Dec 2026</time></div>
+      <ul class="dots">
+        <li>Proximity Chat, in testing: talk to players near you</li>
+        <li>Off until you turn it on; hold V to talk, G to whisper</li>
+        <li>Zoom no longer breaks when you tap it quickly</li>
+        <li>Java shaders: no more lines of light on signs and stands</li>
+      </ul>
+    </article>
     <article class="card rel rise">
       <div><h2>Rime 0.2.69</h2><time datetime="2026-12-25">25 Dec 2026</time></div>
       <ul class="dots">
@@ -203,8 +212,8 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=29"></script>
-<script src="js/site.js?v=29"></script>
+<script src="js/config.js?v=30"></script>
+<script src="js/site.js?v=30"></script>
 <i id="end" hidden></i>
 </body>
 </html>

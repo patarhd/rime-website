@@ -20,7 +20,7 @@
      col, px       the outline's colours, the crosshair's paint grid */
 
 /* The newest Rime, for the menu and the launcher to try. Raise it after a release. */
-window.RIME_VERSION = '0.2.69';
+window.RIME_VERSION = '0.2.70';
 
 window.RIME_MODULES = [
   { id: 'fps', name: 'FPS', group: 'HUD', on: 1, say: 'Frames per second, updated once each second.',
@@ -198,4 +198,15 @@ window.RIME_MODULES = [
     tip: "It changes Minecraft's own menus, so there is nothing to see on this picture.", keys: [],
     set: [['sw', [['moving', 'Moving background', 1]]], ['no', "With this off, or where Rime does not know the Minecraft version, Minecraft's own menus show as always."],
       ['no', 'The store, the Dressing Room and what only Minecraft may ask stay its own.'], ['no', 'Fitted to Minecraft 1.26.71.']] },
+
+  { id: 'proximity_chat', name: 'Proximity Chat', group: 'Utility', say: 'Talk to the players near you. Voices come from where they stand and fade with distance.',
+    tip: 'Hold V to talk, G to whisper. No mic is used here.', do: ['Hold to talk', 'talk', 1], keys: [],
+    set: [['tabs', 'tab', ['Talk', 'Sound', 'Players', 'HUD'], [
+      [['key', 'Talk', 'V'], ['key', 'Whisper', 'G'], ['key', 'Mute', 'F9'], ['key', 'Deafen', 'F10'],
+        ['ch', 'sends', 'My microphone sends', ['while I hold V', 'whenever I speak'], 0, 2], ['go', 'none', 'Hear my microphone'],
+        ['no', "New, and still in testing. Players within 32 blocks who have it on too hear you, a whisper reaches 8. It goes to them alone, encrypted, and Rime records nothing."]],
+      [['sl', 'mine', 'My volume', 0, 2, 1, '%'], ['sw', [['noise', 'Take out noise', 1]]], ['ch', 'walls', 'Room Acoustics', ['Off', 'Natural', 'Strong'], 1, 3],
+        ['no', 'Walls and closed doors soften a voice, an open doorway lets it through.'], ['in', 'In the game you also pick your microphone and headphones here.']],
+      [['sl', 'alex', 'Alex', 0, 2, 1, '%'], ['sl', 'steve', 'Steve', 0, 2, 1, '%'], ['no', 'Players show here once you have heard them: their volume, mute and block. Kept on your PC only.']],
+      [['sw', [['sign', 'My sign and who talks', 1], ['names', 'Names', 1], ['heads', 'Heads', 1]]], ['no', "Switch the names off for a stream: the others' heads go with them."], ['look', 'Background', 1, .2], ['go', 'edit', 'Edit HUD']]]]] },
 ];

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try the menu · Rime Client</title>
-<meta name="description" content="Open Rime's menu right here: flip all 33 switches, move their settings and see what each one does.">
+<meta name="description" content="Open Rime's menu right here: flip all 34 switches, move their settings and see what each one does.">
 <meta name="theme-color" content="#070b0e">
 <link rel="canonical" href="https://rimeclient.com/menu.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Try the menu · Rime Client">
-<meta property="og:description" content="Open Rime's menu right here: flip all 33 switches, move their settings and see what each one does.">
+<meta property="og:description" content="Open Rime's menu right here: flip all 34 switches, move their settings and see what each one does.">
 <meta property="og:url" content="https://rimeclient.com/menu.html">
 <meta property="og:image" content="https://rimeclient.com/img/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
-<link rel="stylesheet" href="css/menu.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
+<link rel="stylesheet" href="css/menu.css?v=30">
 <link rel="expect" href="#end" blocking="render">
 <script>/* Did the visitor come from another page of the site? */window.rimeBag={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};window.rimeInside=document.referrer.indexOf(location.origin+'/')===0||Date.now()-rimeBag.get('rime-left')<8000;/* A click while one page fades into the next ends the fade and counts. */addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;function f(c){if(!c.isTrusted||c.target.closest&&c.target.closest('a,button'))return;v.skipTransition();v.finished.then(function(){var n=document.elementFromPoint(c.clientX,c.clientY);n=n&&n.closest('a,button');if(n)n.click()})}addEventListener('click',f,true);function g(){removeEventListener('click',f,true)}v.finished.then(g,g)})</script>
 <script>/* Parts start hidden only where they can rise, and never for long. */if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--now',-(Date.now()/1000%5000)+'s');setTimeout(function(){if(!window.RIME_SITE)document.documentElement.classList.remove('motion')},3000)}</script>
@@ -93,7 +93,7 @@
 </div>
 
 <section class="words" id="words">
-  <h2 class="rise">All 33, <em>in words</em></h2>
+  <h2 class="rise">All 34, <em>in words</em></h2>
   <div class="cols">
     <div class="card rise"><h3>HUD, 18</h3>
         <p><b>FPS</b>Frames per second, updated once each second.</p>
@@ -128,12 +128,13 @@
         <p><b>Dynamic Lights</b>A torch or lantern in your hand lights what is around you. No shader needed.</p>
         <p><b>Game Menus</b>Rime's own home, worlds, servers, settings and pause menus in place of Minecraft's.</p>
       </div>
-      <div class="card rise" style="--d:2"><h3>Utility, 5</h3>
+      <div class="card rise" style="--d:2"><h3>Utility, 6</h3>
         <p><b>Toggle Sprint</b>Sprint automatically while moving forward. Respects game movement rules.</p>
         <p><b>builderZ</b>A saved build shown as see-through blocks, to build it block by block.</p>
         <p><b>Waypoints</b>Your own marks in each world and server, shown in the world with how far they are.</p>
         <p><b>Pack Changer</b>Change your global resource packs in a world, on a server or in a Realm, without going back to the main menu.</p>
         <p><b>Toggle Sneak</b>Tap your sneak key once to stay sneaking, and again to stand up.</p>
+        <p><b>Proximity Chat</b>Talk to the players near you. Voices come from where they stand and fade with distance. New, and still in testing.</p>
       </div>
     </div>
   </div>
@@ -152,10 +153,10 @@
   <span class="small"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="js/config.js?v=29"></script>
-<script src="js/site.js?v=29"></script>
-<script src="js/modules.js?v=29"></script>
-<script src="js/menu.js?v=29"></script>
+<script src="js/config.js?v=30"></script>
+<script src="js/site.js?v=30"></script>
+<script src="js/modules.js?v=30"></script>
+<script src="js/menu.js?v=30"></script>
 <i id="end" hidden></i>
 </body>
 </html>

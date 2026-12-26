@@ -73,6 +73,23 @@
 .session { width: 22.4em; padding: .6em 1em .8em; white-space: pre; }
 .session p { font-size: 1.42em; font-weight: 700; line-height: 1.35; } .session p:first-child { color: var(--pale); } .session p:last-child { font-weight: 400; }
 .graph { width: 22em; height: 7.4em; position: relative; padding: .5em 1em; white-space: pre; } .graph p { font-size: 1.4em; font-weight: 700; } .graph p + p { font-size: 1.25em; font-weight: 400; color: #a5b1ba; }
+/* Proximity Chat: whoever is heard, each in a slot that opens while they speak, and at the foot the player's own sign. The
+   parts are as wide and high as in the game, in tenths of an em. */
+.voice { display: flex; flex-direction: column; align-items: flex-end; width: 17.6em; } .voice.left { align-items: flex-start; } .voice:not(.low) { flex-direction: column-reverse; }
+.voice svg { display: block; flex: none; fill: none; stroke-linecap: round; }
+.voice .hd { width: 2.4em; height: 2.4em; margin-left: .75em; transition: opacity .3s, filter .3s; } .voice.bare .hd, .vr.nameless .hd { display: none; }
+.vr { position: relative; overflow: hidden; display: flex; justify-content: flex-end; width: 0; height: 0; opacity: 0; white-space: nowrap; transition: width .34s var(--ease), height .34s var(--ease), margin .34s var(--ease), opacity .28s; }
+.vr.on { width: var(--w); height: 3.6em; opacity: 1; } .low .vr.on { margin-bottom: .4em; } .voice:not(.low) .vr.on { margin-top: .4em; }
+.vr .in { flex: none; display: flex; align-items: center; height: 3.6em; padding: 0 .6em 0 .95em; } .voice.bare .in, .vr.nameless .in { padding-right: .95em; }
+.vr b { font-size: 1.25em; font-weight: 700; display: block; width: max-content; } .vr em { display: flex; align-items: center; height: 1.2em; margin-top: .1em; font-style: normal; } .vr em svg { height: 1.2em; stroke: var(--ac); stroke-width: 2.2; } .vr em i { font-style: normal; font-size: 1.05em; margin-left: .2em; color: #a5b1ba; }
+[data-v="steve"] em svg { stroke: color-mix(in srgb, var(--ac) 40%, #bdc6cd); }
+.vr.own { width: auto; height: 3.6em; opacity: 1; } .own .in { padding-left: .57em; } .own .sign { width: 2.6em; height: 3em; stroke: #bdc6cd; stroke-width: 4.44; transition: opacity .3s; }
+.own .sign path + path { stroke: color-mix(in srgb, var(--ac) 22%, #d5dde2); } .own.talks .sign path { stroke: var(--ac); } .own.talks .sign path + path { stroke: color-mix(in srgb, var(--ac) 54%, #fff); }
+.own.soft .sign path { stroke: color-mix(in srgb, var(--ac) 45%, #bdc6cd); } .own.soft .sign path + path { stroke: color-mix(in srgb, var(--ac) 32%, #dbe5ea); }
+.own .sign .under, .own .sign .cross { opacity: 0; } .own.muted .sign path { stroke: #84909a; } .own.muted .sign .under { opacity: 1; stroke: #1d2a34; stroke-width: 6.6; } .own.muted .sign .cross { opacity: 1; stroke: #f3b3a8; stroke-width: 3; }
+.word { overflow: hidden; width: 0; opacity: 0; transition: width .3s var(--ease), opacity .3s; } .own.talks .word, .own.soft .word, .own.muted .word { opacity: 1; margin-left: .1em; } .own.muted .word b { color: #f2d2cc; }
+.own .hd { opacity: .74; } .own.talks .hd, .own.soft .hd { opacity: 1; } .own.muted .hd { filter: grayscale(1) brightness(.72); }
+.own::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .27em; background: var(--ac); opacity: 0; transition: opacity .18s; } .own.talks::after { opacity: 1; } .own.soft::after { opacity: 1; background: color-mix(in srgb, var(--ac) 60%, #bdc6cd); }
 .graph canvas { position: absolute; left: .8em; right: .8em; bottom: .7em; width: calc(100% - 1.6em); height: 2.8em; }
 #w-game_hud { font-size: calc(10px * var(--k)); opacity: 1; visibility: visible; scale: 1; } #w-game_hud img { width: 36.2em; transition: filter 1.1s; } .night #w-game_hud img { filter: brightness(.8); }
 #w-list { font-size: calc(10px * var(--k)); } #w-list img { width: 17.5em; }
