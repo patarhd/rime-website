@@ -116,7 +116,7 @@ function xboxAccount(string $who, string $note): string {
         CURLOPT_HTTPHEADER => ['Authorization: XBL3.0 x=' . $who . ';' . $note, 'x-xbl-contract-version: 2', 'Accept: application/json']]);
     $body = curl_exec($c); $status = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE);
     if ($status === 401 || $status === 403) return '';
-    $got = is_string($body) ? json_decode($body, true) : null; $id = $got['profileUsers'][0]['id'] ?? null;
+    $got = is_string($body) ? json_decode($body, true) : null; $id = $got['profileUsers'][0]['id'] ?? null; if (is_int($id)) $id = (string)$id;
     if ($status !== 200 || !is_string($id) || preg_match('/^\d{14,20}$/', $id) !== 1) throw new Trouble('Xbox answered ' . $status);
     return $id;
 }
